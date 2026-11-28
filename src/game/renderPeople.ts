@@ -19,10 +19,10 @@ export function drawPerson(g: CanvasRenderingContext2D,fx: number,fy: number,o: 
   if(o.kind==='kevin'&&!away){g.fillStyle='#394a7a';rr(g,-8,-34-bob,16,18,4);g.fill()}
   g.strokeStyle=legs;g.lineWidth=5;g.lineCap='round';
   g.beginPath();if(o.sit){g.moveTo(-3,-12);g.lineTo(-3+ex*6,-9);g.moveTo(3,-12);g.lineTo(3+ex*6,-9)}else{g.moveTo(-3,-12-bob);g.lineTo(-3+sw,-1);g.moveTo(3,-12-bob);g.lineTo(3-sw,-1)}g.stroke();
-  const bw=o.kind==='beaugosse'?20:o.kind==='dg'?19:15;
+  const bw=o.kind==='beaugosse'?20:o.kind==='dg'?19:15,phoneArm=o.anim==='phone'&&!away;
   g.fillStyle=body;rr(g,-bw/2,-31-bob,bw,20+(o.kind==='dg'?3:0),5);g.fill();
-  g.strokeStyle=body;g.lineWidth=4;g.beginPath();g.moveTo(-bw/2+1,-28-bob);g.lineTo(-bw/2-3-sw*.4,-16-bob-up);g.moveTo(bw/2-1,-28-bob);g.lineTo(bw/2+3+sw*.4,-16-bob-up);g.stroke();
-  g.fillStyle=skin;g.beginPath();g.arc(-bw/2-3-sw*.4,-15-bob-up,2.4,0,7);g.arc(bw/2+3+sw*.4,-15-bob-up,2.4,0,7);g.fill();
+  g.strokeStyle=body;g.lineWidth=4;g.beginPath();g.moveTo(-bw/2+1,-28-bob);g.lineTo(-bw/2-3-sw*.4,-16-bob-up);if(!phoneArm){g.moveTo(bw/2-1,-28-bob);g.lineTo(bw/2+3+sw*.4,-16-bob-up)}g.stroke();
+  g.fillStyle=skin;g.beginPath();g.arc(-bw/2-3-sw*.4,-15-bob-up,2.4,0,7);if(!phoneArm)g.arc(bw/2+3+sw*.4,-15-bob-up,2.4,0,7);g.fill();
   if(o.sit&&away){g.fillStyle='rgba(58,63,77,.95)';rr(g,-8.5,-33,17,18,4);g.fill()}
   if(o.boxers){g.fillStyle='#e0566b';g.font='8px sans-serif';g.textAlign='center';g.fillText('♥ ♥',0,-18)}
   const k=o.kind;
@@ -51,7 +51,7 @@ export function drawPerson(g: CanvasRenderingContext2D,fx: number,fy: number,o: 
   }
   if(o.smoke&&!away){g.fillStyle='#f4f4f4';g.fillRect(ex*6-1,hy+3,6,1.7);g.fillStyle='#ff7a3a';g.fillRect(ex*6+4.6,hy+3,1.7,1.7)}
   if(o.anim&&!away){const an=o.anim;
-    if(an==='phone'){const px=ex*9,py=hy+2;g.strokeStyle=body;g.lineWidth=3.4;g.beginPath();g.moveTo(bw/2-1,-28-bob);g.lineTo(px,py+6);g.stroke();g.fillStyle='#10131a';rr(g,px-2.6,py-4.5,5.2,9.5,1.2);g.fill();g.fillStyle=Math.sin(t*6)>0?'#7fd0ff':'#d2f0ff';g.fillRect(px-1.8,py-3.5,3.6,7)}
+    if(an==='phone'){const px=ex*8+bw*.15,py=hy+2,wob=Math.sin(t*5)*.6;g.strokeStyle=body;g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(bw/2-1,-28-bob);g.lineTo(bw/2+5,-19-bob);g.lineTo(px+1,py+8+wob);g.stroke();g.lineCap='butt';g.fillStyle=skin;g.beginPath();g.arc(px+1,py+8+wob,2.5,0,7);g.fill();g.fillStyle='#10131a';rr(g,px-2.6,py-4.5,5.2,9.5,1.2);g.fill();g.fillStyle=Math.sin(t*6)>0?'#7fd0ff':'#d2f0ff';g.fillRect(px-1.8,py-3.5,3.6,7)}
     else if(an==='broom'){const sx=Math.sin(t*3.2)*7,hx=bw/2+3,ex2=hx+4+sx;g.strokeStyle='#8a6a3a';g.lineWidth=2;g.beginPath();g.moveTo(hx,-17-bob);g.lineTo(ex2,3);g.stroke();g.fillStyle='#d3ad4e';g.beginPath();g.moveTo(ex2-4,3);g.lineTo(ex2+4,3);g.lineTo(ex2+7,8);g.lineTo(ex2-7,8);g.fill();
       for(let i=0;i<3;i++){g.fillStyle='rgba(200,190,170,'+(.5-i*.14)+')';g.beginPath();g.arc(ex2+(sx>0?-1:1)*(((t*9+i*4)%12)),7-i*1.5,1.5,0,7);g.fill()}}
     else if(an==='cup'){const u=(t*1.5)%1,cy=-50-bob-Math.sin(u*3.14)*16,cx=ex*9+Math.sin(u*6.28)*2;g.fillStyle='#f6f6f6';g.beginPath();g.moveTo(cx-3,cy);g.lineTo(cx+3,cy);g.lineTo(cx+2,cy+6);g.lineTo(cx-2,cy+6);g.fill();g.fillStyle='#d9534f';g.fillRect(cx-3,cy,6,1.6)}

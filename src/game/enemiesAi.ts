@@ -129,7 +129,7 @@ export function detect(dt: number){
     if(e.ko||(e.calm&&!e.tech)||e.state==='snitch'||e.type==='camera'&&e.off||e.state==='chase')continue;
     let seen=false;
     for(const c of ST.S.chars){
-      if(!c.joined||c.f!==e.f||c.hide||c.disguise||(c.busy&&c.busy.k==='vent'))continue;
+      if(ST.god||!c.joined||c.f!==e.f||c.hide||c.disguise||(c.busy&&c.busy.k==='vent'))continue;
       if(e.talk>0&&e.talkTo===c.id)continue;
       const v=canSee(e,c);if(!v)continue;
       const d=Math.hypot(c.x-e.x,c.y-e.y);

@@ -7,7 +7,7 @@ import { $, iso } from './utils';
 import { fxTick } from './events';
 import { update } from './logicLoop';
 import { trailerTick } from './trailer';
-import { VID, playVid, startGame, vidFrame, vidLoop } from './video';
+import { VT,VID, playVid, startGame, vidFrame, vidLoop, skipPart } from './video';
 import { MAP } from './levelData';
 import { pcChoose, pcOpen, pcm } from './pcMenu';
 import { advDlg, beginRun, recruit } from './dialogues';
@@ -26,7 +26,7 @@ export function frame(now: number){
   fxTick(dt);
   if(ST.dlg&&ST.dlg.cur&&ST.dlg.pos<ST.dlg.cur.length){ST.dlg.pos=Math.min(ST.dlg.cur.length,ST.dlg.pos+dt*75);$('dTxt').textContent=ST.dlg.cur.slice(0,Math.floor(ST.dlg.pos))}
   if(ST.started&&!ST.paused&&!ST.S.over&&!ST.dlg){const step=dt*ST.spd;const n=Math.ceil(step/.025);for(let i=0;i<n;i++)update(step/n)}
-  if(VID.run&&VID.trail&&!(VID.hold&&VID.hold>0))trailerTick(dt);
+  if(VID.run&&VID.trail&&!(VID.hold&&VID.hold>0))trailerTick(dt,VID.t-VT.run);
   render(dt);
   if(now-ST.lastUI>100){ST.lastUI=now;updateUI()}
   ST.fCount++;requestAnimationFrame(frame)
@@ -41,4 +41,4 @@ if(location.hash!=='#novid'){
   window.addEventListener('pointerdown',go);window.addEventListener('keydown',go)}
 startMusic();
 if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>undefined)});
-window.__G={vidLoop,MAP,pcChoose,pcOpen,get pcm(){return pcm},vidFrame,VID,KEYS,iso,cam,get VW(){return VW},get P(){return ST.P},hear,get musicMode(){return currentMode()},get VH(){return VH},get dlg(){return ST.dlg},advDlg,beginRun,recruit,gotoPos,getC,getE,get S(){return ST.S},update,doAction,tapAt,findPath,selectChar,startGame,get view(){return ST.view},set view(v: number){ST.view=v},get paused(){return ST.paused},set paused(v: boolean){ST.paused=v},get showCones(){return ST.showCones},set started(v: boolean){ST.started=v},quickSave,quickLoad,get zoom(){return ST.zoom}};
+window.__G={skipPart,vidLoop,MAP,pcChoose,pcOpen,get pcm(){return pcm},vidFrame,VID,KEYS,iso,cam,get VW(){return VW},get P(){return ST.P},hear,get musicMode(){return currentMode()},get VH(){return VH},get dlg(){return ST.dlg},advDlg,beginRun,recruit,gotoPos,getC,getE,get S(){return ST.S},update,doAction,tapAt,findPath,selectChar,startGame,get view(){return ST.view},set view(v: number){ST.view=v},get paused(){return ST.paused},set paused(v: boolean){ST.paused=v},get showCones(){return ST.showCones},set started(v: boolean){ST.started=v},quickSave,quickLoad,get zoom(){return ST.zoom}};

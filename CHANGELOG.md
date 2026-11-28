@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.21
+- Mode god : les personnages se déplacent sans être repérés (bouton à côté de Debug, touche G)
+- Vidéo découpée en 3 parties (mail, personnages, faux gameplay), chacune avec son bouton Passer
+- Faux gameplay sur 4 niveaux imaginaires (salle serveur, garage, toit terrasse, archives) avec le vrai moteur d'affichage
+- Djibril tient son téléphone avec le bras
+
 ## 1.20
 - Son dès le départ : écran « Touchez l'écran pour commencer » (le navigateur exige un geste), puis musique dès la première image ; bruit de clavier pendant la frappe de la convocation
 - Vidéo : 5 s de pause sur chaque profil, bandeaux sans clignotement, personnages animés pendant leur présentation (Kévin jongle avec un gobelet, Nadia fume, Djibril au téléphone, Max balaie)

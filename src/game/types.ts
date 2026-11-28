@@ -74,7 +74,7 @@ export interface GameState {
 /** Variables partagées entre modules (vue courante, pause, zoom...). */
 export interface Store {
   S: GameState; view: number; paused: boolean; started: boolean; muted: boolean; spd: number;
-  showCones: boolean; noLimit: boolean; dbg: boolean; assist: boolean; zoom: number; fCount: number;
+  showCones: boolean; noLimit: boolean; god: boolean; dbg: boolean; assist: boolean; zoom: number; fCount: number;
   pend: { k: string } | null; dlg: Dialog | null; ptr: Pointer | null; AC: AudioContext | null; lastUI: number; lastSave: string | null;
   P: Particle[]; PR: Projectile[];
 }
@@ -106,7 +106,7 @@ export interface PcAction { k: string; i: string; n: string; s: string; t: numbe
 export interface PcMenu { f: number; x: number; y: number; extra: PcAction[] }
 
 export interface VideoState {
-  t: number; run: boolean; cb: (() => void) | null; fired: Record<string, number>; last: number; tick: number; hold?: number; trail?: boolean; clk?: number; tick2?: number; drawn?: boolean; held?: Record<string, number>;
+  t: number; run: boolean; cb: (() => void) | null; fired: Record<string, number>; last: number; tick: number; hold?: number; trail?: boolean; floor?: number; clk?: number; tick2?: number; drawn?: boolean; held?: Record<string, number>;
 }
 
 export interface Pointer { x: number; y: number; cx: number; cy: number; drag: boolean; id: number }

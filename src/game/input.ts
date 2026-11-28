@@ -90,7 +90,7 @@ window.addEventListener('keydown',e=>{
   else if(k==='q')pressAct(0);else if(k==='e')pressAct(1);else if(k==='w'&&ACT[selC().id].length>2)pressAct(2);else if(k==='x'&&ACT[selC().id].length>3)pressAct(3);else if(k==='r')toggleRun();
   else if(k===' '){e.preventDefault();ST.paused=!ST.paused}
   else if(k==='f5'){e.preventDefault();quickSave()}else if(k==='f9'){e.preventDefault();quickLoad()}
-  else if(k==='d')$('bDbg').click();else if(k==='v')ST.assist=!ST.assist;else if(k==='tab'){e.preventDefault();const j=ST.S.chars.filter(c=>c.joined&&!c.out),i=j.findIndex(c=>c.id===ST.S.sel);selectChar(j[(i+1)%j.length].id)}
+  else if(k==='d')$('bDbg').click();else if(k==='g')$('bGod').click();else if(k==='v')ST.assist=!ST.assist;else if(k==='tab'){e.preventDefault();const j=ST.S.chars.filter(c=>c.joined&&!c.out),i=j.findIndex(c=>c.id===ST.S.sel);selectChar(j[(i+1)%j.length].id)}
   else if(k==='escape'){ST.pend=null;$('ban').style.display='none'}
   else if(k==='+'||k==='=')setZoom(ST.zoom*1.15);else if(k==='-')setZoom(ST.zoom/1.15);
   else if(k.startsWith('arrow')){e.preventDefault();KEYS.add(k)}
@@ -98,6 +98,7 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('keyup',e=>{KEYS.delete(e.key.toLowerCase())});
 window.addEventListener('blur',()=>KEYS.clear());
 $('bPause').onclick=()=>{ST.paused=!ST.paused};$('bSpeed').onclick=()=>{ST.spd=ST.spd===1?2:1};$('bAssist').onclick=()=>{ST.assist=!ST.assist;toast(ST.assist?'Vue tactique : tous les gardes sont visibles':'Vue réaliste : seuls les gardes dans votre champ de vision','g')};
+$('bGod').onclick=()=>{ST.god=!ST.god;$('bGod').classList.toggle('on',ST.god);toast(ST.god?'Mode god : personne ne vous repère':'Mode god désactivé','w')};
 $('bLim').onclick=()=>{ST.noLimit=!ST.noLimit;$('bLim').classList.toggle('on',ST.noLimit);toast(ST.noLimit?'Debug : plus de limite de 18h':'Limite de 18h rétablie','w')};
 $('bState').onclick=()=>{$('stTxt').value=ST.S?JSON.stringify(ST.S):'';$('stBox').classList.add('show')};
 $('stClose').onclick=()=>$('stBox').classList.remove('show');

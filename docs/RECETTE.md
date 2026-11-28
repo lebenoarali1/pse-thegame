@@ -15,7 +15,11 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 1.3 | Chaque profil (Kévin, Nadia, Djibril, Max) reste affiché 5 s sur sa dernière image avant le suivant |
 | 1.4 | Le bandeau de chaque personnage apparaît une seule fois, sans clignoter au début (Nadia, Djibril, Max) |
 | 1.5 | Les personnages s'animent pendant leur présentation : Kévin jongle avec un gobelet, Nadia fume, Djibril est sur son téléphone, Max balaie |
-| 1.6 | La course finale montre la vraie vue isométrique du jeu qui tourne (étages 0, 1 et 2) avec 6 vraies actions : gobelet, clope, baratin, disco, caméras coupées, lumière coupée |
+| 1.6 | La vidéo est découpée en 3 parties : 1 mail et SMS, 2 présentation des personnages, 3 faux gameplay |
+| 1.7 | Chaque partie a son bouton Passer (« Passer la vidéo n/3 ») qui saute à la suivante ; à la fin de la 3, retour à l'écran titre |
+| 1.8 | Partie 3 : vue isométrique réelle sur 4 niveaux imaginaires (salle serveur, garage, toit terrasse, archives), chacun avec sa carte de niveau et ses bandeaux d'action |
+| 1.9 | Djibril au repos regarde son téléphone en le tenant avec le bras plié |
+| 1.10 | Mode god (bouton à côté de Debug, ou touche G) : les personnages ne sont plus repérés par les gardes |
 
 ## 2. Repos (idle)
 
