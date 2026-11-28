@@ -38,7 +38,10 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Mobile : portrait et paysage, boutons de 44 px, options rares derrière « ⋯ »
 - Musique d'ambiance adaptative (calme, tension, poursuite), volumes musique et effets
 
-### Fait récemment (1.18 à 1.22)
+### Fait récemment (1.18 à 1.23)
+- Pouvoirs inutiles : 📸 Photo de groupe de Kévin (3 s) et 📨 Message misérable de Djibril (8 s, employés seulement)
+- Score de fin sur 1000 (temps, discrétion, équipe), note S à D, classement local des 5 meilleurs
+- Accessibilité : taille du texte, contraste élevé, animations et flashs réduits (menu ☰, mémorisés)
 - Rotation de la vue par quarts de tour
 - Mode god (bouton ou touche G) : personne n'est repéré
 - Vidéo en 3 parties avec un bouton Passer chacune ; partie 3 en faux gameplay sur 4 niveaux imaginaires ; Djibril tient son téléphone avec le bras
@@ -64,7 +67,7 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Installation comme application et mode hors connexion
 
 ### Qualité et livraison
-- TypeScript strict sans `any`, lint, 8 tests unitaires, 31 scénarios de bout en bout
+- TypeScript strict sans `any`, lint, 8 tests unitaires, 36 scénarios de bout en bout
 - Publication automatique sur GitHub Pages après vérifications
 - Documentation en ligne : MCO, architecture, conception, changelog
 - Releases GitHub à chaque tag de version, mises à jour automatiques des dépendances
@@ -75,21 +78,18 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Déboguer chaque niveau l'un après l'autre : RDC, puis étage 1, puis étage 2
 
 ### Pouvoirs inutiles (un par personnage)
-- Djibril : envoyer un message misérable à tout le monde, les conversations tournent un moment autour de l'événement
+- Djibril : message misérable, employés figés 8 s (en place, bouton 📨)
+- Kévin : photo de groupe, PNJ figés 3 s (en place, bouton 📸)
 - Nadia : disco, 10 s de musique, de lumières et de danse pour tout l'étage (en place, bouton 🪩)
 - Max : nettoie un rayon d'une case autour de lui quand il ne fait rien (en place)
-- Kévin (proposition) : photo de groupe, tous les PNJ proches se figent 3 secondes pour poser
 
 ### À faire ensuite
 - Mode éditeur de niveau : déplacer les interrupteurs et les objets sans toucher au code
 - Donner un ordre de groupe : tous les personnages suivent celui qui est actif
-- Régler la taille du texte et un contraste élevé
 - Rendre le danger lisible sans la couleur (motif ou icône)
 - Navigation complète au clavier et libellés pour lecteur d'écran
 - Sous-titres visuels pour les sons importants
-- Réduire les animations et les flashs
 - Bouton « envoyer un retour » qui exporte l'état de la partie
-- Score de fin (temps, discrétion, collègues sortis) et classement local
 - Employés qui réagissent aux cris et objets qui tombent
 - Sprites et animations plus soignés
 - Sortir les cartes et les rondes dans des fichiers de données modifiables sans toucher au code

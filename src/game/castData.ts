@@ -41,6 +41,13 @@ export const ACT: Record<string, Action[]> = {
       s: 'Déguisé : attire un PNJ, aussi longtemps que voulu',
       i: '🗣️',
       mode: 'enemy'
+    },
+    {
+      k: 'misery',
+      n: 'Misère',
+      s: "Message misérable à tous les employés de l'étage : ils se figent 8 s (pouvoir inutile)",
+      i: '📨',
+      mode: 'auto'
     }
   ],
   nadege: [
@@ -56,7 +63,14 @@ export const ACT: Record<string, Action[]> = {
   ],
   kevin: [
     { k: 'vent', n: 'Gaine', s: 'Va à la gaine', i: '🕳️', mode: 'auto' },
-    { k: 'throw', n: 'Lancer', s: 'Toucher un point', i: '🥤', mode: 'tile' }
+    { k: 'throw', n: 'Lancer', s: 'Toucher un point', i: '🥤', mode: 'tile' },
+    {
+      k: 'photo',
+      n: 'Photo',
+      s: "Photo de groupe : tout l'étage se fige 3 s pour poser (pouvoir inutile)",
+      i: '📸',
+      mode: 'auto'
+    }
   ]
 };
 

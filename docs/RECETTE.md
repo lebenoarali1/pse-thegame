@@ -77,6 +77,24 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 7.4 | Les danseurs voient toujours Nadia et ses coéquipiers : un repérage reste possible |
 | 7.5 | Le disco a une recharge de 45 s |
 
+## 10. Pouvoirs inutiles de Kévin et Djibril
+
+| N° | À vérifier |
+|---|---|
+| 10.1 | Kévin a un bouton 📸 Photo : un flash blanc, tous les PNJ de l'étage se figent 3 s avec ✌️ au-dessus de la tête, puis repartent ; recharge 40 s |
+| 10.2 | Djibril a un bouton 📨 Misère : les employés (pas les vigiles) se figent 8 s avec 😢 et une phrase accablée ; recharge 40 s |
+| 10.3 | Une astuce s'affiche au premier usage de chacun des deux pouvoirs |
+
+## 11. Score de fin et accessibilité
+
+| N° | À vérifier |
+|---|---|
+| 11.1 | À la victoire, l'écran de fin montre un score sur 1000, une note S à D, le détail (temps, discrétion, équipe) et le classement local des 5 meilleurs |
+| 11.2 | Le score baisse avec les alertes et les gardes assommés ; il est conservé après rechargement de la page |
+| 11.3 | Menu ☰ : Taille du texte (normale, grande, très grande) agrandit le chrono, les dialogues, les boutons d'action et les fenêtres |
+| 11.4 | Menu ☰ : Contraste élevé donne des panneaux noirs à bordure blanche et texte blanc |
+| 11.5 | Menu ☰ : Animations et flashs réduits supprime le flash de la photo, les lumières colorées du disco et les transitions ; ces trois réglages sont conservés au rechargement |
+
 ## 8. Dialogues
 
 | N° | À vérifier |

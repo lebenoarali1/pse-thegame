@@ -110,6 +110,7 @@ body.indlg #bt{visibility:hidden}
 #eS{font-size:34px;letter-spacing:6px;text-align:center;margin-bottom:6px;min-height:44px}
 #eS span{display:inline-block;opacity:0;transform:translateY(8px);animation:eIn .5s ease forwards}
 #eQ{font-style:italic;color:var(--or);margin-top:10px}
+#eSc{color:#cfd6e4;font-size:.9rem;margin-top:10px}
 @keyframes eIn{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#eS span{animation:none;opacity:1;transform:none}}
 
@@ -124,3 +125,13 @@ body.indlg #bt{visibility:hidden}
 body.trail #toast,body.trail #ban,body.trail #tl,body.trail #tr,body.trail #goalBox,body.trail #pcm,body.trail #end,body.trail .ov{display:none!important}
 #gate{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,#1c2440,#060912);color:#fff;text-align:center}#gate.show{display:flex}
 #gate .gt{font:900 clamp(48px,16vw,110px)/1 Impact,Arial Black,sans-serif;letter-spacing:2px}#gate .gt span{color:#ff8a3d}#gate .gp{margin-top:34px;font:700 clamp(16px,4.6vw,22px) Arial,sans-serif;color:#ffd2a8;animation:gp 1.4s ease-in-out infinite}@keyframes gp{50%{opacity:.35}}
+
+/* accessibilité : texte plus grand, contraste élevé, animations réduites */
+body.txt1 #tl,body.txt1 #dlg,body.txt1 #acts,body.txt1 #toast,body.txt1 #ban,body.txt1 #pcm,body.txt1 .ov .box{zoom:1.15}
+body.txt2 #tl,body.txt2 #dlg,body.txt2 #acts,body.txt2 #toast,body.txt2 #ban,body.txt2 #pcm,body.txt2 .ov .box{zoom:1.3}
+body.hc{--pn:#000;--tx:#fff;--mu:#e6e6e6;--or:#ffb066}
+body.hc .pn,body.hc .ib,body.hc .btn{border:2px solid #fff}
+body.hc #vig{display:none}
+body.hc .ov .box{background:#000;border:2px solid #fff}
+body.calm *{animation:none!important;transition:none!important}
+body.calm #alertfx.on{box-shadow:inset 0 0 90px 14px rgba(255,40,40,.55)}

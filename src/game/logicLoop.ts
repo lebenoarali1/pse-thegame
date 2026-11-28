@@ -82,6 +82,7 @@ export function update(dt: number) {
       if (e.f !== p.f || e.ko || e.type === 'camera' || e.calm) continue;
       if (Math.hypot(e.x - p.x, e.y - p.y) < 0.95) {
         e.ko = true;
+        if (ST.S.stats) ST.S.stats.ko++;
         e.koT = 0;
         e.koDur = 35;
         e.state = 'ko';

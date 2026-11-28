@@ -297,6 +297,40 @@ export function doAction(c: Character, k: string, arg: ActionArg = { x: 0, y: 0 
     toast('Disco : ' + n + ' personnes dansent pendant 10 s', 'g');
     snd(330, 0.4, 'square', 0.05, 200);
     snd(440, 0.4, 'square', 0.05, 200);
+  } else if (k === 'photo') {
+    if (c.cd.e > 0) {
+      toast('Photo en recharge', 'w');
+      return;
+    }
+    c.cd.e = 40;
+    let n = 0;
+    for (const e of ST.S.enemies) {
+      if (e.f !== c.f || e.ko || e.type === 'camera' || e.state === 'chase') continue;
+      e.dance = { at: ST.S.t + 0.2, until: ST.S.t + 3.2, kind: 'pose' };
+      n++;
+    }
+    ST.S.team.flashAt = ST.S.t;
+    ST.S.team.flashF = c.f;
+    say(c, 'Tout le monde sourit ! Un, deux, trois.', 2.4);
+    toast('Photo de groupe : ' + n + ' personnes posent 3 s', 'g');
+    snd(1200, 0.08, 'square', 0.05);
+  } else if (k === 'misery') {
+    if (c.cd.e > 0) {
+      toast('Message en recharge', 'w');
+      return;
+    }
+    c.cd.e = 40;
+    let n = 0;
+    for (const e of ST.S.enemies) {
+      if (e.f !== c.f || e.ko || e.type === 'camera' || e.state === 'chase') continue;
+      if (e.type === 'vigile' || e.type === 'beaugosse') continue;
+      e.dance = { at: ST.S.t + 0.3 + Math.random(), until: ST.S.t + 8, kind: 'sulk' };
+      say(e, ['Vous avez vu le message ?', "C'est affreux, vraiment.", 'On va tous y passer.'][n % 3], 3);
+      n++;
+    }
+    say(c, "Message envoyé à tous. J'ai mis un peu de pluie dedans.", 2.6);
+    toast('Message misérable : ' + n + ' employés se figent 8 s', 'g');
+    snd(220, 0.5, 'triangle', 0.05, -80);
   } else if (k === 'flux') {
     if (c.cd.e > 0) {
       toast('Flux en recharge', 'w');

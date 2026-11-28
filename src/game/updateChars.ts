@@ -515,6 +515,7 @@ export function updateBusy(c: Character, dt: number) {
     const e = getE(b.eid);
     if (e && !e.ko && Math.hypot(e.x - c.x, e.y - c.y) < 2.4) {
       e.ko = true;
+      if (ST.S.stats) ST.S.stats.ko++;
       e.koT = 0;
       e.koDur = 50;
       e.state = 'ko';

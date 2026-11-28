@@ -1,6 +1,7 @@
 /** Fichier : Boucle de rendu : caméra, murs transparents, cônes de vision, tri en profondeur, éclairage, disco et interface visuelle */
 import { ST } from './store';
 import { $, W, OFFY, clamp, iso, lerp, offx, vang, vdepth, vdim, wv } from './utils';
+import { SET } from './settings';
 import { TERMS, cam, selC } from './state';
 import { FLOORC, LIGHTS, lightSpr } from './renderFloors';
 import { enemyVisible } from './visibility';
@@ -241,7 +242,7 @@ export function render(dt: number) {
           kind: e.type,
           dir: vang(e.face),
           moving: e.moving && !e.calm,
-          dance: !!e.dance && ST.S.t >= e.dance.at,
+          dance: !!e.dance && !e.dance.kind && ST.S.t >= e.dance.at,
           sit: e.calm && e.state === 'patrol' && !e.moving,
           boxers: e.uniformTaken,
           ph: e.name.length,
@@ -270,6 +271,11 @@ export function render(dt: number) {
           } else drawBar(ctx, fx, fy - 62, 22, Math.min(1, e.talk / 10), '#5aa0ff');
         }
         if (e.sayT > 0 && e.say) bubble(ctx, fx, fy - 70, e.say);
+        if (e.dance && e.dance.kind && ST.S.t >= e.dance.at && !(e.sayT > 0)) {
+          ctx.font = '16px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(e.dance.kind === 'pose' ? '✌️' : '😢', fx, fy - 66);
+        }
       }
     });
   }
@@ -503,7 +509,15 @@ export function render(dt: number) {
   lctx.globalCompositeOperation = 'source-over';
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.drawImage(lc, 0, 0);
-  if (disco) {
+  const fl = ST.S.t - (ST.S.team.flashAt ?? -9);
+  if (!SET.calm && fl >= 0 && fl < 0.35 && ST.S.team.flashF === ST.view) {
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = 'rgba(255,255,255,' + 0.8 * (1 - fl / 0.35) + ')';
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.restore();
+  }
+  if (disco && !SET.calm) {
     ctx.globalCompositeOperation = 'lighter';
     const tt = ST.S.t,
       pulse = 0.65 + 0.35 * Math.sin(tt * ST_BEAT);

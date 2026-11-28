@@ -339,6 +339,10 @@ export const PC_SAY = [
 export const HINTS: Record<string, string> = {
   disco:
     "Disco : musique et lumières, tout l'étage danse pendant 10 secondes. Pouvoir inutile, mais les danseurs ne patrouillent plus.",
+  photo:
+    "Photo de groupe : tout l'étage se fige 3 secondes pour poser. Pouvoir inutile, mais ils ne vous surveillent plus.",
+  misery:
+    "Message misérable : les employés de l'étage se figent 8 secondes, accablés. Pouvoir inutile, les vigiles ne sont pas touchés.",
   cone: "Le cône coloré est le champ de vision d'un garde. Restez hors du cône, ou derrière un mur : le jaune devient orange puis rouge quand il vous remarque.",
   jauge:
     "La jauge au-dessus d'un garde monte quand il vous voit. Reculez ou mettez un obstacle entre vous avant qu'elle soit pleine.",

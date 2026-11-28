@@ -21,9 +21,24 @@ export interface Settings {
   muted: boolean;
   music: number;
   sfx: number;
+  /** Taille du texte : 0 normal, 1 grand, 2 très grand */
+  text: number;
+  /** Contraste élevé */
+  contrast: boolean;
+  /** Animations et flashs réduits */
+  calm: boolean;
 }
 const KEY = 'plansocial.settings';
-const DEFAULTS: Settings = { diff: 'cadre', cones: true, muted: false, music: 0.6, sfx: 1 };
+const DEFAULTS: Settings = {
+  diff: 'cadre',
+  cones: true,
+  muted: false,
+  music: 0.6,
+  sfx: 1,
+  text: 0,
+  contrast: false,
+  calm: false
+};
 
 /** Lit les réglages enregistrés */
 function load(): Settings {
@@ -34,7 +49,14 @@ function load(): Settings {
       cones: typeof o.cones === 'boolean' ? o.cones : DEFAULTS.cones,
       muted: typeof o.muted === 'boolean' ? o.muted : DEFAULTS.muted,
       music: typeof o.music === 'number' ? Math.min(1, Math.max(0, o.music)) : DEFAULTS.music,
-      sfx: typeof o.sfx === 'number' ? Math.min(1, Math.max(0, o.sfx)) : DEFAULTS.sfx
+      sfx: typeof o.sfx === 'number' ? Math.min(1, Math.max(0, o.sfx)) : DEFAULTS.sfx,
+      text: o.text === 1 || o.text === 2 ? o.text : 0,
+      contrast: o.contrast === true,
+      calm:
+        o.calm === true ||
+        (typeof matchMedia === 'function' &&
+          matchMedia('(prefers-reduced-motion: reduce)').matches &&
+          o.calm !== false)
     };
   } catch {
     return { ...DEFAULTS };
@@ -48,6 +70,21 @@ export function saveSettings(): void {
   } catch {
     /* stockage indisponible */
   }
+}
+/** Applique les réglages d'accessibilité (classes sur le corps de la page) et met à jour les libellés du menu */
+export function applyA11y(): void {
+  const b = document.body.classList;
+  b.toggle('txt1', SET.text === 1);
+  b.toggle('txt2', SET.text === 2);
+  b.toggle('hc', SET.contrast);
+  b.toggle('calm', SET.calm);
+  const set = (id: string, t: string) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = t;
+  };
+  set('mText', 'Taille du texte : ' + ['normale', 'grande', 'très grande'][SET.text]);
+  set('mContrast', 'Contraste élevé : ' + (SET.contrast ? 'oui' : 'non'));
+  set('mCalm', 'Animations et flashs réduits : ' + (SET.calm ? 'oui' : 'non'));
 }
 /** Difficulté courante */
 export function curDiff(): Diff {

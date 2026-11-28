@@ -113,6 +113,7 @@ export function newState(): GameState {
     over: null,
     sel: 'kevin',
     age: 0,
+    stats: { alerts: 0, ko: 0 },
     talked: {},
     chars: makeChars(C),
     enemies,

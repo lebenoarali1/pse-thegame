@@ -4,6 +4,7 @@ import { $ } from './utils';
 import { snd } from './sound';
 import { TL } from './state';
 import { HINTS } from './texts';
+import { computeScore, saveScore, scoreText } from './score';
 import { hintSeen, markHint } from './persist';
 import type { Character, Enemy } from './types';
 /* messages */
@@ -62,6 +63,7 @@ function scene(k: string) {
 export function fail(title: string, text: string) {
   if (ST.S.over) return;
   ST.S.over = 'fail';
+  $('eSc').textContent = '';
   scene(
     /Corps/.test(title)
       ? 'corps'
@@ -99,6 +101,8 @@ export function win() {
       : ST.S.age === 77
         ? 'Kévin, 77 ans, a tenu la porte et pris sa retraite dans la foulée.'
         : "Quant à l'âge de Kévin, le mystère reste entier.");
+  const sc = computeScore();
+  $('eSc').textContent = scoreText(sc, saveScore(sc));
   $('bRetry').style.display = 'none';
   $('end').classList.add('show');
 }

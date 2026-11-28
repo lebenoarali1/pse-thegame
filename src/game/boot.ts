@@ -6,6 +6,7 @@ import { buildFloor } from './renderFloors';
 import { buildActs, mkUI, selectChar, updateUI } from './ui';
 import { $, iso } from './utils';
 import { fxTick } from './events';
+import { win } from './messages';
 import { update } from './logicLoop';
 import { trailerTick } from './trailer';
 import { VT, VID, playVid, startGame, vidFrame, vidLoop, skipPart } from './video';
@@ -84,6 +85,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:')
     navigator.serviceWorker.register('./sw.js').catch(() => undefined);
   });
 window.__G = {
+  win,
   rotateView,
   toWorld,
   skipPart,

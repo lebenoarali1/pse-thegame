@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.23
+- Pouvoirs inutiles : 📸 Photo de groupe (Kévin) et 📨 Message misérable (Djibril)
+- Score de fin sur 1000 avec note et classement local des 5 meilleurs
+- Accessibilité : taille du texte, contraste élevé, animations et flashs réduits (menu ☰)
+
 ## 1.22
 - Rotation de la vue par quarts de tour : boutons ⟲ ⟳ ou touches , et . (sol, murs, personnages, cônes et clics suivent)
 

@@ -147,7 +147,7 @@ export interface Enemy {
   scan?: ScanCfg | null;
   blind?: [number, number];
   rez?: number;
-  dance?: { at: number; until: number } | null;
+  dance?: { at: number; until: number; kind?: 'pose' | 'sulk' } | null;
   camCd?: number;
   camCall?: { x: number; y: number } | null;
   camSpeed?: number;
@@ -180,12 +180,16 @@ export interface GameState {
   over: null | 'win' | 'fail';
   sel: string;
   age: number;
+  /** Compteurs pour le score de fin */
+  stats?: { alerts: number; ko: number };
   talked: Record<string, number>;
   chars: Character[];
   enemies: Enemy[];
   team: {
     discoUntil?: number;
     discoF?: number;
+    flashAt?: number;
+    flashF?: number;
     code: boolean;
     codeInfo?: boolean;
     dgInfo?: boolean;

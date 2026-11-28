@@ -15,7 +15,7 @@ import { passable } from './pathing';
 import { advDlg } from './dialogues';
 import { snd } from './sound';
 import { startGame } from './video';
-import { SET, saveSettings } from './settings';
+import { SET, applyA11y, saveSettings } from './settings';
 import { objectiveList } from './ui';
 import { SWITCH } from './pcMenu';
 import { readSave, resetHints, writeSave } from './persist';
@@ -445,6 +445,22 @@ $('bAssist').onclick = () => {
     'g'
   );
 };
+$('mText').onclick = () => {
+  SET.text = (SET.text + 1) % 3;
+  applyA11y();
+  saveSettings();
+};
+$('mContrast').onclick = () => {
+  SET.contrast = !SET.contrast;
+  applyA11y();
+  saveSettings();
+};
+$('mCalm').onclick = () => {
+  SET.calm = !SET.calm;
+  applyA11y();
+  saveSettings();
+};
+applyA11y();
 $('bRotL').onclick = () => rotateView(-1);
 $('bRotR').onclick = () => rotateView(1);
 $('bGod').onclick = () => {

@@ -82,6 +82,7 @@ export const CAM_GUARD_SPEED = 1.5;
 const CAM_CALL_CD = 8;
 /** Réaction à un personnage repéré : alerte les gardes proches, appelle le garde le plus proche si c'est une caméra */
 export function spotted(e: Enemy, c: Character) {
+  if (e.type !== 'camera' && ST.S.stats) ST.S.stats.alerts++;
   if (e.type === 'camera') {
     if ((e.camCd || 0) > ST.S.t) return;
     e.camCd = ST.S.t + CAM_CALL_CD;
