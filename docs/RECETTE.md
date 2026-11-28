@@ -118,6 +118,16 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 13.4 | Les cônes de vision se lisent sans la couleur : pointillés fins (calme), tirets épais (soupçon), trait plein très épais (poursuite) |
 | 13.5 | Éditeur : ↶ Annuler et ↷ Rétablir reviennent sur les dernières modifications ; 🪣 Remplir peint d'un coup toute la zone de cases identiques (sans toucher aux cases protégées) |
 
+## 14. Copier-coller dans l'éditeur, retour joueur
+
+| N° | À vérifier |
+|---|---|
+| 14.1 | Éditeur : ⬚ Sélection puis glisser le doigt trace un rectangle en pointillés ; « Copier la sélection » annonce le nombre de cases copiées |
+| 14.2 | 📋 Coller puis toucher une case pose le motif avec son coin haut gauche à cet endroit ; les cases protégées et les bords de la carte ne sont pas écrasés ; Annuler fonctionne |
+| 14.3 | Menu ☰ : « Envoyer un retour » ouvre une fenêtre avec une zone de texte |
+| 14.4 | « Copier le retour avec l'état de la partie » met dans le presse-papiers : ton texte, la version, l'appareil, les réglages, le moment de la partie et l'état complet (JSON) |
+| 14.5 | « Créer une issue GitHub » ouvre une nouvelle issue préremplie (titre et contexte, sans l'état complet) |
+
 ## 8. Dialogues
 
 | N° | À vérifier |

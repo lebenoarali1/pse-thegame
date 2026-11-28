@@ -35,7 +35,13 @@ const FIXED: Record<string, { col: string; g: string }> = {
   S: { col: '#8e98a6', g: '🔒' }
 };
 const CELL = 28;
-const SW = 'sw';
+const SW = 'sw',
+  SEL = 'sel',
+  PASTE = 'paste';
+/** Presse-papiers de l'éditeur : rectangle de cases (null pour une case protégée, jamais copiée) */
+let clip: (string | null)[][] = [];
+let selA: [number, number] | null = null,
+  selB: [number, number] | null = null;
 
 let undo: string[] = [],
   redo: string[] = [],
@@ -70,6 +76,15 @@ export function drawEditor() {
       g.strokeStyle = 'rgba(255,255,255,.08)';
       g.strokeRect(x * CELL + 0.5, y * CELL + 0.5, CELL, CELL);
     }
+  if (selA && selB) {
+    const [x0, x1] = [Math.min(selA[0], selB[0]), Math.max(selA[0], selB[0])],
+      [y0, y1] = [Math.min(selA[1], selB[1]), Math.max(selA[1], selB[1])];
+    g.strokeStyle = '#4ee3f0';
+    g.lineWidth = 2;
+    g.setLineDash([6, 4]);
+    g.strokeRect(x0 * CELL + 1, y0 * CELL + 1, (x1 - x0 + 1) * CELL - 2, (y1 - y0 + 1) * CELL - 2);
+    g.setLineDash([]);
+  }
   const s = cur.switches[floor];
   g.fillStyle = '#ffd166';
   g.fillText('⚡', s.x * CELL, s.y * CELL);
@@ -90,7 +105,12 @@ function buildButtons() {
     $('edFloors').appendChild(b);
   });
   $('edPal').innerHTML = '';
-  for (const t of [...TOOLS, { c: SW, n: 'Interrupteur ⚡', col: '', g: '' }]) {
+  for (const t of [
+    ...TOOLS,
+    { c: SW, n: 'Interrupteur ⚡', col: '', g: '' },
+    { c: SEL, n: '⬚ Sélection', col: '', g: '' },
+    { c: PASTE, n: '📋 Coller', col: '', g: '' }
+  ]) {
     const b = document.createElement('button');
     b.className = 'btn s' + (t.c === tool ? ' on' : '');
     b.textContent = t.n;
@@ -142,6 +162,40 @@ function remember() {
   if (undo.length > 60) undo.shift();
   redo = [];
 }
+/** Copie le rectangle sélectionné (les cases protégées ne sont pas copiées) */
+export function copySelection() {
+  if (!selA || !selB) return 0;
+  const [x0, x1] = [Math.min(selA[0], selB[0]), Math.max(selA[0], selB[0])],
+    [y0, y1] = [Math.min(selA[1], selB[1]), Math.max(selA[1], selB[1])];
+  clip = [];
+  for (let y = y0; y <= y1; y++) {
+    const row: (string | null)[] = [];
+    for (let x = x0; x <= x1; x++) {
+      const c = cur.floors[floor][y][x];
+      row.push(PROTECTED.has(c) ? null : c);
+    }
+    clip.push(row);
+  }
+  return clip.length * clip[0].length;
+}
+/** Colle le presse-papiers avec son coin haut gauche en (x, y), sans toucher aux cases protégées ni aux bords */
+function pasteAt(x: number, y: number) {
+  if (!clip.length) {
+    msg('Rien à coller : sélectionnez puis copiez d\u2019abord.');
+    return;
+  }
+  const rows = cur.floors[floor].map(r => r.split(''));
+  clip.forEach((row, dy) =>
+    row.forEach((c, dx) => {
+      const tx = x + dx,
+        ty = y + dy;
+      if (c === null || tx <= 0 || ty <= 0 || tx >= W - 1 || ty >= H - 1 || PROTECTED.has(rows[ty][tx]))
+        return;
+      rows[ty][tx] = c;
+    })
+  );
+  cur.floors[floor] = rows.map(r => r.join(''));
+}
 /** Remplit d'un coup la zone connexe de cases identiques (hors cases protégées) */
 function floodFill(x: number, y: number) {
   const rows = cur.floors[floor].map(r => r.split('')),
@@ -162,7 +216,12 @@ function paint(ev: PointerEvent) {
     x = Math.floor(((ev.clientX - r.left) / r.width) * W),
     y = Math.floor(((ev.clientY - r.top) / r.height) * H);
   if (x < 0 || y < 0 || x >= W || y >= H) return;
-  if (tool === SW) {
+  if (tool === SEL) {
+    if (!selA || ev.type === 'pointerdown') selA = [x, y];
+    selB = [x, y];
+  } else if (tool === PASTE) {
+    pasteAt(x, y);
+  } else if (tool === SW) {
     cur.switches[floor] = { x: x + 0.5, y: y + 0.5 };
   } else {
     if (x === 0 || y === 0 || x === W - 1 || y === H - 1) return;
@@ -196,17 +255,25 @@ export function openEditor() {
 
 cv.addEventListener('pointerdown', e => {
   painting = true;
-  remember();
+  if (tool !== SEL) remember();
   cv.setPointerCapture(e.pointerId);
   paint(e);
 });
 cv.addEventListener('pointermove', e => {
-  if (painting && !fill) paint(e);
+  if (painting && (!fill || tool === SEL) && tool !== PASTE) paint(e);
 });
 cv.addEventListener('pointerup', () => {
   painting = false;
 });
 ($('edLevel') as unknown as HTMLSelectElement).onchange = e => load((e.target as HTMLSelectElement).value);
+$('edCopy').onclick = () => {
+  const n = copySelection();
+  msg(
+    n
+      ? n + ' cases copiées : choisissez 📋 Coller puis touchez le coin haut gauche.'
+      : 'Sélectionnez d\u2019abord un rectangle avec ⬚ Sélection.'
+  );
+};
 $('edUndo').onclick = () => {
   const s = undo.pop();
   if (s === undefined) return;

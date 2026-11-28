@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.26
+- Éditeur : sélection, copier et coller de cases
+- Menu « Envoyer un retour » (copie avec l'état de la partie, ou issue GitHub préremplie)
+- Tests automatiques de l'IA des gardes, état par état
+
 ## 1.25
 - Ordre de groupe 👥 (touche F) : les autres personnages suivent le personnage actif
 - Sous-titres visuels des sons (option du menu)

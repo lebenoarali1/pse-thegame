@@ -38,7 +38,10 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Mobile : portrait et paysage, boutons de 44 px, options rares derrière « ⋯ »
 - Musique d'ambiance adaptative (calme, tension, poursuite), volumes musique et effets
 
-### Fait récemment (1.18 à 1.25)
+### Fait récemment (1.18 à 1.26)
+- Éditeur : sélection, copier, coller
+- Menu « Envoyer un retour » : texte, contexte et état de la partie à copier, ou issue GitHub préremplie
+- Tests automatiques de l'IA des gardes (patrouille, détection, poursuite, god, bruit, cigarette, café, assommé et réveil)
 - Ordre de groupe (👥, touche F) : les autres suivent le personnage actif
 - Sous-titres visuels des sons importants (option du menu)
 - Danger lisible sans la couleur : motif du contour des cônes (pointillés, tirets, plein)
@@ -73,7 +76,7 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Installation comme application et mode hors connexion
 
 ### Qualité et livraison
-- TypeScript strict sans `any`, lint, 8 tests unitaires, 38 scénarios de bout en bout
+- TypeScript strict sans `any`, lint, 8 tests unitaires, 40 scénarios de bout en bout
 - Publication automatique sur GitHub Pages après vérifications
 - Documentation en ligne : MCO, architecture, conception, changelog
 - Releases GitHub à chaque tag de version, mises à jour automatiques des dépendances
@@ -90,12 +93,9 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Max : nettoie un rayon d'une case autour de lui quand il ne fait rien (en place)
 
 ### À faire ensuite
-- Éditeur : copier-coller une zone
 - Éditeur : modifier aussi les zones de sol, les escaliers, les portes, les gardes et leurs rondes, les points de départ
 - Navigation complète au clavier et libellés pour lecteur d'écran
-- Bouton « envoyer un retour » qui exporte l'état de la partie
 - Employés qui réagissent aux cris et objets qui tombent
 - Sprites et animations plus soignés
 - Sortir aussi les rondes, les zones et les escaliers dans les fichiers de niveau (les cartes y sont déjà)
-- Tests automatiques de chaque état de l'IA des gardes
 - Passer les tests de bout en bout en TypeScript pour un simple `npm test`

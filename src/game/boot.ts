@@ -18,7 +18,8 @@ import { advDlg, beginRun, recruit } from './dialogues';
 import { doAction, gotoPos } from './powers';
 import { quickLoad, quickSave, rotateView, tapAt, toWorld } from './input';
 import { startMusic, currentMode } from './music';
-import { hear } from './noise';
+import './feedback';
+import { goCoffee, hear, smokeBreak } from './noise';
 import { findPath } from './pathing';
 /* démarrage */
 resize();
@@ -88,6 +89,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:')
   });
 applySelectedLevel();
 window.__G = {
+  smokeBreak,
+  goCoffee,
   applyLevel,
   allLevels,
   commitLevel,
