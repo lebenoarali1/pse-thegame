@@ -35,10 +35,12 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Vidéo d'introduction avec musique de suspense puis d'action, et un temps d'arrêt avant chaque changement de scène pour lire
 - Aide (❓), bulles d'astuces au premier usage, première minute guidée
 - Fin de partie mise en scène, défaites expliquées (qui a vu, où)
-- Mobile : portrait et paysage, boutons de 44 px, options rares derrière « ⋯ »
+- Mobile : portrait et paysage, boutons de 44 px, boutons secondaires regroupés sous le bouton chapeau ⚙
 - Musique d'ambiance adaptative (calme, tension, poursuite), volumes musique et effets
 
-### Fait récemment (1.18 à 1.29)
+### Fait récemment (1.18 à 1.30)
+- Bouton chapeau ⚙ (boutons secondaires regroupés), pouvoirs allégés, mode god avec portes ouvertes et bouton des pouvoirs à condition
+- Page « Niveaux » de la documentation et revue générale des dialogues (dont la terrasse de l'étage 14)
 - Mini jeux de la démo : combat contre le DG (Max), digicode de la porte du serveur (Nadia), caméra à l'entrée du serveur
 - Mise à jour graphique générale (sols, murs, meubles, personnages, lumière, fond, interface)
 - Étage 14 (pot de départ de Sam) : carte 60 x 40, 25 invités, 4 actes (managers saouls, beer pong, feuilles et pétard, terrasse), code d'accès 0504, mini-jeu de beer pong, ivresse, mise à pied, événement bonus de Nico
@@ -89,6 +91,7 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 ## 2. Fonctionnalités attendues
 
 ### Prochaine étape
+- Valider ou corriger les propositions de la page Niveaux (sous-sols, RDC, étages 1 à 13, étage 15) avant de les écrire
 - Déboguer chaque niveau l'un après l'autre : RDC, puis étage 1, puis étage 2
 
 ### Mini jeux, suites
@@ -104,7 +107,7 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Mode « performance » qui coupe poussière et halos sur les téléphones modestes
 
 ### Étage 14 : pot de départ de Sam, suites
-- Écrire le dialogue définitif de la terrasse (aujourd'hui trois répliques provisoires, marquées « à écrire »)
+- Dialogue de la terrasse : écrit en 1.30, à relire avec l'ensemble de l'histoire (réactions de Sam à chaque acte restent à ajouter)
 - Étage 15 (direction générale) : la porte de la terrasse mène aujourd'hui à l'écran de fin de l'étage 14
 - Titubement visible des héros et des invités saouls, musique et sons de soirée (beer pong, santé, vomi)
 - Plus de répliques propres à chaque invité (aujourd'hui des listes par rôle) et réactions de Sam à chaque acte
@@ -120,6 +123,8 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Max : nettoie un rayon d'une case autour de lui quand il ne fait rien (en place)
 
 ### À faire ensuite
+- Revue des dialogues : relecture à voix haute des textes des niveaux à venir au fur et à mesure de leur écriture ; réactions de Sam à chaque acte de l'étage 14
+- Le mode god pourrait lever aussi la condition « corps assommé » du déguisement et du chariot (non fait : à décider)
 - Niveaux : créer les 20 niveaux (4 sous-sols, RDC, 15 étages) et les débloquer un par un ; aujourd'hui seule la démo est jouable
 - Éditeur et fonds de carte : choisir pour chaque niveau le fond de carte par défaut, renommer, supprimer et dupliquer un fond de carte, voir un aperçu dans l'écran de choix du niveau
 - Éditeur : un fond de carte avec un nombre d'étages variable (aujourd'hui toujours 3) et ses propres escaliers, gardes, rondes et points de départ, pour que chaque niveau ait sa carte complète

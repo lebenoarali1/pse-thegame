@@ -74,6 +74,9 @@ export const ACT: Record<string, Action[]> = {
   ]
 };
 
+/** Pouvoirs qui exigent une condition (costume, ordinateur, portée) : le mode god peut les lever */
+export const COND_POWERS = ['talk', 'hack', 'clope'];
+
 export const ROLE: Record<string, string> = {
   employe: 'Support',
   vigile: 'Vigile',

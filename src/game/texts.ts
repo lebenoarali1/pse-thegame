@@ -41,30 +41,35 @@ export const CHAT_DEBUT = [
   '17h50, la journée est presque finie.',
   'Encore dix minutes et je pars. Ou pas.',
   "On dirait qu'il y a une annonce, ce soir.",
-  'Le café est froid et le Wi-Fi aussi.'
+  'Le café est froid et le Wi-Fi aussi.',
+  'Vendredi 17h45 : le moment où on ouvre ses mails avec une boule au ventre.'
 ];
 export const CHAT_SOIR = [
   "Tu as vu l'invitation de 18h ? Sans ordre du jour.",
   'Les RH sont dans les couloirs. Mauvais signe.',
   'Je range mon bureau, au cas où.',
-  'On parle de réorganisation. Ça veut dire quoi, déjà ?'
+  'On parle de réorganisation. Ça veut dire quoi, déjà ?',
+  "Quand un manager dit « on se voit à 18h », ce n'est jamais pour un pot."
 ];
 export const CHAT_PLAN = [
   '18h approche. Personne ne regarde son téléphone, tout le monde le regarde.',
   'Les cartons arrivent demain, paraît-il.',
   'Si je suis dans la liste, je veux au moins mon pot de départ.',
-  "Respire, c'est juste un plan social."
+  "Respire, c'est juste un plan social.",
+  "J'ai déjà réservé ma place à Pôle emploi. Il paraît que la salle d'attente est mieux chauffée."
 ];
 export const CHAT_NOIR = [
   'Encore une coupure de courant. Ça sent le plan social.',
   "Qui a éteint ? Les économies d'énergie, déjà ?",
-  "Je n'y vois rien. C'est nouveau, ce management."
+  "Je n'y vois rien. C'est nouveau, ce management.",
+  'Dans le noir, tout le monde a la même valeur ajoutée.'
 ];
 export const CHAT: Record<string, string[]> = {
   vigile: [
     'Rien à signaler. Comme toujours.',
     'On m\'a dit \"sécurité renforcée\". Pas \"effectifs\".',
-    'Mon badge fonctionne encore. Pour combien de temps ?'
+    'Mon badge fonctionne encore. Pour combien de temps ?',
+    "Si j'entends un bruit, je vais voir. Si j'en entends deux, je vais voir un peu plus vite."
   ],
   manager: [
     'On va réorganiser tout ça.',
@@ -91,7 +96,7 @@ export function introSteps() {
     },
     {
       w: 'nadege',
-      t: "Ça veut dire que dans un quart d'heure, on n'a plus de badge, plus de bureau et plus de mutuelle. Même toi, et tu n'as même pas de contrat."
+      t: "« Évolution des effectifs », ça veut dire que les effectifs évoluent vers la sortie. Dans un quart d'heure, plus de badge, plus de bureau, plus de mutuelle. Même toi, alors que légalement tu n'existes pas."
     },
     { w: 'nadege', t: "Au fait, tu as quel âge, déjà ? Je n'ai jamais osé demander." },
     {
@@ -110,33 +115,43 @@ export function introSteps() {
           fx: () => {
             ST.S.age = 7;
           },
-          r: [{ w: 'nadege', t: 'Ça explique le montant de ta gratification. Je ne pose plus de question.' }]
+          r: [
+            {
+              w: 'nadege',
+              t: "Sept ans. Ça explique la gratification : en argent de poche, c'est presque correct."
+            }
+          ]
         },
         {
           t: 'Soixante-dix-sept ans.',
           fx: () => {
             ST.S.age = 77;
           },
-          r: [{ w: 'nadege', t: 'Un stagiaire senior ! Tu as connu la disquette, alors. Respect.' }]
+          r: [
+            {
+              w: 'nadege',
+              t: "Un stagiaire senior ! Tu as connu la disquette. Et le mot de passe sur post-it, c'était toi."
+            }
+          ]
         }
       ]
     },
     {
       w: 'nadege',
-      t: "Bref. Au 2e étage, il y a le coffre du DG. Vasseur y planque de quoi lui faire très mal, donc de quoi garder nos postes. Moi, je m'occupe de l'informatique. Toi, tu te faufiles, comme tout bon stagiaire."
+      t: "Bref. Au 2e étage, le coffre du DG. Vasseur y planque un dossier qui peut le couler : photos, comptes, tout. C'est notre assurance emploi. Moi, je m'occupe de l'informatique. Toi, tu te faufiles, comme tout bon stagiaire."
     },
     { w: 'kevin', t: "On n'est que deux ?" },
     {
       w: 'nadege',
-      t: "Djibril s'est enfermé dans une salle de réunion du 1er pour pleurer, discrètement, en faisant semblant de répéter un pitch. Et Max, notre homme de ménage, est sûrement aux toilettes du 1er, téléphone en main, et pas pour la raison habituelle."
+      t: "Djibril s'est enfermé dans une salle de réunion du 1er pour pleurer, discrètement, en faisant semblant de répéter un pitch. Et Max, notre homme de ménage, est sûrement aux toilettes du 1er, téléphone en main, et pas pour la raison habituelle. À quatre, on a une équipe. À deux, on a un pot de départ."
     },
     {
       w: 'nadege',
-      t: "Les vigiles ne doivent pas nous voir. Toi surtout : le moindre regard, et l'alerte est donnée. Toi, tu jettes un gobelet : un vigile qui nettoie ne surveille rien. Moi, je lance une clope au second : un vigile qui fume ne surveille presque rien, avec la fumée. Ensuite, je pirate le portillon bleu. Tu cours."
+      t: "Les vigiles ne doivent pas nous voir. Toi surtout : le moindre regard et l'alerte est donnée, ce serait la première fois qu'on remarque ton existence. Toi, tu jettes un gobelet : un vigile qui nettoie ne surveille rien. Moi, je lance une clope à l'autre : un vigile qui fume ne surveille presque rien, avec la fumée. Ensuite, je pirate le portillon bleu. Tu cours."
     },
     {
       w: 'nadege',
-      t: "Le plan en quatre temps. Un : on monte au 1er chercher Djibril et Max. Deux : il nous faut le code du coffre, il est sur le serveur de la salle serveur, ou dans la poche du DG. Trois : toi, tu passes par la gaine pour ouvrir le coffre. Quatre : tout le monde ressort par l'ascenseur de service. La liste des étapes est en haut à gauche, touchez-la pour la relire."
+      t: "Le plan en quatre temps. Un : on monte au 1er chercher Djibril et Max. Deux : il nous faut le code du coffre, il est sur le serveur de la salle serveur, ou dans la poche du DG. Trois : toi, tu passes par la gaine pour ouvrir le coffre. Quatre : tout le monde ressort par l'ascenseur de service, clé en poche. La liste des étapes est en haut à gauche, touchez-la pour la relire. Il est 17h45 : on a quinze minutes, la durée d'une réunion normale."
     }
   ];
 }
@@ -162,7 +177,12 @@ export const RECRUIT: Record<string, () => DlgStep[]> = {
         },
         {
           t: 'Il y a un buffet gratuit au 2e étage.',
-          r: [{ w: 'marc', t: "Un buffet ?! Il fallait commencer par là. J'ai le costume pour ça." }]
+          r: [
+            {
+              w: 'marc',
+              t: 'Un buffet ?! Il fallait commencer par là. Je prends la cravate des buffets, celle qui résiste au houmous.'
+            }
+          ]
         },
         {
           t: "Tu peux te faire passer pour n'importe qui ?",
@@ -178,7 +198,7 @@ export const RECRUIT: Record<string, () => DlgStep[]> = {
     },
     {
       w: 'marc',
-      t: "Pour le code du coffre, mon rôle : prendre la tenue d'un manager assommé, puis faire parler la manageuse en chef. Elle sait où le code est rangé, et elle adore qu'on l'écoute."
+      t: "Pour le code du coffre, mon rôle : prendre la tenue d'un manager assommé, puis faire parler la manageuse en chef. Elle sait où le code est rangé, et elle adore qu'on l'écoute : personne ne l'a fait depuis 2017."
     }
   ],
   jordan: () => [
@@ -187,7 +207,10 @@ export const RECRUIT: Record<string, () => DlgStep[]> = {
       t: "Hein ? Quoi ? Ah, c'est vous. Je finis mon niveau, deux secondes. Oui, je suis aux toilettes. C'est le seul endroit calme de l'immeuble."
     },
     { w: '$', t: 'On est virés à 18h, Max.' },
-    { w: 'jordan', t: "Ah ouais ? Cool. Je n'aurai plus à nettoyer les toilettes du 2." },
+    {
+      w: 'jordan',
+      t: "Ah ouais ? Cool. Je n'aurai plus à nettoyer les toilettes du 2. Remarquez, ils vont devoir les nettoyer eux-mêmes. Ça, je veux voir."
+    },
     {
       w: '$',
       t: 'Que lui dire ?',
@@ -280,13 +303,15 @@ export const COF_SAY = [
   'Un expresso, ça fait oublier le plan social.',
   'Tu as vu la liste ? Moi non. Je préfère ne pas savoir.',
   "Ce café n'a pas de nom, comme nos postes.",
-  'Un café. Un gobelet. Je commence à voir un schéma.'
+  'Un café. Un gobelet. Je commence à voir un schéma.',
+  "Il paraît qu'un stagiaire se promène avec des gobelets. Moi, je dis que c'est un syndicat."
 ];
 export const SMS_SAY = [
   "Le serveur est en panne ? Moi, je n'ai touché à rien.",
   'Qui a écrit ce SMS ? Le numéro est interne.',
   "On a tous reçu le même message. C'est louche, ou c'est la DSI.",
-  'Je redémarre tout. Ça marche une fois sur deux.'
+  'Je redémarre tout. Ça marche une fois sur deux.',
+  "Un SMS de la DSI à 17h50 un vendredi. Je préfère ne pas l'ouvrir."
 ];
 export const TALK: Record<string, string[]> = {
   lucie: [
@@ -332,7 +357,8 @@ export const PC_SAY = [
   'Quarante mails non lus, dont « Plan social : rien à signaler ».',
   'Dossier « Stratégie 2026 » : un tableau Excel de trois cellules.',
   'Historique : « comment se faire licencier avec la prime ». Pas le premier.',
-  "Fond d'écran : le DG au ski. Casque de ski, sourire de requin."
+  "Fond d'écran : le DG au ski. Casque de ski, sourire de requin.",
+  'Corbeille : « Liste_effectifs_V12_FINALE_vraiment.xlsx ». La V13 sort à 18h.'
 ];
 
 /** Astuces affichées une seule fois, au premier usage (clé = id de pouvoir ou événement). */

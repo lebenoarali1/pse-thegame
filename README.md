@@ -19,6 +19,7 @@ Ajouter `#novid` à l'URL pour sauter la vidéo d'intro. Le déploiement sur Git
 ## Documents
 
 - `docs/GAME_DESIGN.md` : histoire, personnages, pouvoirs, règles, étages, solutions, backlog. C'est la référence à modifier pour piloter le projet.
+- `docs/NIVEAUX.md` : fiche de chaque niveau (synopsis, déclenchement, sortie, événements scriptés, actions obligatoires), à tenir à jour à chaque nouveau niveau.
 - `docs/ARCHITECTURE.md` : carte des fichiers et marche à suivre pour ajouter un pouvoir, un PNJ, un étage ou un texte.
 Les docs sont aussi publiées en ligne : https://lebenoarali1.github.io/pse-thegame/docs/
 

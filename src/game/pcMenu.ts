@@ -203,7 +203,7 @@ export function lightsTick() {
         e,
         SWITCH[f],
         4,
-        ['Disjoncteur...', 'Encore une coupure.'],
+        ['Disjoncteur, encore.', 'Encore une coupure.'],
         'Je retourne rallumer.',
         0,
         PRI.lumiere
@@ -250,7 +250,7 @@ export function cutLights(f: number, c: Character) {
       best,
       SWITCH[f],
       4,
-      ['Disjoncteur...', 'Encore une coupure.'],
+      ['Disjoncteur, encore.', 'Encore une coupure.'],
       'Qui a coupé la lumière ?!',
       0,
       PRI.lumiere

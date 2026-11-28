@@ -178,6 +178,25 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 17.11 | Fond de ville nocturne flou derrière le bâtiment, tranche du bâtiment visible sous le sol, poussière légère dans la lumière (désactivée par l'option d'animations réduites) |
 | 17.12 | Sur téléphone (390 px), les quatre boutons d'action tiennent sur une ligne et le jeu reste fluide |
 
+## 18. Bouton chapeau, pouvoirs allégés, mode god, dialogues
+
+| N° | À vérifier |
+|---|---|
+| 18.1 | En haut à droite, seuls Pause, Vitesse et le bouton ⚙ restent visibles ; ⚙ déplie un panneau avec quatre groupes (Jeu, Vue, Partie, Triche) |
+| 18.2 | Dans le panneau : Groupe, Cônes, Tactique, rotation gauche et droite, zoom + et -, Menu, Aide, Son, Sauver, Charger, État, God, Debug (le bouton Temps n'apparaît qu'en mode debug) |
+| 18.3 | Un appui sur la carte, la touche Échap ou ⚙ referme le panneau, sans donner d'ordre de déplacement ; ouvrir le menu, l'aide, l'état ou une sauvegarde referme aussi le panneau |
+| 18.4 | Sur téléphone (390 px et 844 x 390), le panneau tient à l'écran et tous ses boutons font au moins 44 px |
+| 18.5 | Les touches G, D, F, V, H, virgule et point fonctionnent toujours, panneau fermé |
+| 18.6 | La barre des pouvoirs affiche l'icône et le nom seulement ; la description passe en infobulle (survol) ; la pastille bleue de Kévin indique les gobelets restants ; « Courir » devient une icône sur petit écran |
+| 18.7 | Sur téléphone (390 px), les quatre pouvoirs de Djibril ou Nadia tiennent sans défilement ou avec un défilement discret |
+| 18.8 | Mode god : toutes les portes (bleues, rouge, DG, serveur) sont ouvertes et franchissables ; en le coupant, elles se referment (rien n'est resté déverrouillé) |
+| 18.9 | Mode god : un bouton « Pouvoirs à condition : libres » apparaît au dessus de la barre des pouvoirs ; il bascule en « normaux » ; il disparaît quand le mode god est coupé |
+| 18.10 | Conditions libres : Djibril baratine sans costume et à distance (11 cases, sans être de face), Nadia pirate un PC à distance, la clope de Nadia porte au delà de 9 cases ; une pastille 👼 marque les pouvoirs concernés |
+| 18.11 | Conditions normales (bouton sur « normaux ») : le déguisement, la portée et la présence devant le PC sont de nouveau exigés |
+| 18.12 | Docs : la page « Niveaux » est dans le menu du site de documentation (synopsis, déclenchement, sortie, événements, actions obligatoires ; le code 0504 comme sortie du niveau 13 et accès à l'étage 14) |
+| 18.13 | Dialogues : intro, recrutements de Djibril et de Max, entrée aux étages 1 et 2, équipe au complet, pot de l'étage 14 (intro, passages d'acte, terrasse) sont réécrits ; aucun texte « à écrire » ne reste dans le jeu |
+| 18.14 | L'événement du DG annonce 17h53 (heure de l'horloge à 320 s) |
+
 ## 8. Dialogues
 
 | N° | À vérifier |

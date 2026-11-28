@@ -70,6 +70,11 @@ export function updateDoors() {
     const k = d.f + ',' + d.x + ',' + d.y,
       cx = d.x + 0.5,
       cy = d.y + 0.5;
+    /* mode god : toutes les portes sont ouvertes, sans rien verrouiller pour la suite */
+    if (ST.god) {
+      ST.S.dOpen[k] = true;
+      continue;
+    }
     let open = false;
     if (d.l !== 3 && (ST.S.doorHack[k] || 0) > ST.S.t) open = true;
     if (!open)

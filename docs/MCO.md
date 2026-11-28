@@ -46,7 +46,7 @@ Adresse de debug : ajouter `#novid` pour sauter la vidéo d'intro. En jeu : bout
 1. `git pull` pour récupérer la dernière version.
 2. Modifier dans `src/game/`.
 3. `npm run typecheck`, `npm run lint`, `npm run build`, puis les tests.
-4. Mettre à jour `CHANGELOG.md` (nouvelle ligne de version) et, si une règle change, `docs/GAME_DESIGN.md`.
+4. Mettre à jour `CHANGELOG.md` (nouvelle ligne de version) et, si une règle change, `docs/GAME_DESIGN.md`. Si un niveau change (carte, sortie, événement, action obligatoire), mettre aussi à jour `docs/NIVEAUX.md`.
 5. Commit puis push (`git add -A`, `git commit -m "..."`, `git push`). Messages courts, au présent.
 6. Vérifier dans l'onglet **Actions** de GitHub : coche verte en 30 secondes environ, puis `Ctrl+F5` sur le site.
 

@@ -281,6 +281,8 @@ export interface Store {
   /** Ordre de groupe : les autres personnages suivent le personnage actif */
   follow: boolean;
   god: boolean;
+  /** Mode god : les pouvoirs à condition (déguisement, PC) sont libres */
+  godCond: boolean;
   dbg: boolean;
   assist: boolean;
   zoom: number;

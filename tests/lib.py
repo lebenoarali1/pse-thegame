@@ -32,6 +32,9 @@ class G:
     async def __aexit__(self, *a):
         await self.b.close(); await self.p.stop(); self.srv.shutdown()
     async def ev(self, js): return await self.pg.evaluate(js)
+    async def hub(self, want=True):
+        """Ouvre (ou ferme) le panneau du bouton chapeau ⚙ qui regroupe les boutons secondaires."""
+        if await self.pg.is_visible('#hub') != want: await self.pg.click('#bMore')
     async def run(self, secs):
         """Avance la simulation de `secs` secondes (pas de 0,05 s)."""
         await self.ev(f"(()=>{{let n={int(secs*20)};for(let i=0;i<n;i++){{__G.update(0.05);if(__G.S.over)break}}}})()")

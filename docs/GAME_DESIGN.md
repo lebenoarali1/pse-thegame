@@ -31,10 +31,10 @@ Ordre de découverte : Kévin et Nadia au RDC (dialogue d'intro, choix d'âge), 
 - Code du coffre : Nadia coupe la caméra, craque la porte du serveur et pirate le code, ou Max affronte le DG à sa sortie (mini jeu : 5 coups sur des flèches, 3 vies ; défaite = Max sonné 5 s, bruit, DG sur ses gardes 30 s).
 - Gaëtan : Nadia déclenche un bug sur son PC (aveugle 35 s).
 - Dylan : Kévin lance un gobelet près de la plante (11,11), Dylan va regarder 16 s, la porte des toilettes est libre.
-- Managers : Djibril déguisé en appelle un et le retient ; Max assomme l'autre pour fournir le costume. Pause café des managers à 17h50 (120 s) au nord-est.
+- Managers : Djibril déguisé en appelle un et le retient ; Max assomme l'autre pour fournir le costume. Pause café des managers : action PC de Nadia (45 s), cafétéria au nord-est.
 - Porte rouge niveau 2 en (21,7), escalier montant en (22,7) : Djibril déguisé ouvre, les autres collent derrière.
 
-**Étage 2** : couloir, DRH en ronde, Brigitte à l'accueil, deux caméras, bureau du DG (porte niveau 3). Le DG quitte son bureau à 17h55 (240 s). Kévin prend la gaine (16,8) vers le bureau (16,2), ouvre le coffre (22,1) avec le code, revient par la gaine.
+**Étage 2** : couloir, DRH en ronde, Brigitte à l'accueil, deux caméras, bureau du DG (porte niveau 3). Le DG quitte son bureau à 320 s (17h53 à l'horloge). Kévin prend la gaine (16,8) vers le bureau (16,2), ouvre le coffre (22,1) avec le code, revient par la gaine.
 
 ## Événements chronométrés
 320 s : le DG quitte son bureau. 555 s : dernière minute (la durée totale `TL` vaut 600 s).
@@ -44,6 +44,8 @@ Ordre de découverte : Kévin et Nadia au RDC (dialogue d'intro, choix d'âge), 
 - Solvabilité en furtivité totale sans debug : démontrée par le test 18 (victoire vers 425 s). Risque principal : le temps (600 s) pour un premier essai.
 
 ## Backlog
+Description détaillée de chaque niveau : [NIVEAUX.md](NIVEAUX.md).
+
 Voir [BACKLOG.md](BACKLOG.md) : épopées, user stories, statut (DONE, TODO, IDEE), priorités et ordre de travail.
 
 ## Mise à jour 0.6

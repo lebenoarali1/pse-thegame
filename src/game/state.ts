@@ -17,6 +17,7 @@ ST.showCones = true;
 ST.noLimit = false;
 ST.follow = false;
 ST.god = false;
+ST.godCond = true;
 ST.dbg = false;
 ST.S = null as unknown as GameState;
 ST.view = 0;

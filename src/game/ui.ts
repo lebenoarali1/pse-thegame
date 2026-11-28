@@ -1,8 +1,8 @@
 /** Fichier : Interface : barre des personnages, boutons d'actions, course, mise à jour de l'écran, objectifs */
-import { ST } from './store';
+import { ST, condFree } from './store';
 import { $, PARTY, iso } from './utils';
 import { drunkLabel, partyObjective } from './party/script';
-import { ACT, CCOL } from './castData';
+import { ACT, CCOL, COND_POWERS } from './castData';
 import { TL, cam, getC, selC } from './state';
 import { hintOnce, toast } from './messages';
 import { snd } from './sound';
@@ -88,25 +88,23 @@ export function buildActs() {
     const b = document.createElement('button');
     b.className = 'ab';
     b.id = 'ab' + i;
+    b.title = a.n + ' : ' + a.s;
     b.innerHTML =
       '<span class="ic">' +
       a.i +
-      '</span><div><b>' +
+      '</span><b>' +
       a.n +
       ' <small class="kh">' +
       ['Q', 'E', 'W', 'X'][i] +
-      '</small>' +
-      '</b><small>' +
-      a.s +
-      '</small></div>';
+      '</small></b><span class="bdg"></span>';
     b.onclick = () => pressAct(i);
     box.appendChild(b);
   });
   const r = document.createElement('button');
   r.className = 'ab run';
   r.id = 'abRun';
-  r.innerHTML =
-    '<span class="ic">🏃</span><div><b>Courir <small class="kh">R</small></b><small>Rapide mais bruyant</small></div>';
+  r.title = 'Courir : rapide mais bruyant';
+  r.innerHTML = '<span class="ic">🏃</span><b>Courir <small class="kh">R</small></b>';
   r.onclick = toggleRun;
   box.appendChild(r);
 }
@@ -151,6 +149,17 @@ export function pressAct(i: number) {
   }
 }
 ST.lastUI = 0;
+/** Bouton du mode god au dessus des pouvoirs : lève ou rétablit les conditions des pouvoirs */
+export function updateGodUI() {
+  const b = $('godCond'),
+    show = ST.god;
+  b.style.display = show ? 'flex' : 'none';
+  if (!show) return;
+  b.classList.toggle('on', ST.godCond);
+  b.setAttribute('aria-pressed', String(ST.godCond));
+  const t = ST.godCond ? '👼 Pouvoirs à condition : libres' : '👼 Pouvoirs à condition : normaux';
+  if (b.textContent !== t) b.textContent = t;
+}
 /** Met à jour l'interface (chrono, jauges, objectifs) */
 export function updateUI() {
   const t = ST.S.t,
@@ -274,8 +283,13 @@ export function updateUI() {
     const cd = [c.cd.q, c.cd.e, c.cd.w || 0, 0][i];
     b.classList.toggle('act', !!(ST.pend && ST.pend.k === a.k));
     b.classList.toggle('cd', cd > 0);
-    if (a.k === 'throw')
-      b.querySelector<HTMLElement>('small:last-child')!.textContent = 'Il en reste ' + ST.S.team.throws;
+    b.classList.toggle('free', condFree() && COND_POWERS.includes(a.k));
+    if (a.k === 'throw') {
+      const g = b.querySelector<HTMLElement>('.bdg')!;
+      g.textContent = String(ST.S.team.throws);
+      g.classList.add('show');
+      b.title = a.n + ' : ' + a.s + ' (il en reste ' + ST.S.team.throws + ')';
+    }
   });
   $('abRun') && $('abRun').classList.toggle('on', c.run);
   for (let i = 0; i < 3; i++) {
@@ -293,7 +307,8 @@ export function updateUI() {
   $('bPause').classList.toggle('on', ST.paused);
   $('bSpeed').classList.toggle('on', ST.spd === 2);
   $('bAssist').classList.toggle('on', ST.assist);
-  $('bSnd').textContent = ST.muted ? '🔇' : '🔊';
+  $('bSnd').firstElementChild!.textContent = ST.muted ? '🔇' : '🔊';
+  updateGodUI();
 }
 /** Liste complète des étapes indispensables, avec ce qui est fait et qui doit agir (E2-6). */
 /** Liste des objectifs en HTML : fait, en cours, à faire */

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.30
+- Interface allégée : un bouton chapeau ⚙ regroupe les boutons secondaires (jeu, vue, partie, triche) ; seuls Pause et Vitesse restent visibles en haut à droite
+- Pouvoirs allégés : icône et nom seulement, description en infobulle, pastille du nombre de gobelets, « Courir » en icône sur petit écran ; l'objectif se résume sur trois lignes sur téléphone
+- Mode god : toutes les portes ouvertes ; un bouton au dessus des pouvoirs lève ou rétablit les conditions (baratin sans costume, piratage d'un PC à distance, portée de la clope)
+- Docs : nouvelle page « Niveaux » (synopsis, déclenchement, sortie, événements scriptés, actions obligatoires de la démo, de l'étage 14 et des niveaux à venir ; le code 0504 sort du niveau 13)
+- Revue des dialogues : intro, recrutements, répliques d'ambiance, entrées aux étages 1 et 2, équipe au complet, pot de l'étage 14 (intro, actes, vrai dialogue de la terrasse), écran de victoire
+- Correction : l'heure du DG affichée (17h53) correspond à l'horloge
+
 ## 1.29
 - Mini jeu du DG : Max affronte M. Vasseur au contact (5 coups à enchaîner sur les flèches, 3 vies). Défaite : Max sonné 5 s, bruit, le DG reste sur ses gardes 30 s. Victoire : le DG est assommé et Max prend le code
 - Salle serveur plus difficile pour Nadia : porte sécurisée (digicode, mini jeu de mémoire de 5 touches, 3 essais, alarme et verrou bloqué 25 s en cas d'échec ; ouverte 30 s puis refermée) et caméra qui surveille l'entrée (coupée par un PC de l'étage)

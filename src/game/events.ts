@@ -29,7 +29,7 @@ export const EVENTS = [
       e.scan = null;
       e.wait = 0;
       e.state = 'patrol';
-      toast('17h55 · Le DG quitte son bureau : réunion à préparer. Le bureau est libre !', 'w');
+      toast('17h53 · Le DG quitte son bureau : réunion à préparer. Le bureau est libre !', 'w');
       snd(440, 0.15, 'triangle', 0.05);
     }
   },

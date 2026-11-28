@@ -1,5 +1,5 @@
 /** Fichier : Mise à jour des personnages joueurs : déplacement, ordres, portes, escaliers, actions en cours */
-import { ST } from './store';
+import { ST, condFree } from './store';
 import { $, PARTY, rnd } from './utils';
 import { DOORS, KEYS, TERMS, cam, getE } from './state';
 import { say, toast } from './messages';
@@ -426,7 +426,7 @@ export function arrive(c: Character, o: Order) {
     }
     if (o.kind === 'term') {
       const name = TERMS[o.f + ',' + o.x + ',' + o.y]!;
-      if (d > 2) {
+      if (d > 2 && !condFree()) {
         say(c, 'Je dois être devant le PC.', 1.8);
         return;
       }

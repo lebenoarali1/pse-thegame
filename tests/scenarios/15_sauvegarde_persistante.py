@@ -7,7 +7,7 @@ async def main():
             if await g.ev("!!__G.dlg"): await g.ev("__G.advDlg()")
         await g.run(5)
         t0 = await g.ev("__G.S.t")
-        await g.pg.click('#bSave')
+        await g.hub(); await g.pg.click('#bSave')
         assert await g.ev("!!localStorage.getItem('plansocial.save')"), "sauvegarde absente du stockage"
         await g.pg.reload(); await g.pg.wait_for_timeout(400)
         assert await g.pg.is_visible('#bResume'), "bouton Reprendre attendu"

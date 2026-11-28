@@ -106,7 +106,7 @@ export function win() {
     Math.floor(left / (TL / 15)) +
     ' min ' +
     (left % (TL / 15) ? Math.round(((left % (TL / 15)) / (TL / 15)) * 60) : 0) +
-    ' s avant la réunion de 18h. Le plan social va devoir négocier, ce qui sera une première pour la direction. ' +
+    ' s avant la réunion de 18h. Le plan social va devoir négocier, ce qui sera une première pour la direction. Vasseur, lui, cherche encore son dossier. ' +
     (ST.S.age === 7
       ? "Kévin, 7 ans (si on l'en croit), a tenu la porte."
       : ST.S.age === 77

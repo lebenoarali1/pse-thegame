@@ -23,23 +23,33 @@
 <div id="tr">
   <button class="ib" id="bPause" title="Pause (Espace)">⏸</button>
   <button class="ib" id="bSpeed" title="Vitesse x2">⏩</button>
-  <button class="ib" id="bCones" title="Afficher ou masquer les cônes de vision (clic droit, appui long)">◔</button>
-  <button class="ib" id="bFollow" title="Ordre de groupe : les autres suivent le personnage actif (F)">👥</button>
-  <button class="ib" id="bMenu" title="Menu">☰</button>
-  <button class="ib" id="bHelp" title="Commandes (H)">❓</button>
-  <button class="ib mob" id="bMore" title="Plus d'options" aria-label="Plus d'options" aria-expanded="false">⋯</button>
-  <button class="ib sec" id="bAssist" title="Vue tactique : tous les gardes visibles">👁</button>
-  <button class="ib" id="bSnd" title="Son">🔊</button>
-  <button class="ib sec" id="bDbg" title="Mode debug (D)">🐞</button>
-  <button class="ib sec" id="bGod" title="Mode god : personne ne vous repère (G)">👼</button>
-  <button class="ib sec dbgonly" id="bLim" title="Debug : temps illimité">∞</button>
-  <button class="ib sec" id="bState" title="Exporter ou importer l'état de la partie">📋</button>
-  <button class="ib sec" id="bSave" title="Sauvegarde rapide (F5)">💾</button>
-  <button class="ib sec" id="bLoad" title="Charger (F9)">📂</button>
-  <button class="ib" id="bRotL" title="Tourner la vue à gauche (,)">⟲</button>
-  <button class="ib" id="bRotR" title="Tourner la vue à droite (.)">⟳</button>
-  <button class="ib" id="bZi" title="Zoom +">＋</button>
-  <button class="ib" id="bZo" title="Zoom -">－</button>
+  <button class="ib" id="bMore" title="Tous les boutons" aria-label="Tous les boutons" aria-expanded="false" aria-controls="hub">⚙</button>
+</div>
+<div id="hub" class="pn" role="group" aria-label="Boutons du jeu">
+  <div class="hg"><h5>Jeu</h5><div class="hr">
+    <button class="ib hb" id="bFollow" title="Ordre de groupe : les autres suivent le personnage actif (F)"><i>👥</i><span>Groupe</span></button>
+    <button class="ib hb" id="bCones" title="Afficher ou masquer les cônes de vision (clic droit, appui long)"><i>◔</i><span>Cônes</span></button>
+    <button class="ib hb" id="bAssist" title="Vue tactique : tous les gardes visibles (V)"><i>👁</i><span>Tactique</span></button>
+  </div></div>
+  <div class="hg"><h5>Vue</h5><div class="hr">
+    <button class="ib hb" id="bRotL" title="Tourner la vue à gauche (,)"><i>⟲</i><span>Gauche</span></button>
+    <button class="ib hb" id="bRotR" title="Tourner la vue à droite (.)"><i>⟳</i><span>Droite</span></button>
+    <button class="ib hb" id="bZi" title="Zoom +"><i>＋</i><span>Zoom</span></button>
+    <button class="ib hb" id="bZo" title="Zoom -"><i>－</i><span>Zoom</span></button>
+  </div></div>
+  <div class="hg"><h5>Partie</h5><div class="hr">
+    <button class="ib hb" id="bMenu" title="Menu"><i>☰</i><span>Menu</span></button>
+    <button class="ib hb" id="bHelp" title="Commandes (H)"><i>❓</i><span>Aide</span></button>
+    <button class="ib hb" id="bSnd" title="Son"><i>🔊</i><span>Son</span></button>
+    <button class="ib hb" id="bSave" title="Sauvegarde rapide (F5)"><i>💾</i><span>Sauver</span></button>
+    <button class="ib hb" id="bLoad" title="Charger (F9)"><i>📂</i><span>Charger</span></button>
+    <button class="ib hb" id="bState" title="Exporter ou importer l'état de la partie"><i>📋</i><span>État</span></button>
+  </div></div>
+  <div class="hg"><h5>Triche</h5><div class="hr">
+    <button class="ib hb" id="bGod" title="Mode god : personne ne vous repère, portes ouvertes (G)"><i>👼</i><span>God</span></button>
+    <button class="ib hb" id="bDbg" title="Mode debug (D)"><i>🐞</i><span>Debug</span></button>
+    <button class="ib hb dbgonly" id="bLim" title="Debug : temps illimité"><i>∞</i><span>Temps</span></button>
+  </div></div>
 </div>
 <div id="fl"></div>
 <div id="cap" aria-live="polite"></div>
@@ -48,6 +58,7 @@
 <div id="pcm"></div>
 <div id="dlg"><div class="dbox"><div class="dh"><i id="dAv"></i><b id="dWho"></b><button id="dBack" aria-label="Réplique précédente" style="visibility:hidden">◀ Retour</button><button id="dSkip">Passer</button></div><div id="dTxt"></div><div id="dCh"></div><div id="dHint">Toucher pour continuer · clic droit ou ◀ pour revenir</div></div></div>
 <div id="bt">
+  <button id="godCond" aria-pressed="true" style="display:none"></button>
   <div id="acts"></div>
   <div id="cards"></div>
 </div>

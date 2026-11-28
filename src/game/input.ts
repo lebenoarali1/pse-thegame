@@ -6,7 +6,8 @@ import { $, PARTY, ROT, clamp, iso, vw } from './utils';
 import { partyResume } from './party/script';
 import { rebuildFloors } from './renderFloors';
 import { WA } from './renderShapes';
-import { buildActs, pressAct, selectChar, toggleRun } from './ui';
+import { buildActs, pressAct, selectChar, toggleRun, updateGodUI } from './ui';
+import { updateDoors } from './movement';
 import { doAction, gotoPos } from './powers';
 import { say, toast } from './messages';
 import { ACT } from './castData';
@@ -306,6 +307,11 @@ cv.addEventListener('contextmenu', e => {
 });
 cv.addEventListener('pointerdown', e => {
   if (e.button === 2) return;
+  /* un appui sur la carte referme d'abord le panneau des boutons, sans donner d'ordre */
+  if ($('hub').classList.contains('show')) {
+    setHub(false);
+    return;
+  }
   lpFired = false;
   lpClear();
   if (e.pointerType === 'touch')
@@ -423,6 +429,7 @@ window.addEventListener('keydown', e => {
       i = j.findIndex(c => c.id === ST.S.sel);
     selectChar(j[(i + 1) % j.length].id);
   } else if (k === 'escape') {
+    setHub(false);
     ST.pend = null;
     $('ban').style.display = 'none';
   } else if (k === '+' || k === '=') setZoom(ST.zoom * 1.15);
@@ -482,7 +489,19 @@ $('bRotR').onclick = () => rotateView(1);
 $('bGod').onclick = () => {
   ST.god = !ST.god;
   $('bGod').classList.toggle('on', ST.god);
-  toast(ST.god ? 'Mode god : personne ne vous repère' : 'Mode god désactivé', 'w');
+  toast(ST.god ? 'Mode god : personne ne vous repère, portes ouvertes' : 'Mode god désactivé', 'w');
+  if (ST.S) updateDoors();
+  updateGodUI();
+};
+$('godCond').onclick = () => {
+  ST.godCond = !ST.godCond;
+  toast(
+    ST.godCond
+      ? 'Pouvoirs à condition libres : sans déguisement ni ordinateur'
+      : 'Pouvoirs à condition normaux : costume et PC exigés',
+    'w'
+  );
+  updateGodUI();
 };
 $('bLim').onclick = () => {
   ST.noLimit = !ST.noLimit;
@@ -533,11 +552,17 @@ $('obj').onclick = () => {
   $('goalBox').classList.add('show');
 };
 $('goalClose').onclick = () => $('goalBox').classList.remove('show');
-$('bMore').onclick = () => {
-  const o = $('tr').classList.toggle('open');
-  $('bMore').setAttribute('aria-expanded', String(o));
-  $('bMore').classList.toggle('on', o);
-};
+/** Bouton chapeau : ouvre ou ferme le panneau qui regroupe les boutons secondaires */
+export function setHub(open: boolean) {
+  $('hub').classList.toggle('show', open);
+  $('bMore').setAttribute('aria-expanded', String(open));
+  $('bMore').classList.toggle('on', open);
+}
+$('bMore').onclick = () => setHub(!$('hub').classList.contains('show'));
+/* les boutons qui ouvrent une fenêtre ou une sauvegarde referment le panneau */
+['bMenu', 'bHelp', 'bState', 'bSave', 'bLoad'].forEach(id =>
+  $(id).addEventListener('click', () => setHub(false))
+);
 $('bSnd').onclick = () => {
   ST.muted = !ST.muted;
   SET.muted = ST.muted;

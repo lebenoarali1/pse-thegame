@@ -1,12 +1,12 @@
 /** Fichier : Pouvoirs et actions des personnages : gobelet, cigarette, baratin, disco, assommer, déguisement, etc. */
-import { ST } from './store';
+import { ST, condFree } from './store';
 import { caption, say, toast } from './messages';
 import { findPath, los, passable } from './pathing';
 import { ACT } from './castData';
 import { getE } from './state';
 import { snd } from './sound';
 import { spotNear } from './noise';
-import { releaseTalk } from './updateChars';
+import { arrive, releaseTalk } from './updateChars';
 import { PARTY, angDiff } from './utils';
 import { partyAction } from './party/script';
 import { SMK, VENTS } from './levelData';
@@ -177,8 +177,9 @@ export function doAction(c: Character, k: string, arg: ActionArg = { x: 0, y: 0 
       return;
     }
     const d = Math.hypot(e.x - c.x, e.y - c.y),
-      vis = los(c.f, c.x, c.y, e.x, e.y);
-    if (c.disguise) {
+      vis = los(c.f, c.x, c.y, e.x, e.y),
+      dis = !!c.disguise || condFree();
+    if (dis) {
       if (d > 11 || !vis) {
         toast('Il faut que le PNJ soit en vue (11 cases max)', 'w');
         return;
@@ -193,7 +194,7 @@ export function doAction(c: Character, k: string, arg: ActionArg = { x: 0, y: 0 
         return;
       }
     }
-    if (c.disguise && d > 2.2) {
+    if (dis && d > 2.2) {
       e.path = [];
       e.look = null;
       e.det = 0;
@@ -235,6 +236,14 @@ export function doAction(c: Character, k: string, arg: ActionArg = { x: 0, y: 0 
     const kind = arg.kind;
     const tx = arg.x + 0.5,
       ty = arg.y + 0.5;
+    if (condFree() && kind === 'term') {
+      /* mode god : Nadia pirate le PC à distance, sans se déplacer */
+      const o: Order = { k: 'hack', f: c.f, x: arg.x, y: arg.y, kind };
+      c.path = [];
+      c.order = o;
+      arrive(c, o);
+      return;
+    }
     gotoPos(c, tx, ty, { k: 'hack', f: c.f, x: arg.x, y: arg.y, kind });
   } else if (k === 'clope') {
     const e = arg && getE(arg.eid);
@@ -251,7 +260,7 @@ export function doAction(c: Character, k: string, arg: ActionArg = { x: 0, y: 0 
       return;
     }
     const d = Math.hypot(e.x - c.x, e.y - c.y);
-    if (d > 9.5) {
+    if (d > 9.5 && !condFree()) {
       toast('Trop loin (9 cases max)', 'w');
       return;
     }

@@ -16,6 +16,6 @@ async def main():
         assert await n() == 0, "l'astuce ne doit pas se répéter"
         seen = await g.ev("JSON.parse(localStorage.getItem('plansocial.hints')||'[]')")
         assert 'throw' in seen and 'move' in seen, seen
-        await g.pg.click('#bHelp'); await g.pg.click('#helpHints')
+        await g.hub(); await g.pg.click('#bHelp'); await g.pg.click('#helpHints')
         assert await g.ev("localStorage.getItem('plansocial.hints')") is None, "les astuces doivent être réinitialisées"
         assert not g.errs, g.errs

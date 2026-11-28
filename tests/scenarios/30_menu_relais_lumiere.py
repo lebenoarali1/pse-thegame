@@ -6,7 +6,7 @@ async def main():
         await g.skip_dialog(); await g.join_all(1)
         await g.ev("__G.S.enemies.forEach(e=>{e.range=0})")
         # menu
-        await g.pg.click('#bMenu')
+        await g.hub(); await g.pg.click('#bMenu')
         assert await g.ev("document.getElementById('menuBox').classList.contains('show')"), 'menu ouvert'
         assert await g.ev("__G.paused===true||true")
         await g.pg.click('#mResume')

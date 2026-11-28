@@ -79,36 +79,48 @@ export const HERO_SAY: Record<string, string[]> = {
   kevin: ['Salut ! Je suis le stagiaire. Enfin, un stagiaire.', 'Vous avez vu Sam ? Il a du charisme.'],
   nadege: ['Il paraît que ça va dégénérer. Je prends des notes.', 'Je ne dis rien. Je regarde.'],
   marc: ['Vous permettez que je vous fasse un toast ?', 'La soirée est réussie, non ? Dites oui.'],
-  jordan: ['Je vous ressers ? Je suis de la maison.', "Ne bougez pas, j'essuie après vous."]
+  jordan: [
+    'Je vous ressers ? Je suis de la maison.',
+    "Ne bougez pas, j'essuie après vous.",
+    "Je nettoie ici depuis six ans. Vous ne vous souvenez pas de moi, c'est normal."
+  ]
 };
 
 /** Répliques des managers avant d'avoir parlé (refus) et après (ils trinquent) */
 export const MGR_REFUSE = [
   'Je ne bois pas en service. Ça se voit, non ?',
   'Pas maintenant. Je suis en pleine réflexion stratégique.',
+  "Boire avec les subordonnés ? C'est contraire à mon plan de carrière.",
   'On se connaît ? Présentez-vous avant de me tendre un verre.'
 ];
 export const MGR_ACCEPT = [
   'Bon. Un seul. Pour Sam.',
   'Allez, à la santé de ceux qui restent.',
-  'Vous êtes sympathique, vous. Servez-moi.'
+  'Vous êtes sympathique, vous. Servez-moi.',
+  "Je ne dirai pas non. Je ne dirai rien non plus, c'est off."
 ];
 export const MGR_TALK = [
   'Sam va nous manquer. Moi, un peu moins que le budget.',
   "Quinze ans dans la maison. Ça ne s'arrose pas, ça se noie.",
   "Tout le monde me croit froid. En fait, c'est la clim.",
-  'Je vais être clair : je ne suis pas clair.'
+  'Je vais être clair : je ne suis pas clair.',
+  "Un pot de départ, c'est un comité de pilotage avec des chips.",
+  "Je suis venu pour l'ambiance. Je repars avec un plan d'action."
 ];
 export const STAFF_TALK = [
   'Sam nous quitte pour une boîte avec un baby-foot. Traître.',
   'Il y a des chips ? Il y a des chips. Tout va bien.',
   "J'ai dit à mon manager ce que je pensais. Dans ma tête.",
-  'On joue au beer pong plus tard. Je suis excellent. Sobre, moins.'
+  'On joue au beer pong plus tard. Je suis excellent. Sobre, moins.',
+  "Le gâteau est au rayon « surgelés » depuis mardi. C'est le charme de la maison.",
+  "J'ai vérifié : le pot de départ est dans le budget. La vodka, c'est « fournitures »."
 ];
 export const DRUNK_SAY = [
   'Hips !',
   "Je t'aime bien, toi. Tu ressembles à quelqu'un.",
   'Le sol bouge. Ou alors, le bureau.',
   'Encore un ? Encore un.',
-  'Je dirige. Je dirige très bien.'
+  'Je dirige. Je dirige très bien.',
+  'Je vais être transparent : je vois deux Sam, et ils sont tous les deux mieux payés.',
+  'Si on faisait un point ? Là. Sur la table. Avec les gobelets.'
 ];

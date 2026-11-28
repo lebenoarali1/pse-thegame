@@ -375,9 +375,9 @@ function endAct1() {
   talk([
     {
       w: 'sam',
-      t: 'Les managers sont partis ? Parfait. Place au beer pong : trois manches, et le vainqueur a ma bénédiction.'
+      t: 'Les managers sont partis en taxi ? La hiérarchie est horizontale, enfin la fête commence. Place au beer pong : trois manches, et le vainqueur a ma bénédiction.'
     },
-    { w: 'nadege', t: 'Choisissez bien qui joue : plus on a bu, moins on vise.' }
+    { w: 'nadege', t: 'Choisissez bien qui joue : plus on a bu, moins on vise. Kévin, ne te propose pas.' }
   ]);
 }
 function endAct2() {
@@ -388,8 +388,14 @@ function endAct2() {
   logEvent('Les cravates tombent : impossible de reconnaître les managers', 'g');
   toast(actTitle(3) + ' : trouvez des feuilles pour rouler un pétard', 'g');
   talk([
-    { w: 'sam', t: "Dernier rituel : un petit pétard pour mon départ. Quelqu'un a des feuilles ?" },
-    { w: 'marc', t: "Attention : on ne sait plus qui est manager. Demander à l'un d'eux serait une erreur." }
+    {
+      w: 'sam',
+      t: "Dernier rituel : un petit pétard pour mon départ. C'est la tradition de la maison depuis 2009, la direction n'a jamais rien vu, elle ne monte pas. Quelqu'un a des feuilles ?"
+    },
+    {
+      w: 'marc',
+      t: "Attention : sans cravate, impossible de reconnaître un manager. Demander à l'un d'eux, c'est la mise à pied assurée."
+    }
   ]);
 }
 function endAct3() {
@@ -416,9 +422,29 @@ function gatherDialog() {
   p.gathered = true;
   talk(
     [
-      { w: 'sam', t: '[Dialogue de la terrasse à écrire] Merci à tous, la soirée était parfaite.' },
-      { w: 'kevin', t: '[À écrire] Sam, la porte du dernier étage, elle est derrière toi.' },
-      { w: 'sam', t: '[À écrire] Vous avez gagné ça. Allez-y, la chaîne de validation est complète.' }
+      {
+        w: 'sam',
+        t: "Quinze ans dans cette maison. Je pars avec un carton, une plante verte et le souvenir ému d'une imprimante qui marchait."
+      },
+      {
+        w: 'jordan',
+        t: "Moi, c'était le meilleur poste : personne ne vous cherche quand vous passez la serpillère."
+      },
+      {
+        w: 'nadege',
+        t: 'Sam, la porte du dernier étage est verrouillée par une chaîne de validation, et on vient de la valider en buvant. Qui a conçu ça ?'
+      },
+      {
+        w: 'sam',
+        t: "Moi. Mon dernier projet : un circuit que personne ne peut contourner, sauf en faisant la fête. La direction a signé sans lire, comme d'habitude."
+      },
+      { w: 'marc', t: 'Donc Vasseur est juste au-dessus ?' },
+      {
+        w: 'sam',
+        t: "Il répète son annonce devant le miroir de son bureau d'angle. Il lit ses fiches à voix haute et il se trouve convaincant. Montez, et ne lui dites pas que c'était un pot de départ : pour lui, c'est un séminaire de cohésion."
+      },
+      { w: 'kevin', t: 'Et vous, Sam, vous ne venez pas ?' },
+      { w: 'sam', t: "Moi, j'ai un baby-foot qui m'attend. Allez, hop : dernier étage, tous ensemble." }
     ],
     () => {
       p.open = true;
@@ -523,12 +549,21 @@ export function partyIntro() {
   talk(
     [
       { w: 'kevin', t: 'Étage 14. Le pot de départ de Sam. Il y a des chips.' },
-      { w: 'nadege', t: 'La porte du dernier étage est sur la terrasse. Verrouillée, évidemment.' },
-      { w: 'marc', t: 'Il faut valider la chaîne : managers, tournoi, et un petit extra.' },
-      { w: 'sam', t: 'Bienvenue ! Servez-vous. Je pars, mais pas sans une dernière bêtise.' },
+      {
+        w: 'nadege',
+        t: 'La porte du dernier étage est sur la terrasse. Verrouillée, évidemment. Le DG est juste au-dessus, avec son annonce.'
+      },
+      {
+        w: 'marc',
+        t: 'Il faut valider la chaîne : managers, tournoi, et un petit extra dont je ne dirai pas le nom devant témoins.'
+      },
+      {
+        w: 'sam',
+        t: "Bienvenue ! Servez-vous, c'est la direction qui régale. Enfin, c'est moi, avec ma prime de départ. Je pars, mais pas sans une dernière bêtise."
+      },
       {
         w: 'jordan',
-        t: 'Acte 1 : faire parler les managers, et les faire boire. Sans trop boire vous-mêmes.'
+        t: 'Acte 1 : faire parler les managers, et les faire boire. Sans trop boire vous-mêmes. Je dis ça, je dis rien.'
       }
     ],
     () => toast(actTitle(1), 'g')

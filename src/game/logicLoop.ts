@@ -22,6 +22,15 @@ function autoSave(f: number) {
   writeSave(ST.lastSave);
   toast('Sauvegarde automatique : étage ' + f, 'g');
 }
+/** Réplique de transition quand l'équipe atteint un nouvel étage : elle raconte où l'on en est */
+function storyBeat(f: number) {
+  const c = ST.S.chars.find(q => q.joined && !q.out && q.f === f);
+  if (!c) return;
+  if (f === 1)
+    say(c, "Premier étage : l'open space. Souriez, c'est filmé, et personne ne regarde les images.", 4);
+  else if (f === 2)
+    say(c, 'Deuxième étage : le tapis est plus épais, et les gens plus payés et plus méfiants.', 4);
+}
 let followT = 0;
 /** Ordre de groupe : les personnages au repos rejoignent le personnage actif (une fois toutes les 0,8 s) */
 function followLeader(dt: number) {
@@ -64,6 +73,12 @@ export function update(dt: number) {
   if (top > (Number(ST.S.flags.maxF) || 0)) {
     ST.S.flags.maxF = top;
     autoSave(top);
+    storyBeat(top);
+  }
+  if (!ST.S.flags.beatTeam && ST.S.chars.every(c => c.joined)) {
+    ST.S.flags.beatTeam = true;
+    const n = ST.S.chars.find(c => c.id === 'nadege' && !c.out);
+    if (n) say(n, 'Quatre. On est quatre. Une équipe, ou un syndicat, selon le point de vue de Vasseur.', 4);
   }
   for (const ev of EVENTS)
     if (!ST.S.ev[ev.t] && ST.S.t >= ev.t) {
