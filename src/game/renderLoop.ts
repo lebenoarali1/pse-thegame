@@ -10,6 +10,8 @@ import { conePoly } from './pathing';
 import { SWITCH } from './pcMenu';
 import { bubble, drawBar, drawBody, drawCamera, drawPerson } from './renderPeople';
 /* boucle de rendu */
+const ST_BEAT=12;
+const IDLE_ANIM: Record<string,string>={kevin:'cup',nadege:'smoke',marc:'phone',jordan:'broom'};
 export const cv: HTMLCanvasElement=$('cv'),ctx=cv.getContext('2d') as CanvasRenderingContext2D,lc=document.createElement('canvas'),lctx=lc.getContext('2d') as CanvasRenderingContext2D;
 export let VW=0,VH=0,DPR=1;
 export function resize(){DPR=Math.min(2,window.devicePixelRatio||1);VW=window.innerWidth;VH=window.innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;lc.width=cv.width;lc.height=cv.height}
@@ -60,7 +62,7 @@ export function render(dt: number){
   for(const c of ST.S.chars){if(c.f!==ST.view||c.hide)continue;
     D.push({d:c.x+c.y,fn:()=>{const[fx,fy]=iso(c.x,c.y);const l=c.disguise||c.id;
       if(c.id===ST.S.sel&&c.joined){ctx.strokeStyle=CCOL[c.id];ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(fx,fy,17+Math.sin(ST.S.t*5)*1.2,8,0,0,7);ctx.stroke()}
-      drawPerson(ctx,fx,fy,{look:l,kind:c.disguise?(c.disguise==='manager'?'manager':'vigile'):c.id,dir:c.face,moving:c.moving&&!(c.busy),idle:(c.idleT||0)>1.5,s:c.small?(ST.S.age===7?.7:.82):1,smoke:c.smoke,hair:(c.id==='kevin'&&ST.S.age===77)?'#e9e9f2':undefined,bodies:ST.S.enemies.some(e=>e.hidden)&&c.id==='jordan'});
+      drawPerson(ctx,fx,fy,{look:l,kind:c.disguise?(c.disguise==='manager'?'manager':'vigile'):c.id,dir:c.face,moving:c.moving&&!(c.busy),idle:(c.idleT||0)>1.5,anim:(c.idleT||0)>1.5?IDLE_ANIM[c.id]:undefined,s:c.small?(ST.S.age===7?.7:.82):1,smoke:c.smoke||((c.idleT||0)>1.5&&c.id==='nadege'),hair:(c.id==='kevin'&&ST.S.age===77)?'#e9e9f2':undefined,bodies:ST.S.enemies.some(e=>e.hidden)&&c.id==='jordan'});
       ctx.fillStyle=CCOL[c.id];ctx.font='700 12px "Barlow Condensed",sans-serif';ctx.textAlign='center';ctx.fillText(c.joined?c.name:'',fx,fy+14);
       if(!c.joined){const bb=Math.sin(ST.S.t*4)*2;ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(fx,fy-60+bb,9,0,7);ctx.fill();ctx.fillStyle='#1a1020';ctx.font='700 13px sans-serif';ctx.fillText('!',fx,fy-55.5+bb)}
       if(c.busy&&c.busy.max){const col=c.busy.k==='hack'?(c.busy.slow?'#ff8ad8':'#4ee3f0'):'#ffd166';drawBar(ctx,fx,fy-62,28,c.busy.t/c.busy.max,col)}
@@ -88,7 +90,7 @@ export function render(dt: number){
     if(a.mode==='hack'){for(const k in TERMS){const[f,x,y]=k.split(',').map(Number);if(f!==ST.view)continue;const[fx,fy]=iso(x+.5,y+.5);ctx.strokeStyle='#4ee3f0';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(fx,fy,20,10,0,0,7);ctx.stroke()}}
           if(a.mode==='tile'){const[fx,fy]=iso(sc.x,sc.y);ctx.strokeStyle='rgba(255,224,138,.5)';ctx.lineWidth=1.5;ctx.setLineDash([5,5]);ctx.beginPath();ctx.ellipse(fx,fy+16,9.5*32,9.5*16,0,0,7);ctx.stroke();ctx.setLineDash([])}}
   /* lumière */
-  const dark=((ST.S.team.lightsOff||{})[ST.view]||0)>ST.S.t;const dk=dark?.9:ST.view===2?.52:.56;
+  const dark=((ST.S.team.lightsOff||{})[ST.view]||0)>ST.S.t;const disco=(ST.S.team.discoUntil||0)>ST.S.t&&ST.S.team.discoF===ST.view;const dk=disco?.66:dark?.74:ST.view===2?.52:.56;
   lctx.setTransform(1,0,0,1,0,0);lctx.globalCompositeOperation='source-over';lctx.clearRect(0,0,lc.width,lc.height);lctx.fillStyle='rgba(8,12,30,'+dk+')';lctx.fillRect(0,0,lc.width,lc.height);
   lctx.setTransform(T,0,0,T,(VW/2-cam.x*ST.zoom)*DPR,(VH/2-cam.y*ST.zoom)*DPR);lctx.globalCompositeOperation='destination-out';
   if(!dark)for(const l of LIGHTS[ST.view]){const[sx,sy]=iso(l[0],l[1],20);lctx.globalAlpha=.9;lctx.drawImage(lightSpr,sx-240,sy-120,480,240)}
@@ -96,6 +98,7 @@ export function render(dt: number){
   for(const e of ST.S.enemies)if(e.f===ST.view&&e.state==='chase'){const[sx,sy]=iso(e.x,e.y,10);lctx.globalAlpha=.6;lctx.drawImage(lightSpr,sx-90,sy-45,180,90)}
   lctx.globalAlpha=1;lctx.globalCompositeOperation='source-over';
   ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(lc,0,0);
+  if(disco){ctx.globalCompositeOperation='lighter';const tt=ST.S.t,pulse=.65+.35*Math.sin(tt*ST_BEAT);for(let i=0;i<5;i++){const hue=(tt*140+i*72)%360,x=(.5+.42*Math.sin(tt*1.7+i*1.3))*cv.width,y=(.5+.4*Math.cos(tt*1.3+i*2.1))*cv.height,r=Math.min(cv.width,cv.height)*.5,gr=ctx.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'hsla('+hue+',100%,60%,'+(.42*pulse)+')');gr.addColorStop(1,'hsla('+hue+',100%,60%,0)');ctx.fillStyle=gr;ctx.fillRect(0,0,cv.width,cv.height)}ctx.globalCompositeOperation='source-over'}
   ctx.setTransform(T,0,0,T,(VW/2-cam.x*ST.zoom)*DPR,(VH/2-cam.y*ST.zoom)*DPR);ctx.globalCompositeOperation='lighter';
   if(!dark)for(const l of LIGHTS[ST.view])if(l[2]){const[sx,sy]=iso(l[0],l[1],14);ctx.globalAlpha=.22;ctx.fillStyle=l[2];ctx.save();ctx.translate(sx,sy);ctx.scale(1,.5);ctx.beginPath();ctx.arc(0,0,120,0,7);ctx.globalAlpha=.09;ctx.fill();ctx.restore()}
   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';

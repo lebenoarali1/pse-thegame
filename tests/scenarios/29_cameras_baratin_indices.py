@@ -8,7 +8,9 @@ async def main():
         # n'importe qui éteint la lumière avec l'interrupteur
         await g.tp('kevin',1,19.0,11.5)
         await g.ev("__G.S.sel='kevin';__G.gotoPos(__G.getC('kevin'),19.5,11.5,{k:'switch'})"); await g.run(6)
-        assert await g.ev("(__G.S.team.lightsOff||{})[1]>__G.S.t"), 'lumière coupée par Kévin'
+        assert await g.pg.is_visible('#swBox'), 'confirmation demandée'
+        await g.pg.click('#swYes')
+        assert await g.ev("(__G.S.team.lightsOff||{})[1]>__G.S.t"), 'lumière coupée par Kévin après confirmation'
         # indices
         await g.run(1); await g.pg.wait_for_timeout(800)
         assert 'code ?' in await g.ev("document.getElementById('clues').textContent"), 'icone indices'

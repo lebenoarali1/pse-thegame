@@ -42,9 +42,8 @@ export function pcChoose(k: string){const c=getC('nadege');if(!pcm||c.out)return
   if((Number(ST.S.flags['pc_'+k])||0)>ST.S.t){toast('Déjà fait il y a peu, attendez un peu','w');return}
   pcClose();if(k==='code'){startBusy(c,'hack',a.t,{what:'code',f:c.f});return}if(k==='cams2'){startBusy(c,'hack',a.t,{what:'cams',f:c.f});return}if(k==='portillon'){startBusy(c,'hack',a.t,{what:'accueil',f:c.f});return}startBusy(c,'hack',a.t,{what:'pcact',act:k,f:c.f})}
 export function lightsTick(){const L=ST.S.team.lightsOff;if(!L)return;for(const k of Object.keys(L)){const f=Number(k);if(!L[f])continue;const id=(ST.S.team.lightsWho||{})[f]||'';const e=id?ST.S.enemies.find(q=>q.id===id):undefined;
-  if(L[f]>ST.S.t&&(!e||e.ko||e.state==='chase'||e.state!=='coffee')){/* le préposé a été pris ou assommé : un autre va rallumer */
-    const r=ST.S.enemies.filter(q=>q.f===f&&!q.ko&&q.type!=='camera'&&q.type!=='dg'&&q.type!=='drh'&&q.state!=='chase'&&q.state!=='break'&&q.id!==id).sort((a,b)=>Math.hypot(a.x-SWITCH[f].x,a.y-SWITCH[f].y)-Math.hypot(b.x-SWITCH[f].x,b.y-SWITCH[f].y))[0];
-    if(r&&sendTo(r,SWITCH[f],4,['Disjoncteur...','Encore une coupure.'],'Personne n\'a rallumé ? J\'y vais.',0,PRI.lumiere)){ST.S.team.lightsWho=ST.S.team.lightsWho||{};ST.S.team.lightsWho[f]=r.id}}
+  /* le même employé, une fois libéré (poursuite finie, réveil), retourne rallumer */
+  if(L[f]>ST.S.t&&e&&!e.ko&&e.state==='patrol'&&(e.rez||0)<ST.S.t){e.rez=ST.S.t+3;sendTo(e,SWITCH[f],4,['Disjoncteur...','Encore une coupure.'],'Je retourne rallumer.',0,PRI.lumiere)}
   const done=L[f]<=ST.S.t||(e&&e.state==='coffee'&&e.cof&&e.cof.arrived);if(done&&L[f]>ST.S.t){L[f]=0;toast('La lumière revient','g');if(e)say(e,'Voilà, un disjoncteur de remis.',2.4)}else if(done)L[f]=0}}
 /** Durée (s) avant que le support réactive les caméras coupées */
 export const CAM_OFF_S=120;
@@ -53,6 +52,11 @@ export function cutLights(f: number,c: Character){ST.S.team.lightsOff=ST.S.team.
   let best: Enemy|undefined,bd=1e9;for(const e of ST.S.enemies){if(e.f!==f||e.ko||e.type==='camera'||e.state==='chase'||e.state==='break'||e.type==='dg'||e.type==='drh')continue;const d=Math.hypot(e.x-c.x,e.y-c.y);if(d<bd){bd=d;best=e}}
   if(best){ST.S.team.lightsWho=ST.S.team.lightsWho||{};ST.S.team.lightsWho[f]=best.id;sendTo(best,SWITCH[f],4,['Disjoncteur...','Encore une coupure.'],'Qui a coupé la lumière ?!',0,PRI.lumiere)}
   toast('Lumière coupée 60 s : un employé va la rallumer','g');say(c,'Disjoncteur. Pas de panique, c\'est volontaire.',2.4)}
+/** Confirmation à l'arrivée à l'interrupteur (le jeu est en pause tant qu'on n'a pas répondu) */
+export function openSwitch(c: Character){const f=c.f,L=ST.S.team.lightsOff,on=!!(L&&L[f]>ST.S.t),was=ST.paused,box=$('swBox');
+  $('swT').textContent='Interrupteur : '+c.name;$('swYes').textContent=on?'Rallumer la lumière':'Éteindre la lumière (60 s)';
+  const close=()=>{box.classList.remove('show');ST.paused=was};ST.paused=true;box.classList.add('show');
+  $('swYes').onclick=()=>{close();toggleLights(f,c)};$('swNo').onclick=close}
 /** Interrupteur : n'importe qui peut éteindre, ou rallumer, la lumière de l'étage */
 export function toggleLights(f: number,c: Character){const L=ST.S.team.lightsOff;if(L&&L[f]>ST.S.t){L[f]=0;toast('Lumière rallumée','g');say(c,'Et la lumière fut.',2)}else cutLights(f,c)}
 export function pcTick(){lightsTick();if(!pcm)return;const c=getC('nadege');if(c.out)pcClose()}

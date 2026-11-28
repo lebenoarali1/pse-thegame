@@ -5,11 +5,12 @@ import { musicMode } from './musicMode';
 import type { Mode } from './musicMode';
 
 /* Musique d'ambiance procédurale : une basse et quelques notes synthétisées, plus vives quand la tension monte (E7-6). */
-const BPM: Record<Mode, number> = { calm: 80, tension: 100, chase: 128 };
+const BPM: Record<Mode, number> = { calm: 80, tension: 100, chase: 128, disco: 116 };
 const BASS: Record<Mode, number[]> = {
   calm: [220, 0, 0, 0, 261.6, 0, 0, 0, 196, 0, 0, 0, 246.8, 0, 0, 0],
   tension: [220, 0, 220, 0, 233.2, 0, 220, 0, 196, 0, 196, 0, 233.2, 0, 220, 0],
   chase: [220, 220, 440, 220, 233.2, 233.2, 466, 233.2, 196, 196, 392, 196, 233.2, 233.2, 466, 233.2],
+  disco: [110, 0, 110, 220, 0, 110, 0, 165, 130.8, 0, 130.8, 261.6, 0, 130.8, 98, 0],
 };
 const ARP = [220, 261.6, 329.6, 261.6, 233.1, 277.2, 349.2, 277.2];
 let mode: Mode = 'calm';
@@ -39,7 +40,7 @@ function situation() {
 
 function tick() {
   if (intro) mode = intro;
-  else { if (!ST.S || ST.S.t < 0.2 || ST.S.over || !ST.started) return; mode = musicMode(situation()) }
+  else { if (!ST.S || ST.S.t < 0.2 || ST.S.over || !ST.started) return; mode = (ST.S.team.discoUntil || 0) > ST.S.t && ST.S.team.discoF === ST.view ? 'disco' : musicMode(situation()) }
   if ((ST.paused && !intro) || ST.muted || SET.music <= 0) return;
   try {
     if (!ST.AC) ST.AC = new (window.AudioContext || window.webkitAudioContext)();
@@ -54,6 +55,7 @@ function tick() {
       if (b) note(b, next, dur * 1.8, 'triangle', 0.3);
       if (mode === 'calm' && i === 0) { for (const f of [440, 523.3, 659.3]) note(f, next, dur * 14, 'sine', 0.06) }
       if (mode === 'tension' && i % 4 === 2) note(ARP[(step >> 2) % 8], next, dur * 2, 'sine', 0.08);
+      if (mode === 'disco') { if (i % 4 === 0) note(55, next, 0.18, 'sine', 0.5); if (i % 2 === 1) note(9000, next, 0.03, 'square', 0.03); if (i % 8 === 4) for (const f of [440, 554.4, 659.3]) note(f, next, dur * 1.4, 'sawtooth', 0.045) }
       if (mode === 'chase') { note(ARP[step % 8], next, dur * 0.9, 'sawtooth', 0.04); if (i % 4 === 0) note(110, next, 0.12, 'square', 0.1) }
       step++; next += dur;
     }

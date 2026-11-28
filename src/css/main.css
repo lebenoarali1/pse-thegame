@@ -122,3 +122,5 @@ body.indlg #bt{visibility:hidden}
 
 #vid.trail{background:transparent}body.trail #intro{display:none}
 body.trail #toast,body.trail #ban,body.trail #tl,body.trail #tr,body.trail #goalBox,body.trail #pcm,body.trail #end,body.trail .ov{display:none!important}
+#gate{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,#1c2440,#060912);color:#fff;text-align:center}#gate.show{display:flex}
+#gate .gt{font:900 clamp(48px,16vw,110px)/1 Impact,Arial Black,sans-serif;letter-spacing:2px}#gate .gt span{color:#ff8a3d}#gate .gp{margin-top:34px;font:700 clamp(16px,4.6vw,22px) Arial,sans-serif;color:#ffd2a8;animation:gp 1.4s ease-in-out infinite}@keyframes gp{50%{opacity:.35}}

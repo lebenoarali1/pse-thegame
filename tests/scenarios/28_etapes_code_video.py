@@ -38,6 +38,11 @@ async def main():
     # vidéo : un temps d'arrêt doit survenir
     async with G() as g:
         await g.pg.goto(g.pg.url.split('#')[0]); await g.pg.wait_for_timeout(400)
+        assert await g.pg.is_visible('#gate'), 'écran Touchez pour commencer'
+        assert not await g.ev("__G.VID.run"), 'la vidéo attend le geste'
+        await g.pg.mouse.click(200, 300)
+        assert not await g.pg.is_visible('#gate')
+        assert await g.ev("__G.VID.run"), 'la vidéo démarre au geste, avec le son'
         ok = False
         for _ in range(40):
             await g.pg.wait_for_timeout(400)

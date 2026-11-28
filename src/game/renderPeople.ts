@@ -50,6 +50,12 @@ export function drawPerson(g: CanvasRenderingContext2D,fx: number,fy: number,o: 
     if(o.ko){g.strokeStyle='#222';g.lineWidth=1;g.beginPath();g.moveTo(-4,hy-2);g.lineTo(-1,hy+1);g.moveTo(-1,hy-2);g.lineTo(-4,hy+1);g.moveTo(1,hy-2);g.lineTo(4,hy+1);g.moveTo(4,hy-2);g.lineTo(1,hy+1);g.stroke()}
   }
   if(o.smoke&&!away){g.fillStyle='#f4f4f4';g.fillRect(ex*6-1,hy+3,6,1.7);g.fillStyle='#ff7a3a';g.fillRect(ex*6+4.6,hy+3,1.7,1.7)}
+  if(o.anim&&!away){const an=o.anim;
+    if(an==='phone'){const px=ex*9,py=hy+2;g.strokeStyle=body;g.lineWidth=3.4;g.beginPath();g.moveTo(bw/2-1,-28-bob);g.lineTo(px,py+6);g.stroke();g.fillStyle='#10131a';rr(g,px-2.6,py-4.5,5.2,9.5,1.2);g.fill();g.fillStyle=Math.sin(t*6)>0?'#7fd0ff':'#d2f0ff';g.fillRect(px-1.8,py-3.5,3.6,7)}
+    else if(an==='broom'){const sx=Math.sin(t*3.2)*7,hx=bw/2+3,ex2=hx+4+sx;g.strokeStyle='#8a6a3a';g.lineWidth=2;g.beginPath();g.moveTo(hx,-17-bob);g.lineTo(ex2,3);g.stroke();g.fillStyle='#d3ad4e';g.beginPath();g.moveTo(ex2-4,3);g.lineTo(ex2+4,3);g.lineTo(ex2+7,8);g.lineTo(ex2-7,8);g.fill();
+      for(let i=0;i<3;i++){g.fillStyle='rgba(200,190,170,'+(.5-i*.14)+')';g.beginPath();g.arc(ex2+(sx>0?-1:1)*(((t*9+i*4)%12)),7-i*1.5,1.5,0,7);g.fill()}}
+    else if(an==='cup'){const u=(t*1.5)%1,cy=-50-bob-Math.sin(u*3.14)*16,cx=ex*9+Math.sin(u*6.28)*2;g.fillStyle='#f6f6f6';g.beginPath();g.moveTo(cx-3,cy);g.lineTo(cx+3,cy);g.lineTo(cx+2,cy+6);g.lineTo(cx-2,cy+6);g.fill();g.fillStyle='#d9534f';g.fillRect(cx-3,cy,6,1.6)}
+    else if(an==='smoke'){for(let i=0;i<3;i++){const u=(t*.7+i/3)%1;g.fillStyle='rgba(235,235,245,'+(.55*(1-u))+')';g.beginPath();g.arc(ex*6+5+Math.sin(u*5+i)*3,hy+1-u*17,1.6+u*2.6,0,7);g.fill()}}}
   g.restore();
 }
 export function drawBody(g: CanvasRenderingContext2D,e: Enemy){ /* assommé */

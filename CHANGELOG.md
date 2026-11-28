@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.20
+- Son dès le départ : écran « Touchez l'écran pour commencer » (le navigateur exige un geste), puis musique dès la première image ; bruit de clavier pendant la frappe de la convocation
+- Vidéo : 5 s de pause sur chaque profil, bandeaux sans clignotement, personnages animés pendant leur présentation (Kévin jongle avec un gobelet, Nadia fume, Djibril au téléphone, Max balaie)
+- Repos en jeu : mêmes animations (cigarette, gobelet, téléphone, balai)
+- Disco de Nadia : 10 s en tout, musique disco et lumières colorées
+- Interrupteur : confirmation avant d'agir, noir moins prononcé, le même employé retourne rallumer après une interruption
+- Documentation : recette 2, page Résultats recette qui conserve la recette 1
+
 ## 1.19
 - Vidéo : pause de 3 s sur la dernière image de chaque personnage ; la course finale est du vrai gameplay : le moteur du jeu rejoue 6 actions réelles en vue isométrique sur les 3 étages
 - Pouvoir inutile de Nadia : 🪩 Disco, tout l'étage danse dans les 10 s pendant 25 s ; animations de repos plus marquées

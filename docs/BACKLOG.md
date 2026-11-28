@@ -38,7 +38,13 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Mobile : portrait et paysage, boutons de 44 px, options rares derrière « ⋯ »
 - Musique d'ambiance adaptative (calme, tension, poursuite), volumes musique et effets
 
-### Fait récemment (1.18 et 1.19)
+### Fait récemment (1.18 à 1.20)
+- Son dès la première image : écran « Touchez pour commencer », bruit de clavier pendant la convocation
+- Profils de la vidéo : 5 s de pause chacun, bandeau sans clignotement, personnages animés (gobelet, cigarette, téléphone, balai)
+- Repos en jeu : Nadia fume, Kévin jongle, Djibril téléphone, Max balaie
+- Disco de Nadia : 10 s en tout, musique disco et lumières colorées
+- Interrupteur : confirmation avant d'éteindre ou rallumer, noir moins prononcé, le même employé retourne rallumer après une interruption
+- Résultats de la recette 1 conservés dans la documentation (page Résultats recette)
 - Écran de démarrage allégé, bouton ☰ Menu en jeu (reprendre, sauvegarder, charger, commandes, écran titre)
 - Vidéo d'intro refaite : convocation DRH longue et lisible, bandeaux de personnages plus percutants, course finale en vrai gameplay : le moteur du jeu rejoue 6 actions réelles en vue isométrique, 3 s de pause sur chaque bandeau de personnage, texte de fin lisible, vidéo plus fluide
 - Interrupteur utilisable par tous ; si le préposé est pris, un autre rallume
@@ -67,11 +73,12 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 
 ### Pouvoirs inutiles (un par personnage)
 - Djibril : envoyer un message misérable à tout le monde, les conversations tournent un moment autour de l'événement
-- Nadia : musique disco, tout l'étage danse dans les 10 s pendant 25 s (en place, bouton 🪩)
+- Nadia : disco, 10 s de musique, de lumières et de danse pour tout l'étage (en place, bouton 🪩)
 - Max : nettoie un rayon d'une case autour de lui quand il ne fait rien (en place)
 - Kévin (proposition) : photo de groupe, tous les PNJ proches se figent 3 secondes pour poser
 
 ### À faire ensuite
+- Mode éditeur de niveau : déplacer les interrupteurs et les objets sans toucher au code
 - Vidéo d'intro : y montrer d'autres niveaux que la démo (salle serveur, garage, toit terrasse, archives) quand ils existeront
 - Donner un ordre de groupe : tous les personnages suivent celui qui est actif
 - Régler la taille du texte et un contraste élevé

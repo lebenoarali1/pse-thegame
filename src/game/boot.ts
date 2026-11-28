@@ -32,7 +32,13 @@ export function frame(now: number){
   ST.fCount++;requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame);
-if(location.hash!=='#novid')playVid(()=>{});
+if(location.hash!=='#novid'){
+  /* le son démarre dès la première image : on attend un geste (obligatoire sur mobile) pour débloquer l'audio puis lancer la vidéo */
+  const gate=$('gate');gate.classList.add('show');
+  const go=()=>{window.removeEventListener('pointerdown',go);window.removeEventListener('keydown',go);
+    try{if(!ST.AC)ST.AC=new(window.AudioContext||window.webkitAudioContext)();void ST.AC.resume()}catch(e){/* audio indisponible */}
+    gate.classList.remove('show');playVid(()=>{})};
+  window.addEventListener('pointerdown',go);window.addEventListener('keydown',go)}
 startMusic();
 if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>undefined)});
 window.__G={vidLoop,MAP,pcChoose,pcOpen,get pcm(){return pcm},vidFrame,VID,KEYS,iso,cam,get VW(){return VW},get P(){return ST.P},hear,get musicMode(){return currentMode()},get VH(){return VH},get dlg(){return ST.dlg},advDlg,beginRun,recruit,gotoPos,getC,getE,get S(){return ST.S},update,doAction,tapAt,findPath,selectChar,startGame,get view(){return ST.view},set view(v: number){ST.view=v},get paused(){return ST.paused},set paused(v: boolean){ST.paused=v},get showCones(){return ST.showCones},set started(v: boolean){ST.started=v},quickSave,quickLoad,get zoom(){return ST.zoom}};

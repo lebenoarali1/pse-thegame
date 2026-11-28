@@ -19,13 +19,16 @@ async def main():
             if await g.ev("!!(__G.S.team.lightsWho&&__G.S.team.lightsWho[1])"): break
         first = await g.ev("__G.S.team.lightsWho[1]")
         assert first, 'un préposé désigné'
-        await g.ev(f"(()=>{{const e=__G.getE('{first}');e.ko=true;e.state='ko'}})()"); await g.run(4)
-        second = await g.ev("__G.S.team.lightsWho[1]")
-        assert second and second != first, 'un autre employé prend le relais'
+        # le préposé est interrompu (poursuite finie) : c'est le même employé qui retourne rallumer
+        await g.ev(f"(()=>{{const e=__G.getE('{first}');e.state='patrol';e.cof=null;e.path=[];e.pri=0}})()"); await g.run(4)
+        assert await g.ev("__G.S.team.lightsWho[1]")==first, 'le même employé'
+        assert await g.ev(f"__G.getE('{first}').state")=='coffee', 'il repart rallumer'
         # disco de Nadia : tout l'étage danse dans les 10 s
-        await g.ev("__G.getC('nadege').cd.e=0;__G.doAction(__G.getC('nadege'),'disco')"); await g.run(11)
+        await g.ev("__G.getC('nadege').cd.e=0;__G.doAction(__G.getC('nadege'),'disco')"); await g.run(3)
         n = await g.ev("__G.S.enemies.filter(e=>e.f===1&&!e.ko&&e.dance&&__G.S.t>=e.dance.at).length")
         assert n >= 3, 'les employés dansent'
-        await g.run(30)
+        await g.ev("__G.view=1;__G.S.sel='nadege'"); await g.pg.wait_for_timeout(400)
+        assert await g.ev("__G.musicMode")=='disco', 'musique disco'
+        await g.run(12)
         assert await g.ev("__G.S.enemies.filter(e=>e.dance).length")==0, 'la danse se termine'
         assert not g.errs, g.errs

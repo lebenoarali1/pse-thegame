@@ -10,7 +10,7 @@ import { hear, smsServeur } from './noise';
 import { stepEntity } from './movement';
 import { snd } from './sound';
 import { pcEffect, pcOpen } from './pcMenu';
-import { SWITCH, toggleLights } from './pcMenu';
+import { SWITCH, openSwitch } from './pcMenu';
 import type { Character, Enemy, Order } from './types';
 /* mise à jour persos */
 export function feed(who: string,txt: string,me: boolean){const f=$('bfeed');if(!f)return;const d=document.createElement('div');d.className=me?'':'n';d.innerHTML='<b>'+who+'</b> '+txt;f.appendChild(d);while(f.children.length>3)f.removeChild(f.firstChild!)}
@@ -79,7 +79,7 @@ export function arrive(c: Character,o: Order){
   if(kind==='puddle'){c.order=null;if((c.cd.w||0)>0){toast('Pas encore prêt','w');return}c.cd.w=20;ST.S.puddles.push({f:c.f,x:o.x!,y:o.y!,t:0});
     say(c,['Attention, sol glissant. Panneau non fourni.','Je viens de passer la serpillère. Oups, trop mouillé.','Sécurité du travail : zéro.'][Math.floor(Math.random()*3)],2.8);snd(240,.18,'sine',.05,-90);
     for(let i=0;i<10;i++)ST.P.push({f:c.f,x:o.x!,y:o.y!,z:2,vx:rnd(-1.5,1.5),vy:rnd(-1.5,1.5),vz:rnd(5,14),life:.6,col:'#8fd3ff',sz:2});return}
-  if(kind==='switch'){c.order=null;if(Math.hypot(c.x-SWITCH[c.f].x,c.y-SWITCH[c.f].y)<1.8)toggleLights(c.f,c);return}
+  if(kind==='switch'){c.order=null;if(Math.hypot(c.x-SWITCH[c.f].x,c.y-SWITCH[c.f].y)<1.8)openSwitch(c);return}
   if(kind==='stairs'){const s=STAIRS.find(s=>s.f===c.f&&s.x===o.sx&&s.y===o.sy);c.order=null;if(!s)return;transit(c,s.to)}
   else if(kind==='vent'){c.order=null;if(Math.hypot(c.x-o.vx!-.5,c.y-o.vy!-.5)>.8)return;
     if(c.id!=='kevin'){say(c,"C'est trop étroit pour moi.",2);return}

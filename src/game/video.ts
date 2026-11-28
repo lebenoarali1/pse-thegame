@@ -79,15 +79,15 @@ export function vPan(g: CanvasRenderingContext2D,W: number,H: number,t: number,T
   for(let k=-2;k<14;k++){const x=W/2+(k-th)*span*.8;g.fillStyle='rgba(255,255,255,.14)';g.fillRect(x,0,W*.16,H*.03)}
   for(let k=-2;k<12;k++){const x=W/2+(k*.6-th)*span*1.25,y=H*.56;g.fillStyle='#2c2a31';g.fillRect(x,y,W*.3,H*.16);g.fillStyle='#1b3350';g.fillRect(x+W*.07,y-H*.07,W*.14,H*.07);g.fillStyle='#7fb4ff';g.globalAlpha=.55;g.fillRect(x+W*.075,y-H*.065,W*.13,H*.05);g.globalAlpha=1}
   const ids=['kevin','nadege','marc','jordan'],scl=[.78,.9,.88,.84];
-  ids.forEach((id,i)=>{const cx=W/2+(i-th)*span,s=H*.5*scl[i]/54;if(cx<-W*.4||cx>W*1.4)return;
-    g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,H*.8,s*14,s*4.5,0,0,7);g.fill();
-    drawPerson(g,cx,H*.8,{look:id,kind:id,dir:.78+Math.sin(t*.8+i)*.25,moving:false,s,ph:t,smoke:id==='nadege'})});
+  ids.forEach((id,i)=>{const cx=W/2+(i-th)*span,s=H*.44*scl[i]/54;if(cx<-W*.4||cx>W*1.4)return;
+    g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,H*.585,s*14,s*4.5,0,0,7);g.fill();
+    drawPerson(g,cx,H*.585,{look:id,kind:id,dir:.78+Math.sin((VID.clk||0)*.8+i)*.25,moving:false,idle:true,s,ph:(VID.clk||0),smoke:id==='nadege',anim:({kevin:'cup',nadege:'smoke',marc:'phone',jordan:'broom'} as Record<string,string>)[id]})});
   g.restore();
   /* réticule et verrouillage */
   const near=Math.abs(th-Math.round(th)),lock=1-clamp(near/.18,0,1),cxr=W/2,cyr=H*.52,rr=Math.min(W,H)*.09*(1.25-.25*lock);
   g.strokeStyle=lock>.5?'#ffd23f':'rgba(255,255,255,.7)';g.lineWidth=2;g.beginPath();[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(q=>{g.moveTo(cxr+q[0]*rr,cyr+q[1]*rr*.6);g.lineTo(cxr+q[0]*rr,cyr+q[1]*(rr*.6-12*q[1]*-1*0)-q[1]*14);g.moveTo(cxr+q[0]*rr,cyr+q[1]*rr*.6);g.lineTo(cxr+q[0]*rr-q[0]*14,cyr+q[1]*rr*.6)});g.stroke();
   /* bandeau : entrée en glissade avec rebond, nom géant, rôle, pouvoirs, faiblesse */
-  const ci=Math.round(th);if(lock>.4&&ci>=0&&ci<4&&t>T0){const ch=VCARD[ci],ap=i0===ci?clamp(fr/.16,0,1):1,bk=ap<1?1+2.2*Math.pow(ap-1,3)+1.2*Math.pow(ap-1,2):1;
+  const ci=Math.round(th);if(lock>.4&&ci>=0&&ci<4&&t>T0){const ch=VCARD[ci],ap=ci===0?clamp((t-T0)/.45,0,1):clamp(1-Math.abs(th-ci)/.42,0,1),bk=ap<1?1+2.2*Math.pow(ap-1,3)+1.2*Math.pow(ap-1,2):1;
     const bw=W*.94,bh=Math.max(200,H*.38),bxx=W*.03,byy=H*.55,slide=(1-Math.min(1,bk))*-W*.6;g.save();g.globalAlpha=Math.min(1,lock*1.6)*clamp(ap*2,0,1);g.translate(slide,0);
     g.fillStyle='rgba(6,8,18,.94)';g.fillRect(bxx,byy,bw,bh);
     g.fillStyle=ch.c;g.fillRect(bxx,byy,bw,6);g.fillRect(bxx,byy,8,bh);
@@ -195,14 +195,15 @@ function vidSize(force: boolean){if(force||!vSz.w){const r=$('vid').getBoundingC
 addEventListener('resize',()=>{vSz.w=0});
 export function vidFrame(t: number){const z=vidSize(false);vd=z.k;drawVid(z.w,z.h,t)}
 /* Temps d'arrêt (instant de la vidéo, durée réelle en secondes) : le texte reste lisible avant chaque changement de scène */
-export const HOLDS: [number,number][]=[[3.0,2.6],[10.8,3.6],[12.77,3],[15.27,3],[17.77,3],[20.27,3],[24.5,2.6],[26.1,2.4],[35.0,2.2]];
-export function vidLoop(now: number){if(!VID.run)return;const dt=Math.min(.05,(now-VID.last)/1000);VID.last=now;
-  if(VID.hold&&VID.hold>0){if(!VID.drawn){vidFrame(VID.t);VID.drawn=true}VID.hold-=dt;if(VID.hold<=0)VID.drawn=false;requestAnimationFrame(vidLoop);return}
+export const HOLDS: [number,number][]=[[3.0,2.6],[10.8,3.6],[12.77,5],[15.27,5],[17.77,5],[20.27,5],[24.5,2.6],[26.1,2.4],[35.0,2.2]];
+export function vidLoop(now: number){if(!VID.run)return;const dt=Math.min(.05,(now-VID.last)/1000);VID.last=now;VID.clk=(VID.clk||0)+dt;
+  if(VID.hold&&VID.hold>0){if(!VID.drawn||(VID.t>=VT.pan&&VID.t<VT.phone)){vidFrame(VID.t);VID.drawn=true}VID.hold-=dt;if(VID.hold<=0)VID.drawn=false;requestAnimationFrame(vidLoop);return}
   VID.t+=dt*VSLOW;const t=VID.t;
   VID.held=VID.held||{};for(const [ht,hd] of HOLDS){if(t>=ht&&!VID.held[ht]){VID.held[ht]=1;VID.hold=hd;VID.t=ht;VID.drawn=false}}
   setIntroMusic(t<VT.run?'tension':t<VT.title?'chase':null);
   vidFrame(t);
   if(t<VT.desk){while(VID.tick<t&&t<3.2){VID.tick+=.13;snd(900+Math.random()*300,.025,'square',.012)}}
+  if(t>=LETTER_T0&&t<LETTER_T0+4.9){VID.tick2=VID.tick2||LETTER_T0;while(VID.tick2<t){VID.tick2+=.05;snd(1300+Math.random()*600,.022,'square',.018)}}
   vonce('ping',3,()=>{snd(880,.18,'triangle',.06);setTimeout(()=>snd(660,.3,'triangle',.06),160)});
   vonce('sting',4.3,()=>{snd(110,.9,'sawtooth',.06,-30)});
   vonce('whoosh1',10.9,()=>snd(400,.5,'sawtooth',.03,-300));
@@ -214,7 +215,7 @@ export function vidLoop(now: number){if(!VID.run)return;const dt=Math.min(.05,(n
   vonce('trailStop',VT.title,()=>{VID.trail=false;trailerStop()});
   vonce('title',VT.title,()=>{snd(330,.5,'triangle',.06);setTimeout(()=>snd(494,.5,'triangle',.06),150);setTimeout(()=>snd(659,.9,'triangle',.07),300);$('vGo').style.display='block'});
   requestAnimationFrame(vidLoop)}
-export function playVid(cb: () => void){vSz.w=0;VID.t=0;VID.tick=0;VID.hold=0;VID.held={};VID.fired={};VID.cb=cb;VID.run=true;VID.last=performance.now();$('vid').classList.add('show');$('vGo').style.display='none';requestAnimationFrame(vidLoop)}
+export function playVid(cb: () => void){vSz.w=0;VID.t=0;VID.tick=0;VID.tick2=0;VID.clk=0;VID.hold=0;VID.held={};VID.fired={};VID.cb=cb;VID.run=true;VID.last=performance.now();$('vid').classList.add('show');$('vGo').style.display='none';requestAnimationFrame(vidLoop)}
 export function endVid(){if(!VID.run)return;VID.run=false;if(VID.trail){VID.trail=false;trailerStop()}setIntroMusic(null);$('vid').classList.remove('show');const f=VID.cb;VID.cb=null;if(f)f()}
 export const realStart=()=>{$('intro').classList.remove('show');ST.started=true;ST.paused=false;try{if(!ST.AC)ST.AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){};beginRun()};
 $('bStart').onclick=()=>{try{if(!ST.AC)ST.AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){};realStart()};
