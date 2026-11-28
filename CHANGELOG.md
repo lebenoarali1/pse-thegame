@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.21
+- Code indenté avec Prettier (npm run format) et commenté : une ligne d'en-tête par fichier et un commentaire par fonction
 - Murs, cloisons et baies : transparents près des personnages au lieu de se baisser
 - Escalier mis en avant : zone jaune pulsante au sol et pastille ▲ ▼ qui flotte
 - Mode god : les personnages se déplacent sans être repérés (bouton à côté de Debug, touche G)

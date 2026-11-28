@@ -11,13 +11,15 @@
     "test": "python3 tests/run_all.py",
     "docs": "node scripts/build-docs.mjs",
     "test:unit": "vitest run",
-    "lint": "eslint src vite.config.ts"
+    "lint": "eslint src vite.config.ts",
+    "format": "prettier --write \"src/**/*.ts\""
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.11",
     "eslint": "^10.16.0",
     "marked": "^18.3.0",
+    "prettier": "^3.10.1",
     "typescript": "^5.6.0",
     "typescript-eslint": "^8.74.0",
     "vite": "^6.0.0",
