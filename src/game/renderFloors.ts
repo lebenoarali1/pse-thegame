@@ -1,6 +1,7 @@
 /** Fichier : Rendu du sol de chaque étage mis en cache (zones, textures) et positions des lumières */
 import { H, OFFY, PARTY, W, isoV, offx, vdim, wcell } from './utils';
 import { STY, ch, vch, zoneOf } from './levelData';
+import { poly } from './renderShapes';
 /* rendu : floors pré-rendus */
 export const FLOORC: HTMLCanvasElement[] = [];
 /** Dessine une case de sol en losange */
@@ -14,6 +15,133 @@ export function diamond(g: CanvasRenderingContext2D, x: number, y: number, fill:
   g.closePath();
   g.fillStyle = fill;
   g.fill();
+}
+/** Nombre pseudo-aléatoire stable entre 0 et 1 pour une case (et un numéro de variante) */
+export function hash(x: number, y: number, k = 0) {
+  let h = (x * 374761393 + y * 668265263 + k * 1274126177) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+}
+/** Dessine la tranche du bâtiment sous le sol (deux faces et ombre portée) */
+function slab(g: CanvasRenderingContext2D, vw: number, vh: number) {
+  const T = 26;
+  g.save();
+  g.shadowColor = 'rgba(0,0,0,.6)';
+  g.shadowBlur = 34;
+  g.shadowOffsetY = 20;
+  poly(g, [isoV(0, vh), isoV(vw, vh), isoV(vw, vh, -T), isoV(0, vh, -T)], '#3a425c');
+  poly(g, [isoV(vw, 0), isoV(vw, vh), isoV(vw, vh, -T), isoV(vw, 0, -T)], '#272d44');
+  g.restore();
+  /* reflet sur l'arête haute et plancher technique */
+  g.strokeStyle = 'rgba(255,255,255,.22)';
+  g.lineWidth = 1.5;
+  g.beginPath();
+  const a = isoV(0, vh),
+    b = isoV(vw, vh),
+    c = isoV(vw, 0);
+  g.moveTo(a[0], a[1]);
+  g.lineTo(b[0], b[1]);
+  g.lineTo(c[0], c[1]);
+  g.stroke();
+  poly(
+    g,
+    [isoV(0, vh, -T + 5), isoV(vw, vh, -T + 5), isoV(vw, vh, -T + 7), isoV(0, vh, -T + 7)],
+    'rgba(78,227,240,.16)'
+  );
+  poly(
+    g,
+    [isoV(vw, 0, -T + 5), isoV(vw, vh, -T + 5), isoV(vw, vh, -T + 7), isoV(vw, 0, -T + 7)],
+    'rgba(78,227,240,.1)'
+  );
+}
+/** Ombre douce le long d'un bord de case contre un mur (dégradé vers le centre de la case) */
+function edgeShade(g: CanvasRenderingContext2D, p1: number[], p2: number[], c: number[], a: number) {
+  const k = 0.55,
+    q1 = [p1[0] + (c[0] - p1[0]) * k, p1[1] + (c[1] - p1[1]) * k],
+    q2 = [p2[0] + (c[0] - p2[0]) * k, p2[1] + (c[1] - p2[1]) * k],
+    gr = g.createLinearGradient(
+      (p1[0] + p2[0]) / 2,
+      (p1[1] + p2[1]) / 2,
+      (q1[0] + q2[0]) / 2,
+      (q1[1] + q2[1]) / 2
+    );
+  gr.addColorStop(0, 'rgba(4,7,20,' + a + ')');
+  gr.addColorStop(1, 'rgba(4,7,20,0)');
+  g.fillStyle = gr;
+  g.beginPath();
+  g.moveTo(p1[0], p1[1]);
+  g.lineTo(p2[0], p2[1]);
+  g.lineTo(q2[0], q2[1]);
+  g.lineTo(q1[0], q1[1]);
+  g.closePath();
+  g.fill();
+}
+/** Détails de matière d'une case de sol selon la zone (fibres, joints, veines, mouchetures) */
+function groundDetail(g: CanvasRenderingContext2D, z: string, x: number, y: number, sx: number, sy: number) {
+  const r1 = hash(x, y, 1);
+  if (z === 'carpet' || z === 'corridor') {
+    for (let k = 0; k < 6; k++) {
+      g.fillStyle = k % 2 ? 'rgba(255,255,255,.045)' : 'rgba(0,0,0,.06)';
+      g.fillRect(sx + (hash(x, y, k + 3) - 0.5) * 44, sy + 16 + (hash(x, y, k + 9) - 0.5) * 20, 2.5, 1);
+    }
+  }
+  if (z === 'corridor') {
+    g.strokeStyle = 'rgba(255,209,102,.14)';
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(sx, sy + 5);
+    g.lineTo(sx + 25, sy + 17.5);
+    g.lineTo(sx, sy + 28);
+    g.lineTo(sx - 25, sy + 17.5);
+    g.closePath();
+    g.stroke();
+  }
+  if (z === 'marble') {
+    g.globalAlpha = 0.07;
+    poly(
+      g,
+      [
+        [sx, sy],
+        [sx + 32, sy + 16],
+        [sx, sy + 16],
+        [sx - 32, sy + 16]
+      ],
+      '#fff'
+    );
+    g.globalAlpha = 1;
+    g.strokeStyle = 'rgba(40,40,60,.16)';
+    g.lineWidth = 0.8;
+    g.beginPath();
+    g.moveTo(sx - 30 + r1 * 14, sy + 16 + (r1 - 0.5) * 8);
+    g.lineTo(sx + 6, sy + 10 + r1 * 10);
+    g.lineTo(sx + 24, sy + 20);
+    g.stroke();
+  }
+  if (z === 'lino') {
+    g.fillStyle = 'rgba(255,255,255,.07)';
+    g.beginPath();
+    g.moveTo(sx, sy + 9);
+    g.lineTo(sx + 16, sy + 16);
+    g.lineTo(sx, sy + 23);
+    g.lineTo(sx - 16, sy + 16);
+    g.fill();
+  }
+  if (z === 'concrete') {
+    for (let k = 0; k < 7; k++) {
+      g.fillStyle = k % 2 ? 'rgba(255,255,255,.06)' : 'rgba(0,0,0,.09)';
+      g.fillRect(sx + (hash(x, y, k + 21) - 0.5) * 46, sy + 16 + (hash(x, y, k + 33) - 0.5) * 22, 1.6, 1.6);
+    }
+  }
+  if (z === 'server') {
+    g.fillStyle = 'rgba(78,227,240,.16)';
+    for (const [dx, dy] of [
+      [-10, 0],
+      [10, 0],
+      [0, -6],
+      [0, 6]
+    ])
+      g.fillRect(sx + dx - 1, sy + 16 + dy - 1, 2, 2);
+  }
 }
 /** Dessine et met en cache le sol d'un étage */
 export function buildFloor(f: number) {
@@ -29,6 +157,7 @@ export function buildFloor(f: number) {
   const g = cv.getContext('2d') as CanvasRenderingContext2D;
   g.translate(offx(), OFFY);
   const [VWd, VHd] = vdim();
+  slab(g, VWd, VHd);
   for (let y = 0; y < VHd; y++)
     for (let x = 0; x < VWd; x++) {
       const c = vch(f, x, y);
@@ -82,11 +211,18 @@ export function buildFloor(f: number) {
         g.lineTo(sx + 8, sy + 20);
         g.stroke();
       }
-      g.strokeStyle = 'rgba(255,255,255,.05)';
+      groundDetail(g, z, x, y, sx, sy);
+      g.strokeStyle = 'rgba(255,255,255,.07)';
       g.lineWidth = 1;
       g.beginPath();
       g.moveTo(sx - 32, sy + 16);
       g.lineTo(sx, sy);
+      g.lineTo(sx + 32, sy + 16);
+      g.stroke();
+      g.strokeStyle = 'rgba(0,0,0,.1)';
+      g.beginPath();
+      g.moveTo(sx - 32, sy + 16);
+      g.lineTo(sx, sy + 32);
       g.lineTo(sx + 32, sy + 16);
       g.stroke();
       if (c === 'V') {
@@ -123,6 +259,26 @@ export function buildFloor(f: number) {
         g.stroke();
         g.setLineDash([]);
       }
+    }
+  /* ombres douces au pied des murs et des baies */
+  const tall = (i: number, j: number) => {
+    const c = vch(f, i, j);
+    return c === '#' || c === 'c' || c === 'r';
+  };
+  for (let y = 0; y < VHd; y++)
+    for (let x = 0; x < VWd; x++) {
+      const c = vch(f, x, y);
+      if (c === ' ' || tall(x, y)) continue;
+      const [sx, sy] = isoV(x, y),
+        T = [sx, sy],
+        R = [sx + 32, sy + 16],
+        B = [sx, sy + 32],
+        L = [sx - 32, sy + 16],
+        C = [sx, sy + 16];
+      if (tall(x, y - 1)) edgeShade(g, T, R, C, 0.34);
+      if (tall(x - 1, y)) edgeShade(g, T, L, C, 0.34);
+      if (tall(x + 1, y)) edgeShade(g, R, B, C, 0.2);
+      if (tall(x, y + 1)) edgeShade(g, L, B, C, 0.2);
     }
   FLOORC[f] = cv;
 }

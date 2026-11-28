@@ -71,7 +71,7 @@ export function mapsFor(stage: string): LevelDef[] {
   return allLevels().filter(m => (m.stage || 'demo') === stage);
 }
 /** Cases que l'éditeur ne modifie pas : leur position est liée au code (portes, escaliers, gaines, PC, coffre, sortie) */
-export const PROTECTED = new Set(['1', '2', '3', 'U', 'N', 'V', 'X', 'T', 'S']);
+export const PROTECTED = new Set(['1', '2', '3', '4', 'U', 'N', 'V', 'X', 'T', 'S']);
 
 /** Vérifie qu'un niveau a la bonne forme (3 étages, 14 lignes de 24 caractères) */
 export function validLevel(d: unknown): d is LevelDef {

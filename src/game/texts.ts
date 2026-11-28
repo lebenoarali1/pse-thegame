@@ -219,7 +219,7 @@ export const RECRUIT: Record<string, () => DlgStep[]> = {
     },
     {
       w: 'jordan',
-      t: "Autre option pour le code : le DG sort de son bureau pour sa visite hebdomadaire. Je l'assomme dans le couloir et je lui prends le post-it. Il me faut juste qu'il soit seul."
+      t: 'Autre option pour le code : le DG sort de son bureau pour sa visite hebdomadaire. Je lui tombe dessus avec la serpillière et je lui prends le post-it. Attention, il se défend : cinq coups à enchaîner sans se tromper.'
     }
   ]
 };
@@ -349,13 +349,13 @@ export const HINTS: Record<string, string> = {
   cacher:
     'Pas de cachette ici : le mur et les angles sont vos abris. Kévin passe par la gaine, Max cache les corps dans son chariot.',
   move: 'Touchez le sol pour déplacer le perso choisi. Les boutons du bas lancent ses pouvoirs, ❓ rappelle les commandes.',
-  ko: "Max : touchez un garde pour l'assommer, de près. Un corps vu par quelqu'un, c'est perdu : planquez-le.",
+  ko: "Max : touchez un garde pour l'assommer, de près. Un corps vu par quelqu'un, c'est perdu : planquez-le. Le DG se défend : mini jeu de cinq coups à enchaîner.",
   hide: 'Max : le corps assommé le plus proche va dans le chariot (2 au maximum) et ne se réveille plus.',
   puddle: 'Max : touchez une case, il y va et pose une flaque. Le premier qui glisse dort 20 s.',
   uniform:
     "Djibril : près d'un corps assommé, il prend la tenue. Déguisé, il passe presque partout. Ne le faites pas courir.",
   talk: "Djibril : déguisé, touchez un PNJ en vue pour l'attirer et le retenir. Rappuyez sur le bouton pour le relâcher.",
-  hack: 'Nadia : touchez un PC ou une porte bleue. Elle doit être tout près et le piratage prend quelques secondes.',
+  hack: 'Nadia : touchez un PC ou une porte bleue. Elle doit être tout près et le piratage prend quelques secondes. La porte sécurisée du serveur demande un mini jeu de digicode.',
   clope: 'Nadia : touchez un vigile, il part fumer 1 minute. Le pouvoir recharge en 90 s.',
   vent: "Kévin : la gaine d'aération est à l'étage 2. Lui seul peut s'y glisser.",
   throw: 'Kévin : touchez un point. Le gobelet fait du bruit, les gardes vont voir. Stock limité.'

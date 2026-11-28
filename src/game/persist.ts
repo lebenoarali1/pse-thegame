@@ -2,7 +2,7 @@
 // Sauvegarde persistante (localStorage) : une seule partie rapide, versionnée.
 const KEY = 'plansocial.save';
 /** À incrémenter si le format de GameState change de façon incompatible. */
-export const SAVE_FORMAT = 1;
+export const SAVE_FORMAT = 2;
 
 interface Saved {
   v: number;

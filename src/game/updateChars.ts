@@ -11,6 +11,7 @@ import { hear, smsServeur } from './noise';
 import { stepEntity } from './movement';
 import { snd } from './sound';
 import { pcEffect, pcOpen } from './pcMenu';
+import { crackDoor, dgBattle } from './minigames/hooks';
 import { SWITCH, openSwitch } from './pcMenu';
 import type { Character, Enemy, Order } from './types';
 /* mise à jour persos */
@@ -205,6 +206,10 @@ export function updateChar(c: Character, dt: number) {
         c.path = [];
         if (o.k === 'ko') {
           c.face = Math.atan2(e.y - c.y, e.x - c.x);
+          if (e.type === 'dg') {
+            dgBattle(c, e);
+            return;
+          }
           e.freeze = 1;
           startBusy(c, 'ko', 0.7, { eid: e.id });
         } else if (o.k === 'hide') startBusy(c, 'hide', 1.6, { eid: e.id });
@@ -436,6 +441,10 @@ export function arrive(c: Character, o: Order) {
         return;
       }
       const dd = DOORS.find(q => q.f === o.f && q.x === o.x && q.y === o.y);
+      if (dd && dd.l === 4) {
+        crackDoor(c, dd);
+        return;
+      }
       if (!dd || dd.l > 2) {
         say(c, 'Cette serrure résiste, pas de réseau.', 2.2);
         return;

@@ -6,6 +6,8 @@ import { buildFloor } from './renderFloors';
 import { buildActs, mkUI, selectChar, updateUI } from './ui';
 import { $, PARTY, iso } from './utils';
 import { PONG } from './party/pong';
+import { DGFIGHT } from './minigames/dgFight';
+import { LOCKPICK } from './minigames/lockpick';
 import { partyIntro, partyJump, syncPartyMap } from './party/script';
 import { fxTick } from './events';
 import { commitLevel } from './editor';
@@ -100,6 +102,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:')
 if (!PARTY) applySelectedLevel();
 window.__G = {
   PONG,
+  DGFIGHT,
+  LOCKPICK,
   partyIntro,
   partyJump,
   syncPartyMap,

@@ -29,6 +29,7 @@ const FIXED: Record<string, { col: string; g: string }> = {
   '1': { col: '#3b82f6', g: '🚪' },
   '2': { col: '#ef4444', g: '🚪' },
   '3': { col: '#9aa3b0', g: '🚪' },
+  '4': { col: '#34b8c4', g: '🔐' },
   U: { col: '#ffd166', g: '▲' },
   N: { col: '#ffd166', g: '▼' },
   V: { col: '#20252e', g: '🕳' },

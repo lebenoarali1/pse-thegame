@@ -161,6 +161,23 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 16.17 | Avec la porte ouverte, un héros seul ne passe pas : « Attendez les autres » ; tous à la porte, l'écran « Étage 14 terminé » s'affiche |
 | 16.18 | La vue tourne (⟲ ⟳) sans défaut sur la grande carte ; l'animation reste fluide sur mobile |
 
+## 17. Mini jeux de la démo et mise à jour graphique
+
+| N° | À vérifier |
+|---|---|
+| 17.1 | Étage 1, nord-ouest : l'entrée de la salle serveur est fermée par une porte cyan « SRV » ; Kévin, Djibril et Max ne peuvent pas la franchir |
+| 17.2 | Une caméra (étage 1, sud de la porte) balaie l'entrée du serveur ; se faire voir dans son cône remplit la jauge comme avec un garde ; un PC de l'étage la coupe (action « Éteindre les caméras », 2 min) |
+| 17.3 | Nadia, près de la porte (3 cases), la touche : le digicode s'ouvre en surimpression, le temps de jeu est en pause |
+| 17.4 | Digicode : une séquence de 5 touches s'allume, puis 9 s pour la rejouer (souris, tactile ou pavé numérique 1 à 9) ; une erreur ou le temps écoulé coûte un essai (3 en tout) et relance la séquence |
+| 17.5 | Digicode réussi : « Porte du serveur ouverte 30 s » ; la porte se referme ensuite. On en sort toujours librement, on n'y rentre que par piratage ou derrière un employé qui l'ouvre (ex. après la notification de Nadia) |
+| 17.6 | Digicode raté (3 essais) : alarme, bruit qui attire les gardes proches, verrou bloqué 25 s (« Verrou bloqué : encore N s ») ; Abandonner ne coûte rien |
+| 17.7 | Max touche le DG de près : le combat s'ouvre en surimpression (au lieu d'un coup immédiat) ; les autres gardes s'assomment toujours en 0,7 s |
+| 17.8 | Combat : 5 coups à placer en pressant la flèche affichée avant la fin de l'anneau (boutons, flèches du clavier ou ZQSD) ; une erreur ou un retard coûte une vie (3 vies), le temps par coup raccourcit |
+| 17.9 | Combat gagné : le DG s'effondre, Max trouve le code du coffre (6969) ; combat perdu : Max est sonné 5 s (💫), le bruit attire du monde, le DG reste sur ses gardes 30 s (refus affiché avec le temps restant) ; Abandonner ne coûte rien |
+| 17.10 | Les trois étages ont une ambiance propre (tons du sol, lumière chaude ou froide), les murs ont plinthe, ombres au sol et fenêtres à meneau, les bureaux portent clavier, tasse ou papiers, les personnages ont contour et relief |
+| 17.11 | Fond de ville nocturne flou derrière le bâtiment, tranche du bâtiment visible sous le sol, poussière légère dans la lumière (désactivée par l'option d'animations réduites) |
+| 17.12 | Sur téléphone (390 px), les quatre boutons d'action tiennent sur une ligne et le jeu reste fluide |
+
 ## 8. Dialogues
 
 | N° | À vérifier |

@@ -37,7 +37,7 @@ export const PCACT = [
   },
   { k: 'cafe', i: '☕', n: 'Rendez-vous pause café', s: 'Manager et support à la cafétéria (45 s)', t: 5 },
   { k: 'reu', i: '📅', n: 'Réunion urgente', s: 'Manager et support en salle de réunion (45 s)', t: 5 },
-  { k: 'cam', i: '📷', n: 'Éteindre les caméras', s: "Caméras de l'étage coupées 40 s", t: 6 },
+  { k: 'cam', i: '📷', n: 'Éteindre les caméras', s: "Caméras de l'étage coupées 2 min", t: 6 },
   {
     k: 'print',
     i: '🖨️',

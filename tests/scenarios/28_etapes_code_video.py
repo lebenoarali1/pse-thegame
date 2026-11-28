@@ -6,7 +6,7 @@ async def main():
         await g.skip_dialog(); await g.join_all(1)
         await g.pg.click('#obj')
         txt = await g.ev("document.getElementById('goalList').textContent")
-        assert 'Le code du coffre' in txt and 'Max assomme le DG' in txt and 'Djibril' in txt, txt
+        assert 'Le code du coffre' in txt and 'affronte le DG' in txt and 'Djibril' in txt, txt
         await g.pg.click('#goalClose')
         # voie A : Djibril fait parler la manageuse en chef
         await g.ev("__G.S.enemies.forEach(e=>{e.range=0})")
@@ -17,7 +17,9 @@ async def main():
         # voie B : Max assomme le DG
         await g.tp('jordan',2,20.5,4.5)
         await g.ev("(()=>{const d=__G.getE('dg');d.x=21;d.y=4.5;d.state='patrol';d.path=[];__G.doAction(__G.getC('jordan'),'ko',{eid:'dg',x:d.x,y:d.y})})()")
-        await g.run(6)
+        await g.run(3)
+        assert await g.ev("__G.DGFIGHT.open"), 'le combat contre le DG s\'ouvre'
+        await g.fight(True); await g.run(4)
         assert await g.ev("__G.S.team.code===true && __G.S.team.codeBy==='max'"), 'code volé au DG'
         assert not g.errs, g.errs
     # dialogue : retour à la réplique précédente

@@ -36,6 +36,18 @@ Le jeu est écrit en TypeScript, en vrais modules ES (`src/game/*.ts`), construi
 | party/cast | les 25 invités (`GUESTS`, `makeGuests`), tolérances à l'alcool, répliques |
 | party/script | scénario du pot : actions des héros (`partyAction`), invités, ivresse, actes 1 à 4, mise à pied, Nico, rassemblement, porte ; `partyUpdate` remplace la logique des gardes |
 | party/pong | mini-jeu de beer pong (fenêtre DOM + canevas), accès de test `PONG` |
+| minigames/box | fenêtre commune des mini jeux (surimpression, pause du temps de jeu rendue dans l'état d'avant), silhouette dessinée par code |
+| minigames/dgFight | combat de Max contre le DG : 5 coups à placer sur des flèches (3 vies), accès de test `DGFIGHT` |
+| minigames/lockpick | digicode de la porte du serveur : séquence de 5 touches à mémoriser, 3 essais, accès de test `LOCKPICK` |
+| minigames/hooks | branchement dans la partie : `dgBattle` (Max au contact du DG), `crackDoor` (Nadia devant une porte 4), délais d'ouverture, de verrou et de garde |
+
+## Mini jeux et porte sécurisée
+
+Les mini jeux sont des surimpressions DOM avec leur propre boucle `requestAnimationFrame` : à l'ouverture le temps de jeu est mis en pause (`ST.paused`), à la fermeture la pause revient à son état d'avant. Ils rendent `true` (réussi), `false` (échec, pénalité) ou `null` (abandon, sans pénalité) à une fonction de retour. La porte `4` (digicode) n'est ouverte par personne : seul le piratage de Nadia (`crackDoor`) lui donne un `doorHack` de 30 s. Contrairement aux portes 1 à 3 (que `dLatch` laisse ouvertes), elle se referme ; un personnage placé dans la zone `server` l'ouvre pour sortir et un employé qui s'approche l'ouvre aussi. L'action `ko` sur le DG passe par `dgBattle` ; le délai de garde du DG est `Enemy.fightCd`. Les caméras de l'étage 1 sont coupées par l'action de PC `cam` (`team.camsOff`).
+
+## Rendu : couches
+
+Le sol de chaque étage est pré-rendu une fois (`renderFloors.ts` : tranche du bâtiment, matières par zone via `groundDetail`, ombres au pied des murs via `edgeShade`). À chaque image : fond de ville (`buildBokeh`, une seule image), sol, tuiles et personnages triés en profondeur (`renderShapes.ts` : `wallFx` pour plinthes et arêtes, `shadowBox` pour les meubles ; `renderPeople.ts` : relief et contour via `tone`), voile de lumière par étage (`GRADE`), halos et poussière.
 
 ## Étage 14 : grille dynamique par session
 

@@ -38,7 +38,9 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Mobile : portrait et paysage, boutons de 44 px, options rares derrière « ⋯ »
 - Musique d'ambiance adaptative (calme, tension, poursuite), volumes musique et effets
 
-### Fait récemment (1.18 à 1.28)
+### Fait récemment (1.18 à 1.29)
+- Mini jeux de la démo : combat contre le DG (Max), digicode de la porte du serveur (Nadia), caméra à l'entrée du serveur
+- Mise à jour graphique générale (sols, murs, meubles, personnages, lumière, fond, interface)
 - Étage 14 (pot de départ de Sam) : carte 60 x 40, 25 invités, 4 actes (managers saouls, beer pong, feuilles et pétard, terrasse), code d'accès 0504, mini-jeu de beer pong, ivresse, mise à pied, événement bonus de Nico
 - Choix du niveau : démo (parking) + 20 niveaux verrouillés (4 sous-sols, RDC, 15 étages), écran de paramètres avec difficulté et fond de carte
 - Éditeur : rattacher un fond de carte à un niveau du jeu
@@ -88,6 +90,18 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 
 ### Prochaine étape
 - Déboguer chaque niveau l'un après l'autre : RDC, puis étage 1, puis étage 2
+
+### Mini jeux, suites
+- Autres mini jeux sur le même modèle (surimpression, accès de test) : coffre du DG, pirater une imprimante, déguisement de Djibril
+- Difficulté réglable des mini jeux (temps par coup, longueur de la séquence, nombre d'essais)
+- Sons dédiés (coups, touches du digicode, alarme) et vibration sur mobile
+- Faire gagner un bonus de score au combat du DG réussi sans perdre de vie
+
+### Graphismes, suites
+- Textures de sol et de murs en images (atlas) plutôt que tracées par le code
+- Animations de marche à quatre directions, vêtements et accessoires par personnage
+- Éclairage dynamique avec ombres portées des personnages
+- Mode « performance » qui coupe poussière et halos sur les téléphones modestes
 
 ### Étage 14 : pot de départ de Sam, suites
 - Écrire le dialogue définitif de la terrasse (aujourd'hui trois répliques provisoires, marquées « à écrire »)

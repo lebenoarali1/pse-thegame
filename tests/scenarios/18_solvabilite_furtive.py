@@ -5,7 +5,7 @@ async def wait_t(g,t):
     n=0
     while await T(g)<t and n<2000:
         n+=1
-        await g.run(min(1,t-await T(g)))
+        await g.run(max(0.05,min(1,t-await T(g))))
         if await g.ev("__G.S.over==='fail'"): await fail(g,'partie perdue')
 async def until(g,cond,maxs=60,label='',step=.5):
     for i in range(int(maxs/step)):
@@ -54,16 +54,23 @@ async def phase_f1_a(g):
     await until(g,"!!__G.pcm",20,'menu')
     await g.ev("__G.pcChoose('print')")
     await until(g,"__G.getE('manon').state==='coffee'",30,'print')
+    await until(g,"!__G.getC('nadege').busy",20,'fin print')
+    await pc(g,(15,8),'cam')
     await until(g,"__G.getC('marc').joined",20,'djibril')
     await until(g,"__G.getE('dylan').y<5.2",12,'dylan')
-    await go(g,'kevin',3.5,11.5,True); await go(g,'nadege',3.5,5.5)
+    await go(g,'kevin',3.5,11.5,True); await go(g,'nadege',8.5,3.5)
     await until(g,"__G.getC('jordan').joined",20,'max')
-    await go(g,'kevin',4.5,2.5,True)
+    await until(g,"Math.hypot(__G.getC('nadege').x-8.5,__G.getC('nadege').y-3.5)<1.5",40,'nadia devant la porte')
+    await g.ev("__G.doAction(__G.getC('nadege'),'hack',{kind:'door',x:6,y:3})")
+    await until(g,"__G.LOCKPICK.open",20,'digicode')
+    await g.crack(True)
+    await go(g,'nadege',3.5,5.5)
+    await go(g,'kevin',1.5,4.5,True)
     await until(g,"__G.getC('nadege').x<4&&__G.getC('nadege').y<6",30,'nadia serveur')
 
 async def phase_f1_b(g):
     """Max assomme Dylan puis Manon (cafe pour écarter Manon et Hugo), Nadia récupère le code."""
-    await until(g,"__G.getC('kevin').y<4",30,'kevin serveur')
+    await until(g,"__G.getC('kevin').y<5.5",30,'kevin serveur')
     await pc(g,(3,5),'code'); assert await g.ev("__G.S.team.code")
     await pc(g,(3,5),'cafe')
     await until(g,"__G.getE('dylan').state==='patrol'&&__G.getE('dylan').y>10.5",60,'dylan patrouille')
@@ -85,6 +92,12 @@ async def phase_f2(g):
     await go(g,'nadege',16.5,8.5)
     await until(g,"Math.hypot(__G.getC('nadege').x-16,__G.getC('nadege').y-8.5)<1.5",30,'nadia au PC est')
     await pc(g,(15,8),'door')
+    await pc(g,(15,8),'cam')
+    await go(g,'nadege',8.5,3.5)
+    await until(g,"Math.hypot(__G.getC('nadege').x-8.5,__G.getC('nadege').y-3.5)<1.5",40,'nadia devant la porte 2')
+    await g.ev("__G.doAction(__G.getC('nadege'),'hack',{kind:'door',x:6,y:3})")
+    await until(g,"__G.LOCKPICK.open",20,'digicode 2')
+    await g.crack(True)
     await go(g,'nadege',3.5,5.5)
     await until(g,"__G.getC('nadege').x<4.5&&__G.getC('nadege').y<6",40,'nadia serveur 2')
     await go(g,'kevin',4.5,9.5)

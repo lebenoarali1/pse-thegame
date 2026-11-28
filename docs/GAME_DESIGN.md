@@ -27,7 +27,8 @@ Ordre de découverte : Kévin et Nadia au RDC (dialogue d'intro, choix d'âge), 
 
 **RDC** : hall avec Roger (scan lent) et Dédé (patrouille est). Portillon bleu en (17,5). Solution : bord sud hors portée de Roger, Nadia envoie les vigiles au fumoir (coin nord-ouest du hall), pirate le portillon depuis (16,5 / 8,5), tous montent par l'escalier en (19,1).
 
-**Étage 1** : arrivée à l'est. Salle de réunion (Djibril) au sud-est. Open space central avec Manon et Patrick (managers mobiles) et Gaëtan au support (PC en (12,5), cône large sur l'allée). Toilettes au sud-ouest (Max), gardées par Dylan en circuit court. Serveur au nord-ouest (code du coffre, caméras). Solutions :
+**Étage 1** : arrivée à l'est. Salle de réunion (Djibril) au sud-est. Open space central avec Manon et Patrick (managers mobiles) et Gaëtan au support (PC en (12,5), cône large sur l'allée). Toilettes au sud-ouest (Max), gardées par Dylan en circuit court. Serveur au nord-ouest (code du coffre, caméras), fermé par une porte sécurisée en (6,3) que seule Nadia ouvre (digicode : mini jeu de mémoire, 5 touches, 3 essais ; échec = alarme et verrou bloqué 25 s ; ouverte 30 s puis refermée, on en sort librement, un employé qui entre l'ouvre) et surveillé par une caméra (7,6) coupée par n'importe quel PC de l'étage. Solutions :
+- Code du coffre : Nadia coupe la caméra, craque la porte du serveur et pirate le code, ou Max affronte le DG à sa sortie (mini jeu : 5 coups sur des flèches, 3 vies ; défaite = Max sonné 5 s, bruit, DG sur ses gardes 30 s).
 - Gaëtan : Nadia déclenche un bug sur son PC (aveugle 35 s).
 - Dylan : Kévin lance un gobelet près de la plante (11,11), Dylan va regarder 16 s, la porte des toilettes est libre.
 - Managers : Djibril déguisé en appelle un et le retient ; Max assomme l'autre pour fournir le costume. Pause café des managers à 17h50 (120 s) au nord-est.

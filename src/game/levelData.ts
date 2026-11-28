@@ -40,7 +40,8 @@ export const isPC = (f: number, x: number, y: number) => {
   const c = ch(f, x, y);
   return c === 'T' || (c === 'd' && x % 3 === 0);
 };
-export const isDoor = (c: string) => c === '1' || c === '2' || c === '3';
+/** Portes : 1 bleue (portillon), 2 rouge (escalier), 3 direction (gaine), 4 porte sécurisée du serveur (digicode) */
+export const isDoor = (c: string) => c === '1' || c === '2' || c === '3' || c === '4';
 export const ZN: [number, number, number, number, string][][] = PARTY
   ? [PARTY_ZONES, [], []]
   : [
@@ -64,7 +65,7 @@ export const ZN: [number, number, number, number, string][][] = PARTY
       ]
     ];
 export const STY: Record<string, string[]> = {
-  carpet: ['#3d4d69', '#394965'],
+  carpet: ['#4b6086', '#455a7f'],
   dance: ['#3b2a5a', '#35264f'],
   pongfloor: ['#6a4a3a', '#634434'],
   tile: ['#bcd3da', '#b3cbd3'],
@@ -72,9 +73,9 @@ export const STY: Record<string, string[]> = {
   deck: ['#a07a52', '#98724a'],
   marble: ['#d5d0c4', '#c9c3b5'],
   lino: ['#a9bca8', '#a0b39f'],
-  server: ['#27394b', '#223340'],
-  wood: ['#966439', '#8a5b35'],
-  corridor: ['#5a6a8c', '#546489'],
+  server: ['#2d4659', '#273d4e'],
+  wood: ['#a56f3f', '#98653a'],
+  corridor: ['#65769f', '#5e6f98'],
   concrete: ['#7e848d', '#787e87']
 };
 /** Renvoie le type de zone (moquette, bois, serveur) d'une case */

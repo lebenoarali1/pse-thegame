@@ -130,6 +130,8 @@ export interface Guest {
 export interface Enemy {
   /** Invité du pot de départ */
   guest?: Guest;
+  /** Instant de jeu avant lequel le DG refuse un nouveau combat (après une défaite de Max) */
+  fightCd?: number;
   /** Priorité de l'ordre en cours (serveur > réunion > lumière > imprimante > gobelet > café) */
   pri?: number;
   id: string;

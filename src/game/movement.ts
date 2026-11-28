@@ -1,6 +1,6 @@
 /** Fichier : Règles de déplacement : pas d'une entité, collisions, ouverture et fermeture des portes selon les accès */
 import { ST } from './store';
-import { ch, isDoor } from './levelData';
+import { ch, isDoor, zoneOf } from './levelData';
 import { say } from './messages';
 import { DOORS } from './state';
 import type { Character } from './types';
@@ -71,11 +71,13 @@ export function updateDoors() {
       cx = d.x + 0.5,
       cy = d.y + 0.5;
     let open = false;
-    if (d.l <= 2 && (ST.S.doorHack[k] || 0) > ST.S.t) open = true;
+    if (d.l !== 3 && (ST.S.doorHack[k] || 0) > ST.S.t) open = true;
     if (!open)
       for (const c of ST.S.chars) {
         if (!c.joined || c.f !== d.f || c.hide) continue;
-        if (Math.hypot(c.x - cx, c.y - cy) < 1.7 && accLevel(c) >= d.l) {
+        /* porte 4 (serveur) : on en sort librement, mais on n'y entre que par piratage ou derrière un employé */
+        const inside = d.l === 4 && zoneOf(c.f, Math.floor(c.x), Math.floor(c.y)) === 'server';
+        if (Math.hypot(c.x - cx, c.y - cy) < 1.7 && (accLevel(c) >= d.l || inside)) {
           open = true;
           break;
         }
@@ -91,6 +93,7 @@ export function updateDoors() {
     if (open) ST.S.dLing[k] = ST.S.t + 1.6;
     else if ((ST.S.dLing[k] || 0) > ST.S.t) open = true;
     if (open) ST.S.dLatch[k] = 1;
-    ST.S.dOpen[k] = open || !!ST.S.dLatch[k];
+    /* les portes 1 à 3 restent ouvertes une fois ouvertes ; la porte sécurisée du serveur se referme */
+    ST.S.dOpen[k] = open || (d.l !== 4 && !!ST.S.dLatch[k]);
   }
 }

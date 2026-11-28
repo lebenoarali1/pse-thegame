@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.29
+- Mini jeu du DG : Max affronte M. Vasseur au contact (5 coups à enchaîner sur les flèches, 3 vies). Défaite : Max sonné 5 s, bruit, le DG reste sur ses gardes 30 s. Victoire : le DG est assommé et Max prend le code
+- Salle serveur plus difficile pour Nadia : porte sécurisée (digicode, mini jeu de mémoire de 5 touches, 3 essais, alarme et verrou bloqué 25 s en cas d'échec ; ouverte 30 s puis refermée) et caméra qui surveille l'entrée (coupée par un PC de l'étage)
+- Mise à jour graphique générale : tranche et ombre portée du bâtiment, fond de ville nocturne, matières de sol par zone, ombres au pied des murs, plinthes et fenêtres à meneau, meubles détaillés et ombrés, personnages à contour et relief, ambiance de lumière propre à chaque étage, poussière, panneaux en verre et boutons en relief
+- Barre d'actions mobile : libellés courts et défilement horizontal de secours
+- Format de sauvegarde passé à 2 (la sauvegarde d'une version précédente n'est plus reprise)
+
 ## 1.28
 - Nouveau niveau jouable : l'étage 14, le pot de départ de Sam (carte de 60 x 40 cases : salle, bar, piste, beer pong, toilettes, cuisine, bureaux, toit terrasse), protégé par le code 0504 depuis le choix du niveau
 - 25 invités (8 managers dont Nico, 17 collègues dont Sam et Léa), jauge d'ivresse des invités et des héros

@@ -204,6 +204,13 @@ export function makeEnemies(E: EnemyFactory) {
       blind: [20, 8],
       scan: { base: 0, amp: 0.45, period: 13 }
     }),
+    /* étage 1 : surveille l'entrée de la salle serveur (porte sécurisée en (6,3)) */
+    E('cam3', 'Caméra', 'camera', 1, 7.5, 6.5, {
+      fov: 62,
+      range: 7.5,
+      blind: [22, 6],
+      scan: { base: -1.8, amp: 0.5, period: 9 }
+    }),
     E('cam2', 'Caméra', 'camera', 2, 22.5, 8.5, {
       fov: 58,
       range: 10,

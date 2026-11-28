@@ -12,6 +12,11 @@ async def main():
         assert await g.ev("__G.getC('marc').disguise")=='manager', 'Djibril déguisé'
         await g.ev("__G.doAction(__G.getC('jordan'),'hide')"); await g.run(5)
         # 2. Nadia : code du coffre (serveur étage 1), puis caméras
+        await g.tp('nadege',1,8.5,3.5)
+        await g.ev("__G.doAction(__G.getC('nadege'),'hack',{kind:'door',x:6,y:3})"); await g.run(2)
+        assert await g.ev("__G.LOCKPICK.open"), 'mini jeu du digicode'
+        await g.crack(True); await g.run(1)
+        assert await g.ev("!!__G.S.dOpen['1,6,3']"), 'porte du serveur ouverte'
         await g.tp('nadege',1,3.5,6.5)
         await g.ev("__G.doAction(__G.getC('nadege'),'hack',{kind:'term',x:3,y:5})"); await g.run(45)
         await g.ev("__G.pcChoose('code')"); await g.run(14)

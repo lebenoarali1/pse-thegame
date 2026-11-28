@@ -344,7 +344,7 @@ export function objectiveList() {
     ],
     [
       !!T.code,
-      '<b>Le code du coffre</b> : Nadia pirate la salle serveur, <i>ou bien</i> Max assomme le DG à sa sortie et le lui prend'
+      '<b>Le code du coffre</b> : Nadia crache la porte sécurisée puis pirate la salle serveur, <i>ou bien</i> Max affronte le DG à sa sortie (mini jeu) et le lui prend'
     ],
     [!!F.cams, "<b>Nadia</b> coupe les caméras de l'étage 2 depuis la salle serveur"],
     [!!T.key, '<b>Kévin</b> ouvre le coffre du DG (par la gaine), une fois le bureau libre'],
@@ -376,8 +376,8 @@ export function objective() {
     [
       !!T.code,
       T.codeInfo
-        ? 'Le code est sur le serveur : <b>Nadia</b> le pirate en salle serveur (étage 1, nord-ouest), ou <b>Max</b> assomme le DG à sa sortie'
-        : 'Trouver le code du coffre : <b>Djibril</b>, en tenue, fait parler la manageuse en chef ; <b>Nadia</b> pirate le serveur (étage 1, nord-ouest) ; ou <b>Max</b> assomme le DG à sa sortie et lui prend le code'
+        ? 'Le code est sur le serveur : <b>Nadia</b> coupe la caméra, craque la porte du serveur (étage 1, nord-ouest) puis pirate le code, ou <b>Max</b> affronte le DG (mini jeu)'
+        : 'Trouver le code du coffre : <b>Djibril</b>, en tenue, fait parler la manageuse en chef ; <b>Nadia</b> coupe la caméra, craque la porte du serveur (étage 1, nord-ouest, mini jeu) puis pirate le code ; ou <b>Max</b> affronte le DG à sa sortie (mini jeu)'
     ],
     [
       F.cams && tm.some(c => c.f === 2),

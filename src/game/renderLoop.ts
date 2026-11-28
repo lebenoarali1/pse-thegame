@@ -22,6 +22,49 @@ export const cv: HTMLCanvasElement = $('cv'),
 export let VW = 0,
   VH = 0,
   DPR = 1;
+/** Ambiance de chaque étage : voile de lumière (r, g, b) et teinte des luminaires sans couleur propre */
+const GRADE: [string, string][] = [
+  ['18,14,36', '#ffeccc'],
+  ['8,14,36', '#cfe2ff'],
+  ['26,12,30', '#ffd9c2']
+];
+/** Fond de ville nocturne (halos flous), dessiné une fois par taille d'écran */
+let bokeh: HTMLCanvasElement | null = null;
+function buildBokeh() {
+  const b = document.createElement('canvas');
+  b.width = Math.ceil(VW + 160);
+  b.height = Math.ceil(VH + 160);
+  const g = b.getContext('2d') as CanvasRenderingContext2D;
+  const sky = g.createLinearGradient(0, 0, 0, b.height);
+  sky.addColorStop(0, '#111a3a');
+  sky.addColorStop(0.55, '#0b1024');
+  sky.addColorStop(1, '#060810');
+  g.fillStyle = sky;
+  g.fillRect(0, 0, b.width, b.height);
+  let s = 7;
+  const r = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+  const cols = ['255,170,90', '110,150,255', '255,110,190', '200,220,255', '90,230,240'];
+  for (let i = 0; i < 46; i++) {
+    const x = r() * b.width,
+      y = r() * b.height,
+      rad = 8 + r() * 34,
+      gr = g.createRadialGradient(x, y, 0, x, y, rad);
+    gr.addColorStop(0, 'rgba(' + cols[Math.floor(r() * cols.length)] + ',' + (0.1 + r() * 0.12) + ')');
+    gr.addColorStop(1, 'rgba(' + cols[0] + ',0)');
+    g.fillStyle = gr;
+    g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+  g.fillStyle = 'rgba(255,255,255,.5)';
+  for (let i = 0; i < 70; i++) g.fillRect(r() * b.width, r() * b.height * 0.6, 1.4, 1.4);
+  bokeh = b;
+}
+/** Poussière en suspension dans la lumière (coordonnées écran) */
+const MOTES = Array.from({ length: 18 }, (_, i) => ({
+  x: ((i * 97) % 100) / 100,
+  y: ((i * 61) % 100) / 100,
+  s: 0.4 + ((i * 13) % 7) / 10,
+  p: i
+}));
 /** Adapte le canevas à la taille de l'écran */
 export function resize() {
   DPR = Math.min(2, window.devicePixelRatio || 1);
@@ -31,6 +74,7 @@ export function resize() {
   cv.height = VH * DPR;
   lc.width = cv.width;
   lc.height = cv.height;
+  buildBokeh();
 }
 window.addEventListener('resize', resize);
 
@@ -72,8 +116,18 @@ function drawSigns() {
 /** Dessine une image du jeu : sol, murs transparents, personnages, cônes, lumière */
 export function render(dt: number) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = '#0b0f1a';
-  ctx.fillRect(0, 0, cv.width, cv.height);
+  if (bokeh)
+    ctx.drawImage(
+      bokeh,
+      clamp(-80 - cam.x * 0.06, -160, 0) * DPR,
+      clamp(-80 - cam.y * 0.04, -160, 0) * DPR,
+      bokeh.width * DPR,
+      bokeh.height * DPR
+    );
+  else {
+    ctx.fillStyle = '#0b0f1a';
+    ctx.fillRect(0, 0, cv.width, cv.height);
+  }
   const sc = selC();
   if (!cam.free && sc) {
     const [tx, ty] = iso(sc.x, sc.y, 0);
@@ -374,15 +428,15 @@ export function render(dt: number) {
           ctx.font = '700 13px sans-serif';
           ctx.fillText('!', fx, fy - 55.5 + bb);
         }
-        if (PARTY) {
-          drawBar(ctx, fx, fy + 19, 26, (c.drunk || 0) / 100, '#c77dff');
-          const ic = c.busy
-            ? ({ sleep: '💤', susp: '🚫', vomit: '🤢', roll: '🌿' } as Record<string, string>)[c.busy.k]
-            : '';
-          if (ic) {
-            ctx.font = '16px sans-serif';
-            ctx.fillText(ic, fx + 14, fy - 50);
-          }
+        if (PARTY) drawBar(ctx, fx, fy + 19, 26, (c.drunk || 0) / 100, '#c77dff');
+        const ic = c.busy
+          ? ({ sleep: '💤', susp: '🚫', vomit: '🤢', roll: '🌿', stun: '💫' } as Record<string, string>)[
+              c.busy.k
+            ]
+          : '';
+        if (ic) {
+          ctx.font = '16px sans-serif';
+          ctx.fillText(ic, fx + 14, fy - 50);
         }
         if (c.busy && c.busy.max) {
           const col = c.busy.k === 'hack' ? (c.busy.slow ? '#ff8ad8' : '#4ee3f0') : '#ffd166';
@@ -545,11 +599,11 @@ export function render(dt: number) {
   /* lumière */
   const dark = ((ST.S.team.lightsOff || {})[ST.view] || 0) > ST.S.t;
   const disco = (ST.S.team.discoUntil || 0) > ST.S.t && ST.S.team.discoF === ST.view;
-  const dk = disco ? 0.66 : dark ? 0.74 : ST.view === 2 ? 0.52 : 0.56;
+  const dk = disco ? 0.66 : dark ? 0.74 : ST.view === 2 ? 0.44 : 0.48;
   lctx.setTransform(1, 0, 0, 1, 0, 0);
   lctx.globalCompositeOperation = 'source-over';
   lctx.clearRect(0, 0, lc.width, lc.height);
-  lctx.fillStyle = 'rgba(8,12,30,' + dk + ')';
+  lctx.fillStyle = 'rgba(' + GRADE[ST.view][0] + ',' + dk + ')';
   lctx.fillRect(0, 0, lc.width, lc.height);
   lctx.setTransform(T, 0, 0, T, (VW / 2 - cam.x * ST.zoom) * DPR, (VH / 2 - cam.y * ST.zoom) * DPR);
   lctx.globalCompositeOperation = 'destination-out';
@@ -604,21 +658,34 @@ export function render(dt: number) {
   ctx.setTransform(T, 0, 0, T, (VW / 2 - cam.x * ST.zoom) * DPR, (VH / 2 - cam.y * ST.zoom) * DPR);
   ctx.globalCompositeOperation = 'lighter';
   if (!dark)
-    for (const l of LIGHTS[ST.view])
-      if (l[2]) {
-        const [sx, sy] = iso(l[0], l[1], 14);
-        if (offScreen(sx, sy, 180)) continue;
-        ctx.globalAlpha = 0.22;
-        ctx.fillStyle = l[2];
-        ctx.save();
-        ctx.translate(sx, sy);
-        ctx.scale(1, 0.5);
-        ctx.beginPath();
-        ctx.arc(0, 0, 120, 0, 7);
-        ctx.globalAlpha = 0.09;
-        ctx.fill();
-        ctx.restore();
-      }
+    for (const l of LIGHTS[ST.view]) {
+      const [sx, sy] = iso(l[0], l[1], 14);
+      if (offScreen(sx, sy, 180)) continue;
+      const gl = ctx.createRadialGradient(0, 0, 0, 0, 0, 130);
+      gl.addColorStop(0, l[2] || GRADE[ST.view][1]);
+      gl.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = l[2] ? 0.2 : 0.1;
+      ctx.fillStyle = gl;
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.scale(1, 0.5);
+      ctx.beginPath();
+      ctx.arc(0, 0, 130, 0, 7);
+      ctx.fill();
+      ctx.restore();
+    }
+  /* poussière dans la lumière */
+  if (!SET.calm && !dark) {
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.fillStyle = '#fff6e0';
+    for (const m of MOTES) {
+      m.p += dt * m.s * 0.5;
+      m.y = (m.y - dt * 0.008 * m.s + 1) % 1;
+      m.x = (m.x + Math.sin(m.p) * dt * 0.01 + 1) % 1;
+      ctx.globalAlpha = 0.12 + 0.1 * Math.sin(m.p * 2.3);
+      ctx.fillRect(m.x * VW, m.y * VH, 1.5 + m.s, 1.5 + m.s);
+    }
+  }
   ctx.globalAlpha = 1;
   ctx.globalCompositeOperation = 'source-over';
 }

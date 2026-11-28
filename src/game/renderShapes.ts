@@ -36,6 +36,72 @@ export function cube(
   poly(g, [isoV(x1, y0, z1), isoV(x1, y1, z1), isoV(x1, y1, z0), isoV(x1, y0, z0)], right);
   poly(g, [isoV(x0, y0, z1), isoV(x1, y0, z1), isoV(x1, y1, z1), isoV(x0, y1, z1)], top);
 }
+/** Ombre portée d'un meuble sur le sol (légèrement décalée vers l'avant) */
+export function shadowBox(
+  g: CanvasRenderingContext2D,
+  x0: number,
+  y0: number,
+  x1: number,
+  y1: number,
+  a = 0.24
+) {
+  const o = 0.12;
+  poly(
+    g,
+    [
+      isoV(x0 + o, y0 + o),
+      isoV(x1 + o + 0.1, y0 + o),
+      isoV(x1 + o + 0.1, y1 + o + 0.1),
+      isoV(x0 + o, y1 + o + 0.1)
+    ],
+    'rgba(2,4,14,' + a + ')'
+  );
+}
+/** Finitions d'une cloison ou d'un mur : plinthe, ombre au sol, filet de tête, arêtes éclairées */
+function wallFx(g: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, h: number) {
+  const lf = (za: number, zb: number, col: string) =>
+      poly(g, [isoV(x0, y1, zb), isoV(x1, y1, zb), isoV(x1, y1, za), isoV(x0, y1, za)], col),
+    rf = (za: number, zb: number, col: string) =>
+      poly(g, [isoV(x1, y0, zb), isoV(x1, y1, zb), isoV(x1, y1, za), isoV(x1, y0, za)], col);
+  if (h < 20) {
+    g.strokeStyle = 'rgba(255,255,255,.3)';
+    g.lineWidth = 1;
+    g.beginPath();
+    const a = isoV(x0, y1, h),
+      b = isoV(x1, y1, h),
+      c = isoV(x1, y0, h);
+    g.moveTo(a[0], a[1]);
+    g.lineTo(b[0], b[1]);
+    g.lineTo(c[0], c[1]);
+    g.stroke();
+    return;
+  }
+  lf(0, 9, 'rgba(0,0,0,.13)');
+  rf(0, 9, 'rgba(0,0,0,.2)');
+  lf(0, 3, 'rgba(255,255,255,.2)');
+  rf(0, 3, 'rgba(255,255,255,.1)');
+  lf(h * 0.52, h * 0.52 + 1, 'rgba(0,0,0,.1)');
+  rf(h * 0.52, h * 0.52 + 1, 'rgba(0,0,0,.16)');
+  lf(h - 3, h, 'rgba(255,255,255,.16)');
+  rf(h - 3, h, 'rgba(255,255,255,.08)');
+  g.strokeStyle = 'rgba(255,255,255,.38)';
+  g.lineWidth = 1;
+  g.beginPath();
+  const a = isoV(x0, y1, h),
+    b = isoV(x1, y1, h),
+    c = isoV(x1, y0, h);
+  g.moveTo(a[0], a[1]);
+  g.lineTo(b[0], b[1]);
+  g.lineTo(c[0], c[1]);
+  g.stroke();
+  const e0 = isoV(x1, y1, 0),
+    e1 = isoV(x1, y1, h);
+  g.strokeStyle = 'rgba(0,0,0,.22)';
+  g.beginPath();
+  g.moveTo(e0[0], e0[1]);
+  g.lineTo(e1[0], e1[1]);
+  g.stroke();
+}
 /** Trace un rectangle aux coins arrondis */
 export function rr(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   g.beginPath();
@@ -91,6 +157,7 @@ function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number,
       L = out ? '#69758a' : '#7d8aa0',
       R = out ? '#505c72' : '#5f6c83';
     cube(g, i, j, i + 1, j + 1, 0, h, top, L, R);
+    wallFx(g, i, j, i + 1, j + 1, h);
     if (!out && h > 30) {
       /* fenêtres */
       if (j === 0 && i > 0 && i < vdim()[0] - 1) {
@@ -100,6 +167,14 @@ function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number,
           d = isoV(i + 0.18, 1, h - 24);
         poly(g, [a, b, c2, d], '#f2a65a');
         poly(g, [a, b, [b[0], (b[1] + c2[1]) / 2], [a[0], (a[1] + d[1]) / 2]], '#ffd29a');
+        poly(g, [a, b, c2, d], '', 'rgba(60,30,10,.55)');
+        const m1 = isoV(i + 0.5, 1, h - 8),
+          m2 = isoV(i + 0.5, 1, h - 24);
+        g.strokeStyle = 'rgba(60,30,10,.45)';
+        g.beginPath();
+        g.moveTo(m1[0], m1[1]);
+        g.lineTo(m2[0], m2[1]);
+        g.stroke();
       }
       if (i === 0 && j > 0 && j < vdim()[1] - 1) {
         const a = isoV(1, j + 0.18, h - 8),
@@ -108,10 +183,39 @@ function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number,
           d = isoV(1, j + 0.18, h - 24);
         poly(g, [a, b, c2, d], '#6e7fd4');
         poly(g, [a, b, [b[0], (b[1] + c2[1]) / 2], [a[0], (a[1] + d[1]) / 2]], '#9fb0ff');
+        poly(g, [a, b, c2, d], '', 'rgba(15,20,60,.55)');
+        const m1 = isoV(1, j + 0.5, h - 8),
+          m2 = isoV(1, j + 0.5, h - 24);
+        g.strokeStyle = 'rgba(15,20,60,.45)';
+        g.beginPath();
+        g.moveTo(m1[0], m1[1]);
+        g.lineTo(m2[0], m2[1]);
+        g.stroke();
       }
     }
   } else if (c === 'd' || c === 'T') {
-    cube(g, i + 0.06, j + 0.1, i + 0.94, j + 0.9, 0, 13, '#c9a46a', '#9c7a48', '#7a5c36');
+    shadowBox(g, i + 0.06, j + 0.1, i + 0.94, j + 0.9);
+    cube(g, i + 0.06, j + 0.1, i + 0.94, j + 0.9, 0, 13, '#d3ae72', '#9c7a48', '#7a5c36');
+    /* veinage du plateau, arête éclairée, accessoires de bureau */
+    g.strokeStyle = 'rgba(255,255,255,.3)';
+    g.lineWidth = 1;
+    g.beginPath();
+    const t0 = isoV(i + 0.06, j + 0.9, 13),
+      t1 = isoV(i + 0.94, j + 0.9, 13),
+      t2 = isoV(i + 0.94, j + 0.1, 13);
+    g.moveTo(t0[0], t0[1]);
+    g.lineTo(t1[0], t1[1]);
+    g.lineTo(t2[0], t2[1]);
+    g.stroke();
+    const dh = (i * 7 + j * 13) % 5;
+    if (dh === 0 || dh === 3)
+      cube(g, i + 0.18, j + 0.62, i + 0.5, j + 0.78, 13, 14.2, '#e9edf3', '#c4c9d3', '#9aa1ae');
+    if (dh === 1 || dh === 4)
+      cube(g, i + 0.72, j + 0.6, i + 0.82, j + 0.7, 13, 18, '#f2f2f2', '#d4d4d4', '#b0b0b0');
+    if (dh === 2) {
+      cube(g, i + 0.66, j + 0.2, i + 0.86, j + 0.45, 13, 14.6, '#fff', '#dedede', '#bcbcbc');
+      cube(g, i + 0.7, j + 0.24, i + 0.9, j + 0.49, 14.6, 15.8, '#f6f0d8', '#d8cfae', '#b3aa8a');
+    }
     if (c === 'T' || (i * 5 + j * 3) % 3 === 0) {
       cube(g, i + 0.3, j + 0.3, i + 0.7, j + 0.45, 13, 24, '#2a303c', '#1b2029', '#14181f');
       poly(
@@ -126,7 +230,7 @@ function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number,
       );
     }
   } else if (c === 'p') {
-    g.fillStyle = 'rgba(0,0,0,.25)';
+    g.fillStyle = 'rgba(0,0,0,.28)';
     const [a, b] = isoV(i + 0.5, j + 0.5);
     g.beginPath();
     g.ellipse(a, b, 13, 6, 0, 0, 7);
@@ -144,9 +248,16 @@ function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number,
     g.beginPath();
     g.ellipse(cx, cy - 9, 6, 8, 0, 0, 7);
     g.fill();
+    g.fillStyle = 'rgba(190,255,200,.35)';
+    g.beginPath();
+    g.ellipse(cx - 2.5, cy - 12, 2.2, 5, -0.4, 0, 7);
+    g.ellipse(cx + 5, cy - 7, 1.8, 4, 0.5, 0, 7);
+    g.fill();
+    cube(g, i + 0.27, j + 0.27, i + 0.73, j + 0.73, 8, 10, '#c9775a', '#a15c43', '#82493a');
   } else if (c === 'c') {
     const h = WH[f][j * W + i];
-    cube(g, i + 0.04, j + 0.04, i + 0.96, j + 0.96, 0, h, '#7a8a99', '#5d6c7a', '#485560');
+    cube(g, i + 0.04, j + 0.04, i + 0.96, j + 0.96, 0, h, '#8a9aa9', '#5d6c7a', '#485560');
+    wallFx(g, i + 0.04, j + 0.04, i + 0.96, j + 0.96, h);
     if (h > 20) {
       const a = isoV(i + 0.1, j + 0.96, h - 6),
         b = isoV(i + 0.9, j + 0.96, h - 6),
@@ -156,7 +267,17 @@ function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number,
     }
   } else if (c === 'r') {
     const h = WH[f][j * W + i];
-    cube(g, i + 0.05, j + 0.05, i + 0.95, j + 0.95, 0, h, '#27323f', '#1b232d', '#141a22');
+    cube(g, i + 0.05, j + 0.05, i + 0.95, j + 0.95, 0, h, '#2d3a49', '#1b232d', '#141a22');
+    g.strokeStyle = 'rgba(120,150,180,.28)';
+    g.lineWidth = 1;
+    for (let k = 1; k < 5; k++) {
+      const a = isoV(i + 0.05, j + 0.95, (h * k) / 5),
+        b = isoV(i + 0.95, j + 0.95, (h * k) / 5);
+      g.beginPath();
+      g.moveTo(a[0], a[1]);
+      g.lineTo(b[0], b[1]);
+      g.stroke();
+    }
     if (h > 20)
       for (let k = 0; k < 4; k++) {
         const p = isoV(i + 0.2 + k * 0.18, j + 0.95, h - 8 - k * 0 + ((k * 7) % 3) * 5);
@@ -164,7 +285,8 @@ function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number,
         g.fillRect(p[0] - 1.5, p[1], 3, 2);
       }
   } else if (c === 'm') {
-    cube(g, i + 0.15, j + 0.15, i + 0.85, j + 0.85, 0, 24, '#d9dde4', '#aab1bd', '#858d99');
+    shadowBox(g, i + 0.15, j + 0.15, i + 0.85, j + 0.85);
+    cube(g, i + 0.15, j + 0.15, i + 0.85, j + 0.85, 0, 24, '#e6e9ef', '#aab1bd', '#858d99');
     poly(
       g,
       [
@@ -177,9 +299,11 @@ function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number,
     );
     cube(g, i + 0.4, j + 0.3, i + 0.6, j + 0.5, 24, 28, '#ff6b4a', '#c94d33', '#a33d28');
   } else if (c === 'x') {
-    cube(g, i + 0.12, j + 0.2, i + 0.88, j + 0.8, 0, 18, '#e8eaee', '#b9bec8', '#8f96a3');
+    shadowBox(g, i + 0.12, j + 0.2, i + 0.88, j + 0.8);
+    cube(g, i + 0.12, j + 0.2, i + 0.88, j + 0.8, 0, 18, '#f0f2f5', '#b9bec8', '#8f96a3');
     cube(g, i + 0.2, j + 0.25, i + 0.8, j + 0.45, 18, 21, '#2e3541', '#232832', '#1b1f27');
   } else if (c === 'b') {
+    shadowBox(g, i + 0.1, j + 0.12, i + 0.9, j + 0.88);
     cube(g, i + 0.1, j + 0.12, i + 0.9, j + 0.88, 0, 9, '#c0504d', '#933b39', '#742f2d');
     cube(g, i + 0.1, j + 0.12, i + 0.9, j + 0.3, 9, 20, '#cf605c', '#a24340', '#7d3331');
   } else if (c === 'S') {
@@ -273,7 +397,9 @@ function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number,
           ? ['#3b82f6', '#2a64c4', '#1d4a94']
           : c === '2'
             ? ['#ef4444', '#b53232', '#8a2525']
-            : ['#9aa3b0', '#747d8a', '#5a626e'];
+            : c === '4'
+              ? ['#34b8c4', '#238894', '#18646e']
+              : ['#9aa3b0', '#747d8a', '#5a626e'];
     const hd = 34;
     if (vert) {
       if (!open) cube(g, i + 0.38, j, i + 0.62, j + 1, 0, hd, col[0], col[1], col[2]);
@@ -296,7 +422,7 @@ function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number,
     g.fillStyle = 'rgba(255,255,255,.75)';
     g.font = 'bold 9px sans-serif';
     g.textAlign = 'center';
-    g.fillText(c === '3' ? 'DG' : c, p[0], p[1] - 6);
+    g.fillText(c === '3' ? 'DG' : c === '4' ? 'SRV' : c, p[0], p[1] - 6);
   } else drawParty(g, f, i, j, c);
 }
 

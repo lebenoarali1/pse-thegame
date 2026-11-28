@@ -5,6 +5,14 @@ import { clamp, iso, vang } from './utils';
 import { rr } from './renderShapes';
 import type { Enemy, PersonOpts } from './types';
 /* rendu : personnages */
+/** Éclaircit (k > 0) ou assombrit (k < 0) une couleur #rrggbb ; toute autre forme est rendue telle quelle */
+export function tone(hex: string, k: number) {
+  const m = /^#([0-9a-f]{6})$/i.exec(hex);
+  if (!m) return hex;
+  const n = parseInt(m[1], 16),
+    f = (v: number) => Math.round(clamp(k > 0 ? v + (255 - v) * k : v * (1 + k), 0, 255));
+  return 'rgb(' + f(n >> 16) + ',' + f((n >> 8) & 255) + ',' + f(n & 255) + ')';
+}
 export function drawPerson(g: CanvasRenderingContext2D, fx: number, fy: number, o: PersonOpts) {
   const a = APP[o.look],
     s = o.s || 1,
@@ -35,9 +43,12 @@ export function drawPerson(g: CanvasRenderingContext2D, fx: number, fy: number, 
   g.scale(s, s);
   if (o.idle && !mv) g.rotate(Math.sin(t * 1.7) * 0.06);
   if (o.dance) g.rotate(Math.sin(t * 4.5) * 0.1);
-  g.fillStyle = 'rgba(0,0,0,.3)';
+  const sh = g.createRadialGradient(0, 0, 1, 0, 0, 13);
+  sh.addColorStop(0, 'rgba(0,0,0,.42)');
+  sh.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = sh;
   g.beginPath();
-  g.ellipse(0, 0, 11, 5, 0, 0, 7);
+  g.ellipse(0, 0, 13, 6, 0, 0, 7);
   g.fill();
   if (o.sit) {
     g.strokeStyle = '#2b2f3a';
@@ -100,11 +111,26 @@ export function drawPerson(g: CanvasRenderingContext2D, fx: number, fy: number, 
     g.lineTo(3 - sw, -1);
   }
   g.stroke();
+  if (!o.sit) {
+    g.fillStyle = 'rgba(8,8,14,.8)';
+    g.beginPath();
+    g.ellipse(-3 + sw, -1, 3.4, 1.9, 0, 0, 7);
+    g.ellipse(3 - sw, -1, 3.4, 1.9, 0, 0, 7);
+    g.fill();
+  }
   const bw = o.kind === 'beaugosse' ? 20 : o.kind === 'dg' ? 19 : 15,
     phoneArm = o.anim === 'phone' && !away;
-  g.fillStyle = body;
-  rr(g, -bw / 2, -31 - bob, bw, 20 + (o.kind === 'dg' ? 3 : 0), 5);
+  const bh = 20 + (o.kind === 'dg' ? 3 : 0),
+    bg = g.createLinearGradient(-bw / 2, 0, bw / 2, 0);
+  bg.addColorStop(0, tone(body, 0.16));
+  bg.addColorStop(0.55, body);
+  bg.addColorStop(1, tone(body, -0.22));
+  g.fillStyle = bg;
+  rr(g, -bw / 2, -31 - bob, bw, bh, 5);
   g.fill();
+  g.strokeStyle = 'rgba(0,0,0,.34)';
+  g.lineWidth = 0.9;
+  g.stroke();
   g.strokeStyle = body;
   g.lineWidth = 4;
   g.beginPath();
@@ -174,10 +200,16 @@ export function drawPerson(g: CanvasRenderingContext2D, fx: number, fy: number, 
   }
   /* tête */
   const hy = -37 - bob;
-  g.fillStyle = skin;
+  const hg = g.createRadialGradient(-2.5, hy - 2.5, 1, 0, hy, 8);
+  hg.addColorStop(0, tone(skin, 0.22));
+  hg.addColorStop(1, tone(skin, -0.12));
+  g.fillStyle = hg;
   g.beginPath();
   g.arc(0, hy, 7.3, 0, 7);
   g.fill();
+  g.strokeStyle = 'rgba(0,0,0,.3)';
+  g.lineWidth = 0.8;
+  g.stroke();
   g.fillStyle = o.hair || a.hair;
   if (k === 'jordan' || k === 'kevin' || k === 'vigile') {
     /* casquette */

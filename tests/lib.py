@@ -38,6 +38,26 @@ class G:
     async def shot(self, name):
         await self.pg.wait_for_timeout(250)
         await self.pg.screenshot(path=os.path.join(OUT, name + '.png'))
+    async def fight(self, win=True):
+        """Joue le mini jeu du DG : gagne (bonne flèche à chaque fois) ou perd (mauvaise flèche), puis clique sur Continuer."""
+        await self.ev("__G.DGFIGHT.start()"); await self.ev("__G.DGFIGHT.step(0.7)")
+        for _ in range(14):
+            st = await self.ev("__G.DGFIGHT.state()")
+            if st['phase'] != 'play': break
+            d = st['dir'] if win else (st['dir'] + 1) % 4
+            await self.ev(f"__G.DGFIGHT.press({d})"); await self.ev("__G.DGFIGHT.step(0.4)")
+        await self.ev("document.getElementById('dgGo').click()")
+    async def crack(self, win=True):
+        """Joue le digicode de la porte du serveur : réussit (séquence exacte) ou échoue (3 mauvaises touches), puis clique sur Continuer."""
+        if win: await self.ev("__G.LOCKPICK.solve()")
+        else:
+            await self.ev("__G.LOCKPICK.start()")
+            for _ in range(3):
+                await self.ev("__G.LOCKPICK.step(6)")
+                st = await self.ev("__G.LOCKPICK.state()")
+                if st['phase'] != 'input': break
+                await self.ev(f"__G.LOCKPICK.press({(st['seq'][0] + 1) % 9})")
+        await self.ev("document.getElementById('lkGo').click()")
     async def skip_dialog(self):
         for _ in range(6):
             if await self.ev("!!__G.dlg"): await self.ev("document.getElementById('dSkip').click()")
