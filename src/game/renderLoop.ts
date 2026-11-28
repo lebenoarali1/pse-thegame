@@ -1,11 +1,11 @@
 /** Fichier : Boucle de rendu : caméra, murs transparents, cônes de vision, tri en profondeur, éclairage, disco et interface visuelle */
 import { ST } from './store';
-import { $, H, OFFX, OFFY, W, clamp, iso, lerp } from './utils';
+import { $, W, OFFY, clamp, iso, lerp, offx, vang, vdepth, vdim, wv } from './utils';
 import { TERMS, cam, selC } from './state';
 import { FLOORC, LIGHTS, lightSpr } from './renderFloors';
 import { enemyVisible } from './visibility';
-import { CAFE, SMK, VENTS, ch } from './levelData';
-import { WH, WA, drawTile, tallH } from './renderShapes';
+import { CAFE, SMK, VENTS, vch } from './levelData';
+import { WH, WA, drawTile, isOuter, tallH } from './renderShapes';
 import { ACT, CCOL, ROLE } from './castData';
 import { conePoly } from './pathing';
 import { SWITCH } from './pcMenu';
@@ -46,25 +46,27 @@ export function render(dt: number) {
   }
   const T = DPR * ST.zoom;
   ctx.setTransform(T, 0, 0, T, (VW / 2 - cam.x * ST.zoom) * DPR, (VH / 2 - cam.y * ST.zoom) * DPR);
-  ctx.drawImage(FLOORC[ST.view], -OFFX, -OFFY);
+  ctx.drawImage(FLOORC[ST.view], -offx(), -OFFY);
   /* mur : hauteur animée (cutaway) */
   const ents = [];
   for (const c of ST.S.chars) if (c.f === ST.view && !c.hide) ents.push(c);
   for (const e of ST.S.enemies)
     if (e.f === ST.view && !e.ko && e.type !== 'camera' && enemyVisible(e)) ents.push(e);
-  for (let j = 0; j < H; j++)
-    for (let i = 0; i < W; i++) {
-      const c = ch(ST.view, i, j),
+  const [VWd, VHd] = vdim();
+  for (let j = 0; j < VHd; j++)
+    for (let i = 0; i < VWd; i++) {
+      const c = vch(ST.view, i, j),
         base = tallH(c, i, j);
       if (!base) {
         WH[ST.view][j * W + i] = 0;
         continue;
       }
       let occl = false;
-      if (!(j === H - 1 || i === W - 1))
+      if (!isOuter(i, j))
         for (const e of ents) {
-          const di = i - Math.floor(e.x),
-            dj = j - Math.floor(e.y);
+          const [ex, ey] = wv(e.x, e.y),
+            di = i - Math.floor(ex),
+            dj = j - Math.floor(ey);
           if (di >= 0 && dj >= 0 && di + dj > 0 && di + dj <= 4 && Math.abs(di - dj) <= 1) {
             occl = true;
             break;
@@ -132,7 +134,7 @@ export function render(dt: number) {
   for (const p of ST.S.puddles)
     if (p.f === ST.view)
       D.push({
-        d: p.x + p.y - 5,
+        d: vdepth(p.x, p.y) - 5,
         fn: () => {
           const [fx, fy] = iso(p.x, p.y);
           ctx.fillStyle = 'rgba(120,200,255,.45)';
@@ -152,7 +154,7 @@ export function render(dt: number) {
   if (CAFE[ST.view]) {
     const k = CAFE[ST.view]!;
     D.push({
-      d: k.x + k.y,
+      d: vdepth(k.x, k.y),
       fn: () => {
         const [fx, fy] = iso(k.x, k.y);
         ctx.strokeStyle = 'rgba(205,150,90,.6)';
@@ -182,7 +184,7 @@ export function render(dt: number) {
   if (SMK[ST.view]) {
     const k = SMK[ST.view]!;
     D.push({
-      d: k.x + k.y,
+      d: vdepth(k.x, k.y),
       fn: () => {
         const [fx, fy] = iso(k.x, k.y);
         ctx.strokeStyle = 'rgba(255,140,60,.55)';
@@ -213,31 +215,31 @@ export function render(dt: number) {
       }
     });
   }
-  for (let j = 0; j < H; j++)
-    for (let i = 0; i < W; i++) {
-      const c = ch(ST.view, i, j);
+  for (let j = 0; j < VHd; j++)
+    for (let i = 0; i < VWd; i++) {
+      const c = vch(ST.view, i, j);
       if (c === '.' || c === ' ' || c === 'V' || c === 'X') continue;
       D.push({ d: i + j + 1 + (c === '#' ? -0.2 : 0), fn: () => drawTile(ctx, ST.view, i, j, c) });
     }
   for (const e of ST.S.enemies) {
     if (e.f !== ST.view) continue;
     if (e.ko) {
-      if (!e.hidden) D.push({ d: e.x + e.y, fn: () => drawBody(ctx, e) });
+      if (!e.hidden) D.push({ d: vdepth(e.x, e.y), fn: () => drawBody(ctx, e) });
       continue;
     }
     if (e.type === 'camera') {
-      D.push({ d: e.x + e.y, fn: () => drawCamera(ctx, e) });
+      D.push({ d: vdepth(e.x, e.y), fn: () => drawCamera(ctx, e) });
       continue;
     }
     if (!enemyVisible(e)) continue;
     D.push({
-      d: e.x + e.y,
+      d: vdepth(e.x, e.y),
       fn: () => {
         const [fx, fy] = iso(e.x, e.y);
         drawPerson(ctx, fx, fy, {
           look: e.type,
           kind: e.type,
-          dir: e.face,
+          dir: vang(e.face),
           moving: e.moving && !e.calm,
           dance: !!e.dance && ST.S.t >= e.dance.at,
           sit: e.calm && e.state === 'patrol' && !e.moving,
@@ -274,7 +276,7 @@ export function render(dt: number) {
   for (const c of ST.S.chars) {
     if (c.f !== ST.view || c.hide) continue;
     D.push({
-      d: c.x + c.y,
+      d: vdepth(c.x, c.y),
       fn: () => {
         const [fx, fy] = iso(c.x, c.y);
         const l = c.disguise || c.id;
@@ -288,7 +290,7 @@ export function render(dt: number) {
         drawPerson(ctx, fx, fy, {
           look: l,
           kind: c.disguise ? (c.disguise === 'manager' ? 'manager' : 'vigile') : c.id,
-          dir: c.face,
+          dir: vang(c.face),
           moving: c.moving && !c.busy,
           idle: (c.idleT || 0) > 1.5,
           anim: (c.idleT || 0) > 1.5 ? IDLE_ANIM[c.id] : undefined,
@@ -329,7 +331,7 @@ export function render(dt: number) {
     const sw = SWITCH[ST.view];
     if (sw)
       D.push({
-        d: sw.x + sw.y + 3,
+        d: vdepth(sw.x, sw.y) + 3,
         fn: () => {
           const [fx, fy] = iso(sw.x, sw.y, 0);
           const off = ((ST.S.team.lightsOff || {})[ST.view] || 0) > ST.S.t;
@@ -360,7 +362,7 @@ export function render(dt: number) {
   for (const p of ST.P) {
     if (p.f !== ST.view) continue;
     D.push({
-      d: p.x + p.y + 0.1,
+      d: vdepth(p.x, p.y) + 0.1,
       fn: () => {
         const [fx, fy] = iso(p.x, p.y, p.z);
         if (p.ring && p.sz > 0) {
@@ -393,7 +395,7 @@ export function render(dt: number) {
       x = lerp(p.x0, p.x1, t),
       y = lerp(p.y0, p.y1, t);
     D.push({
-      d: x + y + 0.2,
+      d: vdepth(x, y) + 0.2,
       fn: () => {
         const [fx, fy] = iso(x, y, 10 + Math.sin(t * Math.PI) * 46);
         if (p.kind === 'clope') {

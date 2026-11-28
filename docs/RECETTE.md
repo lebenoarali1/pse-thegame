@@ -21,6 +21,8 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 1.9 | Djibril au repos regarde son téléphone en le tenant avec le bras plié |
 | 1.11 | Près d'un personnage, les murs deviennent transparents (ils ne se baissent plus) |
 | 1.12 | Les escaliers sont bien visibles : zone jaune qui pulse au sol et pastille ▲ ▼ au-dessus |
+| 1.13 | Les boutons ⟲ ⟳ (ou , et .) tournent la vue d'un quart de tour sur les 3 étages ; sol, murs, personnages, cônes de vision, portes et escaliers restent cohérents |
+| 1.14 | Après rotation, un clic ou un toucher envoie bien le personnage à l'endroit visé, et les actions (gobelet, piratage) ciblent le bon élément |
 | 1.10 | Mode god (bouton à côté de Debug, ou touche G) : les personnages ne sont plus repérés par les gardes |
 
 ## 2. Repos (idle)

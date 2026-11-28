@@ -1,11 +1,11 @@
 /** Fichier : Rendu du sol de chaque étage mis en cache (zones, textures) et positions des lumières */
-import { H, OFFX, OFFY, W, iso } from './utils';
-import { STY, ch, zoneOf } from './levelData';
+import { H, OFFY, W, isoV, offx, vdim, wcell } from './utils';
+import { STY, ch, vch, zoneOf } from './levelData';
 /* rendu : floors pré-rendus */
 export const FLOORC: HTMLCanvasElement[] = [];
 /** Dessine une case de sol en losange */
 export function diamond(g: CanvasRenderingContext2D, x: number, y: number, fill: string) {
-  const [sx, sy] = iso(x, y);
+  const [sx, sy] = isoV(x, y);
   g.beginPath();
   g.moveTo(sx, sy);
   g.lineTo(sx + 32, sy + 16);
@@ -21,19 +21,21 @@ export function buildFloor(f: number) {
   cv.width = (W + H) * 32 + 140;
   cv.height = (W + H) * 16 + OFFY + 90;
   const g = cv.getContext('2d') as CanvasRenderingContext2D;
-  g.translate(OFFX, OFFY);
-  for (let y = 0; y < H; y++)
-    for (let x = 0; x < W; x++) {
-      const c = ch(f, x, y);
+  g.translate(offx(), OFFY);
+  const [VWd, VHd] = vdim();
+  for (let y = 0; y < VHd; y++)
+    for (let x = 0; x < VWd; x++) {
+      const c = vch(f, x, y);
       if (c === ' ' || c === '#') continue;
-      const z = zoneOf(f, x, y),
+      const [wx, wy] = wcell(x, y);
+      const z = zoneOf(f, wx, wy),
         col = STY[z][(x + y) & 1];
       diamond(g, x, y, col);
       const h = ((x * 73 + y * 151) % 11) / 11;
       g.globalAlpha = 0.05 + h * 0.05;
       diamond(g, x, y, h > 0.5 ? '#fff' : '#000');
       g.globalAlpha = 1;
-      const [sx, sy] = iso(x, y);
+      const [sx, sy] = isoV(x, y);
       if (z === 'wood') {
         g.strokeStyle = 'rgba(40,20,5,.22)';
         g.lineWidth = 1;
@@ -106,6 +108,10 @@ export function buildFloor(f: number) {
   FLOORC[f] = cv;
 }
 /* éclairage */
+/** Reconstruit le sol de tous les étages (après une rotation de la vue) */
+export function rebuildFloors() {
+  for (let f = 0; f < 3; f++) buildFloor(f);
+}
 export const LIGHTS: [number, number, string | null][][] = [[], [], []];
 for (let f = 0; f < 3; f++)
   for (let y = 1; y < H - 1; y++)

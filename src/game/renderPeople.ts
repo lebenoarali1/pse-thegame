@@ -1,7 +1,7 @@
 /** Fichier : Dessin des personnages et des ennemis : corps, bras, accessoires (gobelet, cigarette, téléphone, balai), danse */
 import { ST } from './store';
 import { APP } from './castData';
-import { clamp, iso } from './utils';
+import { clamp, iso, vang } from './utils';
 import { rr } from './renderShapes';
 import type { Enemy, PersonOpts } from './types';
 /* rendu : personnages */
@@ -372,7 +372,7 @@ export function drawCamera(g: CanvasRenderingContext2D, e: Enemy) {
   g.fillStyle = e.off ? '#4a4f58' : '#d6dbe4';
   rr(g, -8, -6, 16, 9, 2);
   g.fill();
-  const sd = Math.cos(e.face) - Math.sin(e.face);
+  const sd = Math.cos(vang(e.face)) - Math.sin(vang(e.face));
   g.fillStyle = e.off ? '#222' : '#101419';
   g.beginPath();
   g.arc(clamp(sd, -1, 1) * 6, -1.5, 3, 0, 7);

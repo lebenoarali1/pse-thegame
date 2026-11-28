@@ -8,9 +8,36 @@ export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 export const W = 24,
   H = 14,
-  OFFX = H * 32 + 70,
   OFFY = 130;
-export const iso = (x: number, y: number, z = 0) => [(x - y) * 32, (x + y) * 16 - z];
+/** Rotation de la vue par quarts de tour (0 à 3). Tout le dessin se fait en « coordonnées de vue » : la carte est tournée, puis projetée en isométrique */
+export const ROT = { r: 0 };
+/** Dimensions de la carte dans la vue (échangées pour un quart de tour) */
+export const vdim = (): [number, number] => (ROT.r % 2 ? [H, W] : [W, H]);
+/** Décalage horizontal du sol en cache selon la rotation */
+export const offx = () => vdim()[1] * 32 + 70;
+/** Coordonnées de la carte vers coordonnées de la vue */
+export const wv = (x: number, y: number): [number, number] =>
+  ROT.r === 0 ? [x, y] : ROT.r === 1 ? [H - y, x] : ROT.r === 2 ? [W - x, H - y] : [y, W - x];
+/** Coordonnées de la vue vers coordonnées de la carte */
+export const vw = (x: number, y: number): [number, number] =>
+  ROT.r === 0 ? [x, y] : ROT.r === 1 ? [y, H - x] : ROT.r === 2 ? [W - x, H - y] : [W - y, x];
+/** Case de la vue vers case de la carte */
+export const wcell = (i: number, j: number): [number, number] =>
+  ROT.r === 0 ? [i, j] : ROT.r === 1 ? [j, H - 1 - i] : ROT.r === 2 ? [W - 1 - i, H - 1 - j] : [W - 1 - j, i];
+/** Angle de la carte vers angle de la vue */
+export const vang = (a: number) => a + (ROT.r * Math.PI) / 2;
+/** Projection isométrique d'un point de la vue */
+export const isoV = (x: number, y: number, z = 0) => [(x - y) * 32, (x + y) * 16 - z];
+/** Projection isométrique d'un point de la carte (tient compte de la rotation) */
+export const iso = (x: number, y: number, z = 0) => {
+  const [a, b] = wv(x, y);
+  return isoV(a, b, z);
+};
+/** Profondeur d'affichage d'un point de la carte dans la vue */
+export const vdepth = (x: number, y: number) => {
+  const [a, b] = wv(x, y);
+  return a + b;
+};
 export const angDiff = (a: number, b: number) => {
   let d = a - b;
   while (d > Math.PI) d -= 2 * Math.PI;

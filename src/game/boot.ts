@@ -13,7 +13,7 @@ import { MAP } from './levelData';
 import { pcChoose, pcOpen, pcm } from './pcMenu';
 import { advDlg, beginRun, recruit } from './dialogues';
 import { doAction, gotoPos } from './powers';
-import { quickLoad, quickSave, tapAt } from './input';
+import { quickLoad, quickSave, rotateView, tapAt, toWorld } from './input';
 import { startMusic, currentMode } from './music';
 import { hear } from './noise';
 import { findPath } from './pathing';
@@ -85,6 +85,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:')
     navigator.serviceWorker.register('./sw.js').catch(() => undefined);
   });
 window.__G = {
+  rotateView,
+  toWorld,
   skipPart,
   vidLoop,
   MAP,

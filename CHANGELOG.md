@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.22
+- Rotation de la vue par quarts de tour : boutons ⟲ ⟳ ou touches , et . (sol, murs, personnages, cônes et clics suivent)
+
 ## 1.21
 - Code indenté avec Prettier (npm run format) et commenté : une ligne d'en-tête par fichier et un commentaire par fonction
 - Murs, cloisons et baies : transparents près des personnages au lieu de se baisser

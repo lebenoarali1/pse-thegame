@@ -1,7 +1,7 @@
 /** Fichier : Dessin des formes isométriques : cubes, murs, meubles, portes, escaliers et surbrillance des escaliers */
 import { ST } from './store';
-import { H, W, iso } from './utils';
-import { ch, isDoor } from './levelData';
+import { W, isoV, vdim, wcell } from './utils';
+import { vch, isDoor } from './levelData';
 import type { Character } from './types';
 /* rendu : formes */
 export function poly(g: CanvasRenderingContext2D, pts: number[][], fill: string, stroke?: string) {
@@ -32,9 +32,9 @@ export function cube(
   left: string,
   right: string
 ) {
-  poly(g, [iso(x0, y1, z1), iso(x1, y1, z1), iso(x1, y1, z0), iso(x0, y1, z0)], left);
-  poly(g, [iso(x1, y0, z1), iso(x1, y1, z1), iso(x1, y1, z0), iso(x1, y0, z0)], right);
-  poly(g, [iso(x0, y0, z1), iso(x1, y0, z1), iso(x1, y1, z1), iso(x0, y1, z1)], top);
+  poly(g, [isoV(x0, y1, z1), isoV(x1, y1, z1), isoV(x1, y1, z0), isoV(x0, y1, z0)], left);
+  poly(g, [isoV(x1, y0, z1), isoV(x1, y1, z1), isoV(x1, y1, z0), isoV(x1, y0, z0)], right);
+  poly(g, [isoV(x0, y0, z1), isoV(x1, y0, z1), isoV(x1, y1, z1), isoV(x0, y1, z1)], top);
 }
 /** Trace un rectangle aux coins arrondis */
 export function rr(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
@@ -47,13 +47,18 @@ export function rr(g: CanvasRenderingContext2D, x: number, y: number, w: number,
   g.closePath();
 }
 export const WH: Float32Array[] = [];
-for (let f = 0; f < 3; f++) WH.push(new Float32Array(W * H));
+for (let f = 0; f < 3; f++) WH.push(new Float32Array(W * W));
 export const WA: Float32Array[] = [];
-for (let f = 0; f < 3; f++) WA.push(new Float32Array(W * H).fill(1));
+for (let f = 0; f < 3; f++) WA.push(new Float32Array(W * W).fill(1));
 /** Hauteur d'un élément haut (mur, cloison, baie) */
+/** Mur extérieur proche de la caméra (donc bas) dans la vue */
+export function isOuter(i: number, j: number) {
+  const [vw, vh] = vdim();
+  return j === vh - 1 || i === vw - 1;
+}
 export function tallH(c: string, i: number, j: number) {
   if (c === '#') {
-    return j === H - 1 || i === W - 1 ? 9 : 40;
+    return isOuter(i, j) ? 9 : 40;
   }
   if (c === 'c') return 34;
   if (c === 'r') return 42;
@@ -81,26 +86,26 @@ export function drawTile(
 function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number, c: string, t?: number) {
   if (c === '#') {
     const h = WH[f][j * W + i],
-      out = j === H - 1 || i === W - 1;
+      out = isOuter(i, j);
     const top = out ? '#8d98aa' : '#a9b4c4',
       L = out ? '#69758a' : '#7d8aa0',
       R = out ? '#505c72' : '#5f6c83';
     cube(g, i, j, i + 1, j + 1, 0, h, top, L, R);
     if (!out && h > 30) {
       /* fenêtres */
-      if (j === 0 && i > 0 && i < W - 1) {
-        const a = iso(i + 0.18, 1, h - 8),
-          b = iso(i + 0.82, 1, h - 8),
-          c2 = iso(i + 0.82, 1, h - 24),
-          d = iso(i + 0.18, 1, h - 24);
+      if (j === 0 && i > 0 && i < vdim()[0] - 1) {
+        const a = isoV(i + 0.18, 1, h - 8),
+          b = isoV(i + 0.82, 1, h - 8),
+          c2 = isoV(i + 0.82, 1, h - 24),
+          d = isoV(i + 0.18, 1, h - 24);
         poly(g, [a, b, c2, d], '#f2a65a');
         poly(g, [a, b, [b[0], (b[1] + c2[1]) / 2], [a[0], (a[1] + d[1]) / 2]], '#ffd29a');
       }
-      if (i === 0 && j > 0 && j < H - 1) {
-        const a = iso(1, j + 0.18, h - 8),
-          b = iso(1, j + 0.82, h - 8),
-          c2 = iso(1, j + 0.82, h - 24),
-          d = iso(1, j + 0.18, h - 24);
+      if (i === 0 && j > 0 && j < vdim()[1] - 1) {
+        const a = isoV(1, j + 0.18, h - 8),
+          b = isoV(1, j + 0.82, h - 8),
+          c2 = isoV(1, j + 0.82, h - 24),
+          d = isoV(1, j + 0.18, h - 24);
         poly(g, [a, b, c2, d], '#6e7fd4');
         poly(g, [a, b, [b[0], (b[1] + c2[1]) / 2], [a[0], (a[1] + d[1]) / 2]], '#9fb0ff');
       }
@@ -112,22 +117,22 @@ function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number,
       poly(
         g,
         [
-          iso(i + 0.32, j + 0.45, 23),
-          iso(i + 0.68, j + 0.45, 23),
-          iso(i + 0.68, j + 0.45, 15),
-          iso(i + 0.32, j + 0.45, 15)
+          isoV(i + 0.32, j + 0.45, 23),
+          isoV(i + 0.68, j + 0.45, 23),
+          isoV(i + 0.68, j + 0.45, 15),
+          isoV(i + 0.32, j + 0.45, 15)
         ],
         c === 'T' ? '#4ee3f0' : '#7fb4ff'
       );
     }
   } else if (c === 'p') {
     g.fillStyle = 'rgba(0,0,0,.25)';
-    const [a, b] = iso(i + 0.5, j + 0.5);
+    const [a, b] = isoV(i + 0.5, j + 0.5);
     g.beginPath();
     g.ellipse(a, b, 13, 6, 0, 0, 7);
     g.fill();
     cube(g, i + 0.3, j + 0.3, i + 0.7, j + 0.7, 0, 9, '#b5654a', '#8e4a35', '#733b2a');
-    const [cx, cy] = iso(i + 0.5, j + 0.5, 14);
+    const [cx, cy] = isoV(i + 0.5, j + 0.5, 14);
     g.fillStyle = '#2f9e57';
     for (let k = 0; k < 6; k++) {
       const an = k * 1.05;
@@ -143,10 +148,10 @@ function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number,
     const h = WH[f][j * W + i];
     cube(g, i + 0.04, j + 0.04, i + 0.96, j + 0.96, 0, h, '#7a8a99', '#5d6c7a', '#485560');
     if (h > 20) {
-      const a = iso(i + 0.1, j + 0.96, h - 6),
-        b = iso(i + 0.9, j + 0.96, h - 6),
-        c2 = iso(i + 0.9, j + 0.96, h - 14),
-        d = iso(i + 0.1, j + 0.96, h - 14);
+      const a = isoV(i + 0.1, j + 0.96, h - 6),
+        b = isoV(i + 0.9, j + 0.96, h - 6),
+        c2 = isoV(i + 0.9, j + 0.96, h - 14),
+        d = isoV(i + 0.1, j + 0.96, h - 14);
       poly(g, [a, b, c2, d], 'rgba(0,0,0,.25)');
     }
   } else if (c === 'r') {
@@ -154,7 +159,7 @@ function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number,
     cube(g, i + 0.05, j + 0.05, i + 0.95, j + 0.95, 0, h, '#27323f', '#1b232d', '#141a22');
     if (h > 20)
       for (let k = 0; k < 4; k++) {
-        const p = iso(i + 0.2 + k * 0.18, j + 0.95, h - 8 - k * 0 + ((k * 7) % 3) * 5);
+        const p = isoV(i + 0.2 + k * 0.18, j + 0.95, h - 8 - k * 0 + ((k * 7) % 3) * 5);
         g.fillStyle = (k + Math.floor(ST.S.t * 2)) % 3 === 0 ? '#4ee3f0' : '#58d68d';
         g.fillRect(p[0] - 1.5, p[1], 3, 2);
       }
@@ -163,10 +168,10 @@ function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number,
     poly(
       g,
       [
-        iso(i + 0.2, j + 0.85, 19),
-        iso(i + 0.8, j + 0.85, 19),
-        iso(i + 0.8, j + 0.85, 9),
-        iso(i + 0.2, j + 0.85, 9)
+        isoV(i + 0.2, j + 0.85, 19),
+        isoV(i + 0.8, j + 0.85, 19),
+        isoV(i + 0.8, j + 0.85, 9),
+        isoV(i + 0.2, j + 0.85, 9)
       ],
       '#3a2a22'
     );
@@ -179,7 +184,7 @@ function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number,
     cube(g, i + 0.1, j + 0.12, i + 0.9, j + 0.3, 9, 20, '#cf605c', '#a24340', '#7d3331');
   } else if (c === 'S') {
     cube(g, i + 0.1, j + 0.1, i + 0.9, j + 0.9, 0, 26, '#8e98a6', '#6c7686', '#545d6b');
-    const p = iso(i + 0.5, j + 0.9, 16);
+    const p = isoV(i + 0.5, j + 0.9, 16);
     g.fillStyle = '#d9a441';
     g.beginPath();
     g.arc(p[0], p[1], 4, 0, 7);
@@ -190,10 +195,10 @@ function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number,
       poly(
         g,
         [
-          iso(i + 0.2, j + 0.9, 22),
-          iso(i + 0.8, j + 0.9, 22),
-          iso(i + 0.8, j + 0.9, 4),
-          iso(i + 0.2, j + 0.9, 4)
+          isoV(i + 0.2, j + 0.9, 22),
+          isoV(i + 0.8, j + 0.9, 22),
+          isoV(i + 0.8, j + 0.9, 4),
+          isoV(i + 0.2, j + 0.9, 4)
         ],
         '#12151b'
       );
@@ -222,10 +227,10 @@ function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number,
     poly(
       g,
       [
-        iso(i - 0.15, j - 0.15, 0),
-        iso(i + 1.15, j - 0.15, 0),
-        iso(i + 1.15, j + 1.15, 0),
-        iso(i - 0.15, j + 1.15, 0)
+        isoV(i - 0.15, j - 0.15, 0),
+        isoV(i + 1.15, j - 0.15, 0),
+        isoV(i + 1.15, j + 1.15, 0),
+        isoV(i - 0.15, j + 1.15, 0)
       ],
       'rgba(255,209,102,.35)'
     );
@@ -238,13 +243,13 @@ function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number,
       [i + 1.15, j + 1.15],
       [i - 0.15, j + 1.15]
     ].forEach((q, n) => {
-      const w = iso(q[0], q[1], 0);
+      const w = isoV(q[0], q[1], 0);
       n ? g.lineTo(w[0], w[1]) : g.moveTo(w[0], w[1]);
     });
     g.closePath();
     g.stroke();
     g.restore();
-    const p = iso(i + 0.5, j + 0.5, 40 + bob);
+    const p = isoV(i + 0.5, j + 0.5, 40 + bob);
     g.fillStyle = '#000';
     g.beginPath();
     g.arc(p[0], p[1] - 5, 13, 0, 7);
@@ -260,9 +265,9 @@ function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number,
     g.fillText(c === 'U' ? '▲' : '▼', p[0], p[1] - 4);
   } else if (isDoor(c)) {
     const vert =
-      (ch(f, i, j - 1) === '#' || isDoor(ch(f, i, j - 1))) &&
-      (ch(f, i, j + 1) === '#' || isDoor(ch(f, i, j + 1))); /* mur le long de y */
-    const open = ST.S.dOpen[f + ',' + i + ',' + j],
+      (vch(f, i, j - 1) === '#' || isDoor(vch(f, i, j - 1))) &&
+      (vch(f, i, j + 1) === '#' || isDoor(vch(f, i, j + 1))); /* mur le long de y */
+    const open = ST.S.dOpen[f + ',' + wcell(i, j)[0] + ',' + wcell(i, j)[1]],
       col =
         c === '1'
           ? ['#3b82f6', '#2a64c4', '#1d4a94']
@@ -283,7 +288,7 @@ function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number,
         cube(g, i + 0.88, j + 0.38, i + 1, j + 0.62, 0, hd, col[0], col[1], col[2]);
       }
     }
-    const p = iso(i + 0.5, j + 0.5, hd + 5);
+    const p = isoV(i + 0.5, j + 0.5, hd + 5);
     g.fillStyle = open ? '#58d68d' : '#ff5d5d';
     g.beginPath();
     g.arc(p[0], p[1], 3, 0, 7);

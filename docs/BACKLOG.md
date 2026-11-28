@@ -38,7 +38,8 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Mobile : portrait et paysage, boutons de 44 px, options rares derrière « ⋯ »
 - Musique d'ambiance adaptative (calme, tension, poursuite), volumes musique et effets
 
-### Fait récemment (1.18 à 1.21)
+### Fait récemment (1.18 à 1.22)
+- Rotation de la vue par quarts de tour
 - Mode god (bouton ou touche G) : personne n'est repéré
 - Vidéo en 3 parties avec un bouton Passer chacune ; partie 3 en faux gameplay sur 4 niveaux imaginaires ; Djibril tient son téléphone avec le bras
 - Son dès la première image : écran « Touchez pour commencer », bruit de clavier pendant la convocation

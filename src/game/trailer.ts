@@ -3,11 +3,11 @@ import { ST } from './store';
 import { cam, getC, newState, selC } from './state';
 import { mkUI, buildActs } from './ui';
 import { MAP, ZN, ch, zoneOf } from './levelData';
-import { LIGHTS, buildFloor } from './renderFloors';
+import { LIGHTS, buildFloor, rebuildFloors } from './renderFloors';
 import { mk, put, rect, room, vline } from './mapHelpers';
 import { say } from './messages';
 import { BAR_CAT } from './texts';
-import { H, W, iso } from './utils';
+import { H, ROT, W, iso } from './utils';
 import { VW } from './renderLoop';
 import type { Character, Enemy } from './types';
 
@@ -451,6 +451,8 @@ function applyScene(i: number) {
 
 /** Démarre la vidéo de faux gameplay */
 export function trailerStart() {
+  ROT.r = 0;
+  rebuildFloors();
   ST.S = newState();
   ST.P = [];
   ST.PR = [];

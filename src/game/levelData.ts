@@ -2,7 +2,7 @@
 import { buildFloor0 } from './floorRdc';
 import { buildFloor1 } from './floor1';
 import { buildFloor2 } from './floor2';
-import { H, W } from './utils';
+import { H, W, wcell } from './utils';
 import type { Character } from './types';
 /* Données de niveau : zones, passages, fumoirs */
 export function buildMaps() {
@@ -13,6 +13,11 @@ export const SOLID = new Set(['#', ' ', 'c', 'r', 'd', 'p', 'm', 'b', 'T', 'S', 
 export const TALL = new Set(['#', 'c', 'r']);
 export const ch = (f: number, x: number, y: number) =>
   x < 0 || y < 0 || x >= W || y >= H ? ' ' : MAP[f][y][x];
+/** Caractère de la carte pour une case de la vue (carte tournée) */
+export const vch = (f: number, i: number, j: number) => {
+  const [x, y] = wcell(i, j);
+  return ch(f, x, y);
+};
 export const isPC = (f: number, x: number, y: number) => {
   const c = ch(f, x, y);
   return c === 'T' || (c === 'd' && x % 3 === 0);

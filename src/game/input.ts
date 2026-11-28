@@ -2,7 +2,9 @@
 import { ST } from './store';
 import { VH, VW, cv } from './renderLoop';
 import { DOORS, KEYS, TERMS, cam, selC } from './state';
-import { $, clamp, iso } from './utils';
+import { $, ROT, clamp, iso, vw } from './utils';
+import { rebuildFloors } from './renderFloors';
+import { WA } from './renderShapes';
 import { buildActs, pressAct, selectChar, toggleRun } from './ui';
 import { doAction, gotoPos } from './powers';
 import { say, toast } from './messages';
@@ -21,7 +23,19 @@ import { readSave, resetHints, writeSave } from './persist';
 export function toWorld(px: number, py: number) {
   const sx = (px - VW / 2) / ST.zoom + cam.x,
     sy = (py - VH / 2) / ST.zoom + cam.y;
-  return { sx, sy, x: (sy / 16 + sx / 32) / 2, y: (sy / 16 - sx / 32) / 2 };
+  const [x, y] = vw((sy / 16 + sx / 32) / 2, (sy / 16 - sx / 32) / 2);
+  return { sx, sy, x, y };
+}
+/** Tourne la vue d'un quart de tour (d = 1 ou -1) : sol reconstruit, caméra conservée sur le même point de la carte */
+export function rotateView(d: number) {
+  const [wx, wy] = vw((cam.y / 16 + cam.x / 32) / 2, (cam.y / 16 - cam.x / 32) / 2);
+  ROT.r = (ROT.r + d + 4) % 4;
+  rebuildFloors();
+  for (const a of WA) a.fill(1);
+  const [nx, ny] = iso(wx, wy);
+  cam.x = nx;
+  cam.y = ny;
+  toast('Vue ' + ROT.r * 90 + '°', 'g');
 }
 /** Clic ou toucher sur la carte : sélection, déplacement, action sur un objet */
 export function tapAt(px: number, py: number) {
@@ -392,7 +406,9 @@ window.addEventListener('keydown', e => {
   } else if (k === 'f9') {
     e.preventDefault();
     quickLoad();
-  } else if (k === 'd') $('bDbg').click();
+  } else if (k === ',') rotateView(-1);
+  else if (k === '.') rotateView(1);
+  else if (k === 'd') $('bDbg').click();
   else if (k === 'g') $('bGod').click();
   else if (k === 'v') ST.assist = !ST.assist;
   else if (k === 'tab') {
@@ -429,6 +445,8 @@ $('bAssist').onclick = () => {
     'g'
   );
 };
+$('bRotL').onclick = () => rotateView(-1);
+$('bRotR').onclick = () => rotateView(1);
 $('bGod').onclick = () => {
   ST.god = !ST.god;
   $('bGod').classList.toggle('on', ST.god);
