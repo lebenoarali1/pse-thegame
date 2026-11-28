@@ -33,9 +33,8 @@ ST.zoom = VW < 620 ? 0.8 : 1;
   cam.x = p[0];
   cam.y = p[1];
 }
-/* eslint-disable-next-line prefer-const */
-export let last = performance.now(),
-  acc = 0;
+export let last = performance.now();
+export const acc = 0;
 /** Une image de la boucle principale : logique, rendu et vidéo selon l'écran affiché */
 export function frame(now: number) {
   const dt = Math.min(0.05, (now - last) / 1000);

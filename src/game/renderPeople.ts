@@ -23,10 +23,9 @@ export function drawPerson(g: CanvasRenderingContext2D, fx: number, fy: number, 
     sdy = Math.cos(o.dir) + Math.sin(o.dir),
     away = sdy < -0.35,
     ex = clamp(sdx, -1, 1);
-  /* eslint-disable-next-line prefer-const */
   let body = a.body,
-    legs = a.legs,
-    skin = a.skin;
+    legs = a.legs;
+  const skin = a.skin;
   if (o.boxers) {
     body = '#f6dede';
     legs = a.skin;

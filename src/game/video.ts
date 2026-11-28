@@ -110,10 +110,9 @@ export function vsub(
   g.textAlign = 'center';
   g.textBaseline = 'top';
   const mw = W * 0.86;
-  /* eslint-disable-next-line prefer-const */
   const words = txt.split(' ');
-  let lines = [],
-    l = '';
+  const lines: string[] = [];
+  let l = '';
   for (const w of words) {
     const tt = l ? l + ' ' + w : w;
     if (g.measureText(tt).width > mw && l) {
