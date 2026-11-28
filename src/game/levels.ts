@@ -9,6 +9,8 @@ import { H, W } from './utils';
 export interface LevelDef {
   id: string;
   name: string;
+  /** Niveau du jeu auquel ce fond de carte appartient (par défaut : la démo) */
+  stage?: string;
   floors: string[][];
   switches: { x: number; y: number }[];
 }
@@ -23,6 +25,40 @@ const FILES = import.meta.glob('../levels/*.json', { eager: true, import: 'defau
 export const BUILTIN: LevelDef[] = Object.values(FILES)
   .filter(validLevel)
   .sort((a, b) => (a.id === demo.id ? -1 : b.id === demo.id ? 1 : a.name.localeCompare(b.name)));
+/** Un niveau du jeu : la démo sur le parking, puis 20 niveaux (4 sous-sols, RDC, 15 étages) dont aucun n'est encore jouable */
+export interface Stage {
+  id: string;
+  name: string;
+  playable: boolean;
+}
+export const STAGES: Stage[] = [
+  { id: 'demo', name: 'Démo : le parking', playable: true },
+  ...[4, 3, 2, 1].map(n => ({ id: 'b' + n, name: 'Sous-sol -' + n, playable: false })),
+  { id: 'rdc', name: 'Rez-de-chaussée', playable: false },
+  ...Array.from({ length: 15 }, (_, i) => ({ id: 'e' + (i + 1), name: 'Étage ' + (i + 1), playable: false }))
+];
+const STAGE_KEY = 'plansocial.stage';
+/** Niveau choisi (la démo par défaut) */
+export function selectedStageId(): string {
+  try {
+    const id = localStorage.getItem(STAGE_KEY);
+    return STAGES.some(s => s.id === id && s.playable) ? (id as string) : STAGES[0].id;
+  } catch {
+    return STAGES[0].id;
+  }
+}
+/** Mémorise le niveau choisi */
+export function selectStage(id: string) {
+  try {
+    localStorage.setItem(STAGE_KEY, id);
+  } catch {
+    /* stockage indisponible */
+  }
+}
+/** Fonds de carte disponibles pour un niveau : les cartes intégrées et les copies de l'éditeur qui lui sont rattachées */
+export function mapsFor(stage: string): LevelDef[] {
+  return allLevels().filter(m => (m.stage || 'demo') === stage);
+}
 /** Cases que l'éditeur ne modifie pas : leur position est liée au code (portes, escaliers, gaines, PC, coffre, sortie) */
 export const PROTECTED = new Set(['1', '2', '3', 'U', 'N', 'V', 'X', 'T', 'S']);
 

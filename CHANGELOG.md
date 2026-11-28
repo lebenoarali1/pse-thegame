@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.27
+- Choix du niveau : démo (parking) et 20 niveaux à venir (4 sous-sols, RDC, 15 étages), écran de paramètres avec difficulté et fond de carte
+- Éditeur : rattachement d'un fond de carte à un niveau du jeu
+
 ## 1.26
 - Éditeur : sélection, copier et coller de cases
 - Menu « Envoyer un retour » (copie avec l'état de la partie, ou issue GitHub préremplie)

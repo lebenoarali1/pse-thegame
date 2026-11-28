@@ -19,6 +19,7 @@ import { doAction, gotoPos } from './powers';
 import { quickLoad, quickSave, rotateView, tapAt, toWorld } from './input';
 import { startMusic, currentMode } from './music';
 import './feedback';
+import './levelSelect';
 import { goCoffee, hear, smokeBreak } from './noise';
 import { findPath } from './pathing';
 /* démarrage */

@@ -38,7 +38,9 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Mobile : portrait et paysage, boutons de 44 px, options rares derrière « ⋯ »
 - Musique d'ambiance adaptative (calme, tension, poursuite), volumes musique et effets
 
-### Fait récemment (1.18 à 1.26)
+### Fait récemment (1.18 à 1.27)
+- Choix du niveau : démo (parking) + 20 niveaux verrouillés (4 sous-sols, RDC, 15 étages), écran de paramètres avec difficulté et fond de carte
+- Éditeur : rattacher un fond de carte à un niveau du jeu
 - Éditeur : sélection, copier, coller
 - Menu « Envoyer un retour » : texte, contexte et état de la partie à copier, ou issue GitHub préremplie
 - Tests automatiques de l'IA des gardes (patrouille, détection, poursuite, god, bruit, cigarette, café, assommé et réveil)
@@ -76,7 +78,7 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Installation comme application et mode hors connexion
 
 ### Qualité et livraison
-- TypeScript strict sans `any`, lint, 8 tests unitaires, 40 scénarios de bout en bout
+- TypeScript strict sans `any`, lint, 8 tests unitaires, 41 scénarios de bout en bout
 - Publication automatique sur GitHub Pages après vérifications
 - Documentation en ligne : MCO, architecture, conception, changelog
 - Releases GitHub à chaque tag de version, mises à jour automatiques des dépendances
@@ -93,6 +95,10 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Max : nettoie un rayon d'une case autour de lui quand il ne fait rien (en place)
 
 ### À faire ensuite
+- Niveaux : créer les 20 niveaux (4 sous-sols, RDC, 15 étages) et les débloquer un par un ; aujourd'hui seule la démo est jouable
+- Éditeur et fonds de carte : choisir pour chaque niveau le fond de carte par défaut, renommer, supprimer et dupliquer un fond de carte, voir un aperçu dans l'écran de choix du niveau
+- Éditeur : un fond de carte avec un nombre d'étages variable (aujourd'hui toujours 3) et ses propres escaliers, gardes, rondes et points de départ, pour que chaque niveau ait sa carte complète
+- Éditeur : partager un fond de carte (export et import de fichier JSON, en plus du commit GitHub)
 - Éditeur : modifier aussi les zones de sol, les escaliers, les portes, les gardes et leurs rondes, les points de départ
 - Navigation complète au clavier et libellés pour lecteur d'écran
 - Employés qui réagissent aux cris et objets qui tombent

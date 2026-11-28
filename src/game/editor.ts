@@ -5,8 +5,10 @@ import {
   allLevels,
   applyLevel,
   cloneLevel,
+  STAGES,
   saveLocalLevel,
   selectedLevelId,
+  selectedStageId,
   type LevelDef
 } from './levels';
 
@@ -136,6 +138,19 @@ function buildSelect(sel: string) {
   el.value = sel;
 }
 
+/** Liste des niveaux du jeu auxquels rattacher le fond de carte */
+function buildStages() {
+  const el = $('edStage') as unknown as HTMLSelectElement;
+  el.innerHTML = '';
+  for (const s of STAGES) {
+    const o = document.createElement('option');
+    o.value = s.id;
+    o.textContent = s.name;
+    el.appendChild(o);
+  }
+  el.value = cur.stage || 'demo';
+  el.disabled = !cur.id.startsWith('local-');
+}
 function load(id: string) {
   cur = cloneLevel(allLevels().find(l => l.id === id) || allLevels()[0]);
   ($('edName') as unknown as HTMLInputElement).value = cur.name;
@@ -143,6 +158,7 @@ function load(id: string) {
   undo = [];
   redo = [];
   buildSelect(cur.id);
+  buildStages();
   buildButtons();
   drawEditor();
 }
@@ -290,14 +306,19 @@ $('edFill').onclick = () => {
   fill = !fill;
   $('edFill').classList.toggle('on', fill);
 };
+($('edStage') as unknown as HTMLSelectElement).onchange = e => {
+  cur.stage = (e.target as HTMLSelectElement).value;
+};
 $('edDup').onclick = () => {
   stamp();
   cur = cloneLevel(cur);
   cur.id = 'local-' + Date.now().toString(36);
+  cur.stage = selectedStageId();
   cur.name = 'Copie de ' + cur.name;
   ($('edName') as unknown as HTMLInputElement).value = cur.name;
   saveLocalLevel(cur);
   buildSelect(cur.id);
+  buildStages();
   msg('Copie créée et enregistrée dans ce navigateur : ' + cur.name);
 };
 $('edSave').onclick = () => {

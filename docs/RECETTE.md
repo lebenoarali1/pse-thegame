@@ -128,6 +128,16 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 14.4 | « Copier le retour avec l'état de la partie » met dans le presse-papiers : ton texte, la version, l'appareil, les réglages, le moment de la partie et l'état complet (JSON) |
 | 14.5 | « Créer une issue GitHub » ouvre une nouvelle issue préremplie (titre et contexte, sans l'état complet) |
 
+## 15. Choix du niveau
+
+| N° | À vérifier |
+|---|---|
+| 15.1 | L'écran titre a un bouton « Choix du niveau » ; il affiche la démo (le parking) puis 20 niveaux : 4 sous-sols (-4 à -1), le rez-de-chaussée et 15 étages |
+| 15.2 | Seule la démo est active ; les 20 autres sont grisés avec 🔒 et ne s'ouvrent pas |
+| 15.3 | Toucher la démo ouvre l'écran de paramètres : difficulté (un appui change de niveau de difficulté) et fond de carte (liste déroulante : la carte livrée et les copies de l'éditeur rattachées à ce niveau) |
+| 15.4 | « Commencer ce niveau » lance la partie avec la difficulté et le fond de carte choisis ; l'écran titre rappelle « Niveau : ... · carte : ... » |
+| 15.5 | Éditeur : le champ « Niveau du jeu » rattache une copie à un niveau ; elle apparaît alors dans les fonds de carte de ce niveau |
+
 ## 8. Dialogues
 
 | N° | À vérifier |

@@ -60,6 +60,7 @@
   <button class="btn" id="bStart">Commencer</button>
   <button class="btn s" id="bResume" style="display:none">Reprendre la sauvegarde</button>
   <button class="btn s" id="bDiff"></button>
+  <button class="btn s" id="bLevels">Choix du niveau</button>
   <button class="btn s" id="bEditor">Éditeur de niveau</button>
   <div class="keys" id="edUsed" style="opacity:.8"></div>
   <div class="keys" id="ver" style="opacity:.6"></div>
@@ -73,9 +74,21 @@
   <button class="btn" id="swYes"></button>
   <button class="btn s" id="swNo">Annuler</button>
 </div></div>
+<div class="ov" id="lvBox"><div class="box">
+  <h2 id="lvT">Choix du niveau</h2>
+  <div id="lvList"></div>
+  <div id="lvSet" style="display:none">
+    <p id="lvName"></p>
+    <button class="btn s" id="lvDiff"></button>
+    <div class="edrow"><label for="lvMap">Fond de carte</label><select id="lvMap"></select></div>
+    <button class="btn" id="lvGo">Commencer ce niveau</button>
+  </div>
+  <button class="btn s" id="lvBack">Retour</button>
+</div></div>
 <div class="ov" id="edBox"><div class="box" id="edIn">
   <h2>Éditeur de niveau</h2>
   <div class="edrow"><select id="edLevel" aria-label="Niveau"></select><input id="edName" aria-label="Nom du niveau" maxlength="40"><button class="btn s" id="edDup">Nouvelle copie</button></div>
+  <div class="edrow"><label for="edStage">Niveau du jeu</label><select id="edStage"></select></div>
   <div class="edrow" id="edFloors"></div>
   <canvas id="edCv" width="672" height="392"></canvas>
   <div class="edrow" id="edPal"></div>
