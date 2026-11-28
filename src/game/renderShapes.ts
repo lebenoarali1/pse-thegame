@@ -10,9 +10,13 @@ export function cube(g: CanvasRenderingContext2D,x0: number,y0: number,x1: numbe
   poly(g,[iso(x0,y0,z1),iso(x1,y0,z1),iso(x1,y1,z1),iso(x0,y1,z1)],top)}
 export function rr(g: CanvasRenderingContext2D,x: number,y: number,w: number,h: number,r: number){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 export const WH: Float32Array[]=[];for(let f=0;f<3;f++)WH.push(new Float32Array(W*H));
+export const WA: Float32Array[]=[];for(let f=0;f<3;f++)WA.push(new Float32Array(W*H).fill(1));
 export function tallH(c: string,i: number,j: number){if(c==='#'){return(j===H-1||i===W-1)?9:40}if(c==='c')return 34;if(c==='r')return 42;return 0}
 
 export function drawTile(g: CanvasRenderingContext2D,f: number,i: number,j: number,c: string,t?: number){
+  const a=(c==='#'||c==='c'||c==='r')?WA[f][j*W+i]:1;
+  if(a<.99){g.save();g.globalAlpha=a;drawTile0(g,f,i,j,c,t);g.restore()}else drawTile0(g,f,i,j,c,t)}
+function drawTile0(g: CanvasRenderingContext2D,f: number,i: number,j: number,c: string,t?: number){
   if(c==='#'){
     const h=WH[f][j*W+i],out=(j===H-1||i===W-1);
     const top=out?'#8d98aa':'#a9b4c4',L=out?'#69758a':'#7d8aa0',R=out?'#505c72':'#5f6c83';
@@ -38,7 +42,11 @@ export function drawTile(g: CanvasRenderingContext2D,f: number,i: number,j: numb
     if(ST.S.team.key){poly(g,[iso(i+.2,j+.9,22),iso(i+.8,j+.9,22),iso(i+.8,j+.9,4),iso(i+.2,j+.9,4)],'#12151b')}}
   else if(c==='U'||c==='N'){
     for(let k=0;k<4;k++){const z=c==='U'?k*5:(3-k)*5;cube(g,i+.05,j+.05+k*.22,i+.95,j+.27+k*.22,0,z+4,'#cdd2db','#9aa3b2','#7d8695')}
-    const p=iso(i+.5,j+.5,34);g.fillStyle='#ffd166';g.font='bold 16px sans-serif';g.textAlign='center';g.fillText(c==='U'?'▲':'▼',p[0],p[1])}
+    const pu=.5+.5*Math.sin(ST.S.t*4),bob=Math.sin(ST.S.t*4)*3;
+    g.save();g.globalAlpha=.35+.35*pu;g.fillStyle='#ffd166';poly(g,[iso(i-.15,j-.15,0),iso(i+1.15,j-.15,0),iso(i+1.15,j+1.15,0),iso(i-.15,j+1.15,0)],'rgba(255,209,102,.35)');
+    g.strokeStyle='#ffd166';g.lineWidth=2.5;g.beginPath();[[i-.15,j-.15],[i+1.15,j-.15],[i+1.15,j+1.15],[i-.15,j+1.15]].forEach((q,n)=>{const w=iso(q[0],q[1],0);n?g.lineTo(w[0],w[1]):g.moveTo(w[0],w[1])});g.closePath();g.stroke();g.restore();
+    const p=iso(i+.5,j+.5,40+bob);g.fillStyle='#000';g.beginPath();g.arc(p[0],p[1]-5,13,0,7);g.fill();g.fillStyle='#ffd166';g.beginPath();g.arc(p[0],p[1]-5,11,0,7);g.fill();
+    g.fillStyle='#1a1a1a';g.font='bold 15px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(c==='U'?'▲':'▼',p[0],p[1]-4)}
   else if(isDoor(c)){
     const vert=(ch(f,i,j-1)==='#'||isDoor(ch(f,i,j-1)))&&(ch(f,i,j+1)==='#'||isDoor(ch(f,i,j+1))); /* mur le long de y */
     const open=ST.S.dOpen[f+','+i+','+j],col=c==='1'?['#3b82f6','#2a64c4','#1d4a94']:c==='2'?['#ef4444','#b53232','#8a2525']:['#9aa3b0','#747d8a','#5a626e'];

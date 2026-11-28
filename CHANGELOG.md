@@ -1,6 +1,8 @@
 # Changelog
 
 ## 1.21
+- Murs, cloisons et baies : transparents près des personnages au lieu de se baisser
+- Escalier mis en avant : zone jaune pulsante au sol et pastille ▲ ▼ qui flotte
 - Mode god : les personnages se déplacent sans être repérés (bouton à côté de Debug, touche G)
 - Vidéo découpée en 3 parties (mail, personnages, faux gameplay), chacune avec son bouton Passer
 - Faux gameplay sur 4 niveaux imaginaires (salle serveur, garage, toit terrasse, archives) avec le vrai moteur d'affichage

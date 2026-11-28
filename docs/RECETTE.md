@@ -19,6 +19,8 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 1.7 | Chaque partie a son bouton Passer (« Passer la vidéo n/3 ») qui saute à la suivante ; à la fin de la 3, retour à l'écran titre |
 | 1.8 | Partie 3 : vue isométrique réelle sur 4 niveaux imaginaires (salle serveur, garage, toit terrasse, archives), chacun avec sa carte de niveau et ses bandeaux d'action |
 | 1.9 | Djibril au repos regarde son téléphone en le tenant avec le bras plié |
+| 1.11 | Près d'un personnage, les murs deviennent transparents (ils ne se baissent plus) |
+| 1.12 | Les escaliers sont bien visibles : zone jaune qui pulse au sol et pastille ▲ ▼ au-dessus |
 | 1.10 | Mode god (bouton à côté de Debug, ou touche G) : les personnages ne sont plus repérés par les gardes |
 
 ## 2. Repos (idle)

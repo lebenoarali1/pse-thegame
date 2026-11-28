@@ -4,7 +4,7 @@ import { TERMS, cam, selC } from './state';
 import { FLOORC, LIGHTS, lightSpr } from './renderFloors';
 import { enemyVisible } from './visibility';
 import { CAFE, SMK, VENTS, ch } from './levelData';
-import { WH, drawTile, tallH } from './renderShapes';
+import { WH, WA, drawTile, tallH } from './renderShapes';
 import { ACT, CCOL, ROLE } from './castData';
 import { conePoly } from './pathing';
 import { SWITCH } from './pcMenu';
@@ -28,7 +28,7 @@ export function render(dt: number){
   const ents=[];for(const c of ST.S.chars)if(c.f===ST.view&&!c.hide)ents.push(c);for(const e of ST.S.enemies)if(e.f===ST.view&&!e.ko&&e.type!=='camera'&&enemyVisible(e))ents.push(e);
   for(let j=0;j<H;j++)for(let i=0;i<W;i++){const c=ch(ST.view,i,j),base=tallH(c,i,j);if(!base){WH[ST.view][j*W+i]=0;continue}
     let occl=false;if(!(j===H-1||i===W-1))for(const e of ents){const di=i-Math.floor(e.x),dj=j-Math.floor(e.y);if(di>=0&&dj>=0&&di+dj>0&&di+dj<=4&&Math.abs(di-dj)<=1){occl=true;break}}
-    const tg=occl?Math.min(base,9):base,k=j*W+i;if(!WH[ST.view][k])WH[ST.view][k]=base;WH[ST.view][k]=lerp(WH[ST.view][k],tg,clamp(dt*14,0,1))}
+    const k=j*W+i;WH[ST.view][k]=base;WA[ST.view][k]=lerp(WA[ST.view][k],occl?.28:1,clamp(dt*10,0,1))}
   /* chemin prévisualisé */
   if(sc&&sc.f===ST.view&&sc.path.length){ctx.strokeStyle=CCOL[sc.id];ctx.globalAlpha=.8;ctx.lineWidth=2;ctx.setLineDash([6,6]);ctx.beginPath();let p=iso(sc.x,sc.y);ctx.moveTo(p[0],p[1]);for(const q of sc.path){p=iso(q[0],q[1]);ctx.lineTo(p[0],p[1])}ctx.stroke();ctx.setLineDash([]);
     ctx.fillStyle=CCOL[sc.id];ctx.beginPath();ctx.ellipse(p[0],p[1],8,4,0,0,7);ctx.fill();ctx.globalAlpha=1}
