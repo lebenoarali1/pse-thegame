@@ -37,7 +37,10 @@ const FIXED: Record<string, { col: string; g: string }> = {
 const CELL = 28;
 const SW = 'sw';
 
-let cur: LevelDef = allLevels()[0],
+let undo: string[] = [],
+  redo: string[] = [],
+  fill = false,
+  cur: LevelDef = allLevels()[0],
   floor = 0,
   tool = '.',
   painting = false;
@@ -117,11 +120,42 @@ function load(id: string) {
   cur = cloneLevel(allLevels().find(l => l.id === id) || allLevels()[0]);
   ($('edName') as unknown as HTMLInputElement).value = cur.name;
   floor = 0;
+  undo = [];
+  redo = [];
   buildSelect(cur.id);
   buildButtons();
   drawEditor();
 }
 
+/** Instantané de l'état éditable (cartes et interrupteurs) */
+const snap = () => JSON.stringify({ f: cur.floors, s: cur.switches });
+/** Retour à un instantané */
+function restore(s: string) {
+  const o = JSON.parse(s) as { f: string[][]; s: LevelDef['switches'] };
+  cur.floors = o.f;
+  cur.switches = o.s;
+  drawEditor();
+}
+/** Mémorise l'état avant une modification (annuler et rétablir) */
+function remember() {
+  undo.push(snap());
+  if (undo.length > 60) undo.shift();
+  redo = [];
+}
+/** Remplit d'un coup la zone connexe de cases identiques (hors cases protégées) */
+function floodFill(x: number, y: number) {
+  const rows = cur.floors[floor].map(r => r.split('')),
+    from = rows[y][x];
+  if (from === tool || PROTECTED.has(from)) return;
+  const q: [number, number][] = [[x, y]];
+  while (q.length) {
+    const [a, b] = q.pop() as [number, number];
+    if (a <= 0 || b <= 0 || a >= W - 1 || b >= H - 1 || rows[b][a] !== from) continue;
+    rows[b][a] = tool;
+    q.push([a + 1, b], [a - 1, b], [a, b + 1], [a, b - 1]);
+  }
+  cur.floors[floor] = rows.map(r => r.join(''));
+}
 /** Applique l'outil à la case sous le pointeur */
 function paint(ev: PointerEvent) {
   const r = cv.getBoundingClientRect(),
@@ -134,6 +168,11 @@ function paint(ev: PointerEvent) {
     if (x === 0 || y === 0 || x === W - 1 || y === H - 1) return;
     const old = cur.floors[floor][y][x];
     if (PROTECTED.has(old) || old === tool) return;
+    if (fill) {
+      floodFill(x, y);
+      drawEditor();
+      return;
+    }
     cur.floors[floor][y] = cur.floors[floor][y].slice(0, x) + tool + cur.floors[floor][y].slice(x + 1);
   }
   drawEditor();
@@ -157,16 +196,33 @@ export function openEditor() {
 
 cv.addEventListener('pointerdown', e => {
   painting = true;
+  remember();
   cv.setPointerCapture(e.pointerId);
   paint(e);
 });
 cv.addEventListener('pointermove', e => {
-  if (painting) paint(e);
+  if (painting && !fill) paint(e);
 });
 cv.addEventListener('pointerup', () => {
   painting = false;
 });
 ($('edLevel') as unknown as HTMLSelectElement).onchange = e => load((e.target as HTMLSelectElement).value);
+$('edUndo').onclick = () => {
+  const s = undo.pop();
+  if (s === undefined) return;
+  redo.push(snap());
+  restore(s);
+};
+$('edRedo').onclick = () => {
+  const s = redo.pop();
+  if (s === undefined) return;
+  undo.push(snap());
+  restore(s);
+};
+$('edFill').onclick = () => {
+  fill = !fill;
+  $('edFill').classList.toggle('on', fill);
+};
 $('edDup').onclick = () => {
   stamp();
   cur = cloneLevel(cur);

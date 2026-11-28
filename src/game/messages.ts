@@ -4,6 +4,7 @@ import { $ } from './utils';
 import { snd } from './sound';
 import { TL } from './state';
 import { HINTS } from './texts';
+import { SET } from './settings';
 import { computeScore, saveScore, scoreText } from './score';
 import { hintSeen, markHint } from './persist';
 import type { Character, Enemy } from './types';
@@ -16,6 +17,16 @@ export function toast(t: string, cls = '') {
   while ($('toast').children.length > (cls === 'h' ? 4 : 3)) $('toast').firstChild?.remove();
   setTimeout(() => d.remove(), cls === 'h' ? 8000 : 4200);
 }
+/** Sous-titre visuel d'un son important (si l'option est active) : s'affiche 2,5 s en bas de l'écran */
+export function caption(t: string) {
+  if (!SET.captions) return;
+  const el = $('cap');
+  el.textContent = '🔊 ' + t;
+  el.classList.add('on');
+  clearTimeout(capT);
+  capT = window.setTimeout(() => el.classList.remove('on'), 2500);
+}
+let capT = 0;
 /** Fait dire une phrase à un personnage (bulle de parole) */
 export function say(e: Character | Enemy, t: string, d = 2.4) {
   e.say = t;

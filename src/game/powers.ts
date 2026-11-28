@@ -1,6 +1,6 @@
 /** Fichier : Pouvoirs et actions des personnages : gobelet, cigarette, baratin, disco, assommer, déguisement, etc. */
 import { ST } from './store';
-import { say, toast } from './messages';
+import { caption, say, toast } from './messages';
 import { findPath, los, passable } from './pathing';
 import { ACT } from './castData';
 import { getE } from './state';
@@ -292,6 +292,7 @@ export function doAction(c: Character, k: string, arg: ActionArg = { x: 0, y: 0 
       n++;
     }
     ST.S.team.discoUntil = ST.S.t + 10;
+    caption('Musique disco');
     ST.S.team.discoF = c.f;
     say(c, "Un petit son pour l'ambiance. Tout le monde sur la piste !", 2.8);
     toast('Disco : ' + n + ' personnes dansent pendant 10 s', 'g');

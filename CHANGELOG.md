@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.25
+- Ordre de groupe 👥 (touche F) : les autres personnages suivent le personnage actif
+- Sous-titres visuels des sons (option du menu)
+- Danger lisible sans la couleur : motif du contour des cônes de vision
+- Éditeur : annuler, rétablir, remplir
+
 ## 1.24
 - Éditeur de niveau : sélection du niveau, peinture des 3 étages, interrupteurs, copies locales, export JSON, commit GitHub
 - Les cartes passent dans src/levels/demo.json (plus de code par étage)

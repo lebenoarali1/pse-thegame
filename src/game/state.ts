@@ -13,6 +13,7 @@ export function setTL(n: number) {
 }
 ST.showCones = true;
 ST.noLimit = false;
+ST.follow = false;
 ST.god = false;
 ST.dbg = false;
 ST.S = null as unknown as GameState;

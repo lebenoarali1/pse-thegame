@@ -24,6 +24,7 @@
   <button class="ib" id="bPause" title="Pause (Espace)">⏸</button>
   <button class="ib" id="bSpeed" title="Vitesse x2">⏩</button>
   <button class="ib" id="bCones" title="Afficher ou masquer les cônes de vision (clic droit, appui long)">◔</button>
+  <button class="ib" id="bFollow" title="Ordre de groupe : les autres suivent le personnage actif (F)">👥</button>
   <button class="ib" id="bMenu" title="Menu">☰</button>
   <button class="ib" id="bHelp" title="Commandes (H)">❓</button>
   <button class="ib mob" id="bMore" title="Plus d'options" aria-label="Plus d'options" aria-expanded="false">⋯</button>
@@ -41,6 +42,7 @@
   <button class="ib" id="bZo" title="Zoom -">－</button>
 </div>
 <div id="fl"></div>
+<div id="cap" aria-live="polite"></div>
 <div id="toast"></div>
 <div id="ban"></div>
 <div id="pcm"></div>
@@ -77,6 +79,7 @@
   <div class="edrow" id="edFloors"></div>
   <canvas id="edCv" width="672" height="392"></canvas>
   <div class="edrow" id="edPal"></div>
+  <div class="edrow"><button class="btn s" id="edUndo">↶ Annuler</button><button class="btn s" id="edRedo">↷ Rétablir</button><button class="btn s" id="edFill">🪣 Remplir</button></div>
   <div id="edNote">Cases protégées : portes, escaliers, gaines, PC, coffre, sortie (liées au code). Bords de la carte fixes.</div>
   <div class="edrow"><button class="btn s" id="edSave">Enregistrer</button><button class="btn" id="edUse">Utiliser ce niveau</button><button class="btn s" id="edExp">Copier le JSON</button></div>
   <div class="edrow"><input id="edTok" type="password" placeholder="Jeton GitHub (écriture sur le dépôt)" autocomplete="off"><button class="btn s" id="edGit">Commit sur GitHub</button></div>
@@ -91,6 +94,7 @@
   <button class="btn s" id="mHelp">Commandes</button>
   <button class="btn s" id="mText">Taille du texte</button>
   <button class="btn s" id="mContrast">Contraste élevé</button>
+  <button class="btn s" id="mCaps">Sous-titres des sons</button>
   <button class="btn s" id="mCalm">Animations et flashs réduits</button>
   <button class="btn s" id="mTitle">Retour à l'écran titre</button>
 </div></div>
@@ -101,6 +105,8 @@
     <tr><td>Choisir un perso</td><td>Toucher son portrait ou le perso</td><td><kbd>1</kbd> à <kbd>4</kbd>, <kbd>Tab</kbd></td></tr>
     <tr><td>Déplacer</td><td>Toucher le sol</td><td>Clic, flèches</td></tr>
     <tr><td>Courir</td><td>Bouton Courir</td><td><kbd>R</kbd></td></tr>
+    <tr><td>Ordre de groupe</td><td>Bouton 👥</td><td><kbd>F</kbd></td></tr>
+    <tr><td>Tourner la vue</td><td>Boutons ⟲ ⟳</td><td><kbd>,</kbd> <kbd>.</kbd></td></tr>
     <tr><td>Pouvoirs</td><td>Boutons d'action, puis toucher la cible</td><td><kbd>Q</kbd> <kbd>E</kbd> <kbd>W</kbd> <kbd>X</kbd></td></tr>
     <tr><td>Annuler une cible</td><td>Rappuyer sur le bouton</td><td><kbd>Échap</kbd></td></tr>
     <tr><td>Cônes de vision</td><td>Bouton ◔ ou appui long</td><td>Clic droit</td></tr>

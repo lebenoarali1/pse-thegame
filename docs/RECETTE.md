@@ -108,6 +108,16 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 12.7 | Commit sur GitHub, avec un jeton qui a le droit d'écrire sur le dépôt : un fichier src/levels/niveau-xxx.json apparaît dans le dépôt, puis dans la liste des niveaux de tout le monde après git pull et nouveau déploiement |
 | 12.8 | Copier le JSON met le niveau dans le presse-papiers |
 
+## 13. Ordre de groupe, sous-titres, danger sans couleur
+
+| N° | À vérifier |
+|---|---|
+| 13.1 | Le bouton 👥 (ou touche F) active l'ordre de groupe : les autres personnages de l'étage rejoignent le personnage actif et se placent derrière lui ; un second appui l'arrête |
+| 13.2 | Un personnage occupé (piratage, action) ou qui a reçu un ordre précis ne suit pas tant qu'il n'est pas libre |
+| 13.3 | Menu ☰ : Sous-titres des sons affiche en bas de l'écran « 🔊 Bruit près de ... », « Alerte : ... vous a repéré », « Musique disco » pendant 2,5 s ; réglage conservé |
+| 13.4 | Les cônes de vision se lisent sans la couleur : pointillés fins (calme), tirets épais (soupçon), trait plein très épais (poursuite) |
+| 13.5 | Éditeur : ↶ Annuler et ↷ Rétablir reviennent sur les dernières modifications ; 🪣 Remplir peint d'un coup toute la zone de cases identiques (sans toucher aux cases protégées) |
+
 ## 8. Dialogues
 
 | N° | À vérifier |

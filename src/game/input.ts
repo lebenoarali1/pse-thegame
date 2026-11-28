@@ -408,6 +408,7 @@ window.addEventListener('keydown', e => {
     quickLoad();
   } else if (k === ',') rotateView(-1);
   else if (k === '.') rotateView(1);
+  else if (k === 'f') $('bFollow').click();
   else if (k === 'd') $('bDbg').click();
   else if (k === 'g') $('bGod').click();
   else if (k === 'v') ST.assist = !ST.assist;
@@ -445,6 +446,11 @@ $('bAssist').onclick = () => {
     'g'
   );
 };
+$('bFollow').onclick = () => {
+  ST.follow = !ST.follow;
+  $('bFollow').classList.toggle('on', ST.follow);
+  toast(ST.follow ? 'Ordre de groupe : les autres suivent' : 'Ordre de groupe terminé', 'g');
+};
 $('mText').onclick = () => {
   SET.text = (SET.text + 1) % 3;
   applyA11y();
@@ -452,6 +458,11 @@ $('mText').onclick = () => {
 };
 $('mContrast').onclick = () => {
   SET.contrast = !SET.contrast;
+  applyA11y();
+  saveSettings();
+};
+$('mCaps').onclick = () => {
+  SET.captions = !SET.captions;
   applyA11y();
   saveSettings();
 };

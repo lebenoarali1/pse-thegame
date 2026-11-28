@@ -3,7 +3,7 @@ import { ST } from './store';
 import { passable } from './pathing';
 import { CAFE, SMK } from './levelData';
 import { BRK_SAY, COF_SAY, SMS_SAY } from './texts';
-import { say, toast } from './messages';
+import { caption, say, toast, where } from './messages';
 import type { Enemy } from './types';
 /* bruit, clope, gobelet, café */
 /** Hiérarchie des ordres : un ordre moins prioritaire n'écrase pas un ordre en cours plus prioritaire (E3-9). */
@@ -120,6 +120,7 @@ export function smsServeur() {
 }
 /* Gobelet : les PNJ proches vont nettoyer 10 s, puis (si l'étage a une cafétéria) prennent un café */
 export function hear(f: number, x: number, y: number, r: number) {
+  caption('Bruit ' + where(f, x, y));
   ST.P.push({ f, x, y, z: 0, vx: 0, vy: 0, vz: 0, life: 0.9, col: '#ffa95a', sz: r, ring: true, age: 0 });
   for (const e of ST.S.enemies) {
     if (

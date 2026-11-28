@@ -27,6 +27,8 @@ export interface Settings {
   contrast: boolean;
   /** Animations et flashs réduits */
   calm: boolean;
+  /** Sous-titres visuels des sons importants */
+  captions: boolean;
 }
 const KEY = 'plansocial.settings';
 const DEFAULTS: Settings = {
@@ -37,7 +39,8 @@ const DEFAULTS: Settings = {
   sfx: 1,
   text: 0,
   contrast: false,
-  calm: false
+  calm: false,
+  captions: false
 };
 
 /** Lit les réglages enregistrés */
@@ -50,6 +53,7 @@ function load(): Settings {
       muted: typeof o.muted === 'boolean' ? o.muted : DEFAULTS.muted,
       music: typeof o.music === 'number' ? Math.min(1, Math.max(0, o.music)) : DEFAULTS.music,
       sfx: typeof o.sfx === 'number' ? Math.min(1, Math.max(0, o.sfx)) : DEFAULTS.sfx,
+      captions: o.captions === true,
       text: o.text === 1 || o.text === 2 ? o.text : 0,
       contrast: o.contrast === true,
       calm:
@@ -78,12 +82,14 @@ export function applyA11y(): void {
   b.toggle('txt2', SET.text === 2);
   b.toggle('hc', SET.contrast);
   b.toggle('calm', SET.calm);
+  b.toggle('caps', SET.captions);
   const set = (id: string, t: string) => {
     const el = document.getElementById(id);
     if (el) el.textContent = t;
   };
   set('mText', 'Taille du texte : ' + ['normale', 'grande', 'très grande'][SET.text]);
   set('mContrast', 'Contraste élevé : ' + (SET.contrast ? 'oui' : 'non'));
+  set('mCaps', 'Sous-titres des sons : ' + (SET.captions ? 'oui' : 'non'));
   set('mCalm', 'Animations et flashs réduits : ' + (SET.calm ? 'oui' : 'non'));
 }
 /** Difficulté courante */

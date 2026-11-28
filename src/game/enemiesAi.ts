@@ -3,7 +3,7 @@ import { ST } from './store';
 import { findPath, los } from './pathing';
 import { angDiff } from './utils';
 import { snd } from './sound';
-import { fail, say, toast, where } from './messages';
+import { caption, fail, say, toast, where } from './messages';
 import { cam, getC, getE } from './state';
 import { buildActs } from './ui';
 import { BRK_SAY, CHAT, CHAT_DEBUT, CHAT_NOIR, CHAT_PLAN, CHAT_SOIR, CLEAN_SAY, COF_SAY } from './texts';
@@ -83,6 +83,7 @@ const CAM_CALL_CD = 8;
 /** Réaction à un personnage repéré : alerte les gardes proches, appelle le garde le plus proche si c'est une caméra */
 export function spotted(e: Enemy, c: Character) {
   if (e.type !== 'camera' && ST.S.stats) ST.S.stats.alerts++;
+  caption('Alerte : ' + e.name + ' vous a repéré');
   if (e.type === 'camera') {
     if ((e.camCd || 0) > ST.S.t) return;
     e.camCd = ST.S.t + CAM_CALL_CD;

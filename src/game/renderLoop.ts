@@ -126,9 +126,14 @@ export function render(dt: number) {
       ctx.closePath();
       ctx.fillStyle = gr;
       ctx.fill();
-      ctx.strokeStyle = 'rgba(' + dg + ',.35)';
-      ctx.lineWidth = 1;
+      /* le danger se lit aussi par le motif du contour : plein et épais (poursuite), tirets (soupçon), pointillés (calme) */
+      const chase = e.state === 'chase',
+        alert = !chase && (e.det > 0.1 || e.state === 'look');
+      ctx.strokeStyle = 'rgba(' + dg + ',' + (chase || alert ? 0.9 : 0.35) + ')';
+      ctx.lineWidth = chase ? 3.5 : alert ? 2.5 : 1;
+      ctx.setLineDash(chase ? [] : alert ? [9, 5] : [2, 5]);
       ctx.stroke();
+      ctx.setLineDash([]);
     }
   /* objets triés */
   const D = [];

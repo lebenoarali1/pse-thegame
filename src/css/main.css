@@ -145,3 +145,5 @@ body.calm #alertfx.on{box-shadow:inset 0 0 90px 14px rgba(255,40,40,.55)}
 #edPal .btn.on,#edFloors .btn.on{background:var(--or);color:#1a1020}
 #edNote,#edMsg{font-size:.8rem;color:var(--mu);margin:4px 0}
 #edMsg{color:var(--cy)}
+#cap{position:fixed;left:50%;bottom:max(96px,env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(0,0,0,.85);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;font-size:15px;pointer-events:none;opacity:0;z-index:6}
+#cap.on{opacity:1}

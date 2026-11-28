@@ -223,6 +223,8 @@ export interface Store {
   spd: number;
   showCones: boolean;
   noLimit: boolean;
+  /** Ordre de groupe : les autres personnages suivent le personnage actif */
+  follow: boolean;
   god: boolean;
   dbg: boolean;
   assist: boolean;

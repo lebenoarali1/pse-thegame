@@ -13,12 +13,30 @@ import { snd } from './sound';
 import { writeSave } from './persist';
 import { rnd } from './utils';
 import { hear, smokeBreak } from './noise';
+import { gotoPos } from './powers';
 /* boucle logique */
 /** Sauvegarde automatique au premier passage à un nouvel étage (E5-3). */
 function autoSave(f: number) {
   ST.lastSave = JSON.stringify(ST.S);
   writeSave(ST.lastSave);
   toast('Sauvegarde automatique : étage ' + f, 'g');
+}
+let followT = 0;
+/** Ordre de groupe : les personnages au repos rejoignent le personnage actif (une fois toutes les 0,8 s) */
+function followLeader(dt: number) {
+  followT -= dt;
+  if (followT > 0) return;
+  followT = 0.8;
+  const lead = ST.S.chars.find(c => c.id === ST.S.sel);
+  if (!lead || !lead.joined) return;
+  let n = 0;
+  for (const c of ST.S.chars) {
+    if (c === lead || !c.joined || c.out || c.f !== lead.f || c.busy || c.hide) continue;
+    n++;
+    if (c.path.length || c.order) continue;
+    if (Math.hypot(c.x - lead.x, c.y - lead.y) < 2 + n * 0.4) continue;
+    gotoPos(c, lead.x - 0.6 * n, lead.y + 0.3 * n);
+  }
 }
 /** Avance la logique du jeu d'un pas de temps */
 export function update(dt: number) {
@@ -67,6 +85,7 @@ export function update(dt: number) {
       }
     }
   }
+  if (ST.follow) followLeader(dt);
   for (const c of ST.S.chars) updateChar(c, dt);
   for (const e of ST.S.enemies) updateEnemy(e, dt);
   detect(dt);
