@@ -119,3 +119,6 @@ body.indlg #bt{visibility:hidden}
 #obj{cursor:pointer}#obj::after{content:' ⓘ';opacity:.6}
 #dBack{margin-left:auto}
 @media (pointer:coarse),(max-width:620px),(max-height:500px){#dBack,#dSkip{min-height:44px;min-width:44px}}
+
+#vid.trail{background:transparent}body.trail #intro{display:none}
+body.trail #toast,body.trail #ban,body.trail #tl,body.trail #tr,body.trail #goalBox,body.trail #pcm,body.trail #end,body.trail .ov{display:none!important}

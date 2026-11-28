@@ -106,7 +106,7 @@ export interface PcAction { k: string; i: string; n: string; s: string; t: numbe
 export interface PcMenu { f: number; x: number; y: number; extra: PcAction[] }
 
 export interface VideoState {
-  t: number; run: boolean; cb: (() => void) | null; fired: Record<string, number>; last: number; tick: number; hold?: number; drawn?: boolean; held?: Record<string, number>;
+  t: number; run: boolean; cb: (() => void) | null; fired: Record<string, number>; last: number; tick: number; hold?: number; trail?: boolean; drawn?: boolean; held?: Record<string, number>;
 }
 
 export interface Pointer { x: number; y: number; cx: number; cy: number; drag: boolean; id: number }

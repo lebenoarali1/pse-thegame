@@ -20,7 +20,7 @@ Pour chaque ligne, touchez le bouton de la colonne Résultat : — (non testé),
 | 2.1 | La vidéo est fluide sur mobile |
 | 2.2 | L'écran de mail s'ouvre sur une grande convocation DRH, lisible, avec un texte développé tapé progressivement, puis une pause pour la lire |
 | 2.3 | Chaque personnage a un bandeau punchy : nom géant, rôle, citation, pouvoirs, faiblesse, avec une pause de 3 s sur la dernière image avant de passer au personnage suivant |
-| 2.4 | La course finale montre, en mode action, de vrais éléments de gameplay mis en scène (gobelet, clope, baratin, piratage, lumière, caméras, disco, garde avec cône et jauge, minicarte), tous existants dans le jeu |
+| 2.4 | La course finale montre la vraie vue isométrique du jeu qui tourne (étages 0, 1 et 2) avec 6 vraies actions rejouées : gobelet, clope, baratin, disco, caméras coupées, lumière coupée, plus les bandeaux d'action et le chrono |
 | 2.5 | Le texte de fin (« Licenciés à 18h... » et la mission) est bien lisible sur un bandeau opaque |
 | 2.6 | Le bouton « Passer » fonctionne à tout moment |
 

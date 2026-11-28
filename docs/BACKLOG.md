@@ -40,7 +40,7 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 
 ### Fait récemment (1.18 et 1.19)
 - Écran de démarrage allégé, bouton ☰ Menu en jeu (reprendre, sauvegarder, charger, commandes, écran titre)
-- Vidéo d'intro refaite : convocation DRH longue et lisible, bandeaux de personnages plus percutants, extraits de vrai gameplay en mode action pendant la course (7 pouvoirs réels), 3 s de pause sur chaque bandeau de personnage, texte de fin lisible, vidéo plus fluide
+- Vidéo d'intro refaite : convocation DRH longue et lisible, bandeaux de personnages plus percutants, course finale en vrai gameplay : le moteur du jeu rejoue 6 actions réelles en vue isométrique, 3 s de pause sur chaque bandeau de personnage, texte de fin lisible, vidéo plus fluide
 - Interrupteur utilisable par tous ; si le préposé est pris, un autre rallume
 - Course : un appui revient à la marche ; animation de repos ; Max nettoie au repos
 - Caméras coupées 120 s, garde appelé à pied, caméra R+2 adoucie
@@ -55,7 +55,7 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Installation comme application et mode hors connexion
 
 ### Qualité et livraison
-- TypeScript strict sans `any`, lint, 8 tests unitaires, 30 scénarios de bout en bout
+- TypeScript strict sans `any`, lint, 8 tests unitaires, 31 scénarios de bout en bout
 - Publication automatique sur GitHub Pages après vérifications
 - Documentation en ligne : MCO, architecture, conception, changelog
 - Releases GitHub à chaque tag de version, mises à jour automatiques des dépendances
@@ -72,6 +72,7 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Kévin (proposition) : photo de groupe, tous les PNJ proches se figent 3 secondes pour poser
 
 ### À faire ensuite
+- Vidéo d'intro : y montrer d'autres niveaux que la démo (salle serveur, garage, toit terrasse, archives) quand ils existeront
 - Donner un ordre de groupe : tous les personnages suivent celui qui est actif
 - Régler la taille du texte et un contraste élevé
 - Rendre le danger lisible sans la couleur (motif ou icône)
