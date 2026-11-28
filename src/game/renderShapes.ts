@@ -297,5 +297,98 @@ function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number,
     g.font = 'bold 9px sans-serif';
     g.textAlign = 'center';
     g.fillText(c === '3' ? 'DG' : c, p[0], p[1] - 6);
+  } else drawParty(g, f, i, j, c);
+}
+
+/** Cases du pot de départ : bar, table de beer pong, table haute, cabine de WC, garde-corps, porte vitrée, porte de l'étage 15 */
+function drawParty(g: CanvasRenderingContext2D, f: number, i: number, j: number, c: string) {
+  if (c === 'B') {
+    cube(g, i + 0.04, j + 0.14, i + 0.96, j + 0.86, 0, 17, '#c8935f', '#8a5a34', '#6b4426');
+    cube(g, i + 0.04, j + 0.14, i + 0.96, j + 0.3, 17, 19, '#e4c29a', '#b08558', '#8a6844');
+    const cols = ['#4aa3df', '#e2493b', '#58c27d', '#f3c53a'];
+    for (let k = 0; k < 3; k++) {
+      const x = i + 0.2 + k * 0.3,
+        col = cols[(i * 3 + j + k) % 4];
+      cube(g, x, j + 0.45, x + 0.1, j + 0.55, 19, 28, col, col, col);
+    }
+  } else if (c === 'P') {
+    cube(g, i, j, i + 1, j + 1, 0, 12, '#3f7fc4', '#2b5a8a', '#20446a');
+    for (const [dx, dy] of [
+      [0.3, 0.5],
+      [0.7, 0.5]
+    ]) {
+      const [cx, cy] = isoV(i + dx, j + dy, 12);
+      g.fillStyle = '#e2493b';
+      g.beginPath();
+      g.ellipse(cx, cy, 5, 2.6, 0, 0, 7);
+      g.fill();
+      g.fillStyle = '#fff';
+      g.fillRect(cx - 3.5, cy - 3, 7, 1.4);
+    }
+  } else if (c === 'o') {
+    const [cx, cy] = isoV(i + 0.5, j + 0.5);
+    g.fillStyle = 'rgba(0,0,0,.25)';
+    g.beginPath();
+    g.ellipse(cx, cy, 12, 6, 0, 0, 7);
+    g.fill();
+    g.fillStyle = '#4b525e';
+    g.fillRect(cx - 1.6, cy - 24, 3.2, 24);
+    g.fillStyle = '#e6d9bd';
+    g.strokeStyle = '#8a7a58';
+    g.lineWidth = 1.2;
+    g.beginPath();
+    g.ellipse(cx, cy - 25, 14, 7, 0, 0, 7);
+    g.fill();
+    g.stroke();
+    g.fillStyle = '#e2493b';
+    g.beginPath();
+    g.ellipse(cx + 3, cy - 27, 2.6, 1.4, 0, 0, 7);
+    g.fill();
+  } else if (c === 'W') {
+    cube(g, i + 0.06, j + 0.06, i + 0.94, j + 0.94, 0, 30, '#e8f2f6', '#b9ccd5', '#93a8b2');
+    poly(
+      g,
+      [
+        isoV(i + 0.25, j + 0.94, 24),
+        isoV(i + 0.75, j + 0.94, 24),
+        isoV(i + 0.75, j + 0.94, 4),
+        isoV(i + 0.25, j + 0.94, 4)
+      ],
+      '#7d94a0'
+    );
+    g.fillStyle = 'rgba(255,255,255,.85)';
+    g.font = 'bold 8px sans-serif';
+    g.textAlign = 'center';
+    const p = isoV(i + 0.5, j + 0.94, 28);
+    g.fillText('WC', p[0], p[1]);
+  } else if (c === 'k') {
+    cube(g, i, j, i + 1, j + 1, 0, 11, '#c9c3b5', '#a39d90', '#857f73');
+  } else if (c === 'g') {
+    const vert = vch(f, i, j - 1) === '#' && vch(f, i, j + 1) === '#';
+    const col = ['#bfe3f5', '#8fc0da', '#6f9fb8'];
+    if (vert) {
+      cube(g, i + 0.4, j, i + 0.6, j + 0.1, 0, 36, col[0], col[1], col[2]);
+      cube(g, i + 0.4, j + 0.9, i + 0.6, j + 1, 0, 36, col[0], col[1], col[2]);
+      cube(g, i + 0.4, j, i + 0.6, j + 1, 34, 37, col[0], col[1], col[2]);
+    } else {
+      cube(g, i, j + 0.4, i + 0.1, j + 0.6, 0, 36, col[0], col[1], col[2]);
+      cube(g, i + 0.9, j + 0.4, i + 1, j + 0.6, 0, 36, col[0], col[1], col[2]);
+      cube(g, i, j + 0.4, i + 1, j + 0.6, 34, 37, col[0], col[1], col[2]);
+    }
+  } else if (c === 'e' || c === 'E') {
+    const open = c === 'E',
+      vert = vch(f, i - 1, j) === '#' && vch(f, i + 1, j) === '#',
+      col = open ? ['#58d68d', '#3fa56a', '#2e7c4f'] : ['#9aa3b0', '#747d8a', '#5a626e'];
+    if (vert) cube(g, i, j + 0.1, i + 1, j + 0.9, 0, 38, col[0], col[1], col[2]);
+    else cube(g, i + 0.1, j, i + 0.9, j + 1, 0, 38, col[0], col[1], col[2]);
+    const p = isoV(i + 0.5, j + 0.5, 46);
+    g.fillStyle = open ? '#58d68d' : '#ff5d5d';
+    g.beginPath();
+    g.arc(p[0], p[1], 3.4, 0, 7);
+    g.fill();
+    g.fillStyle = '#fff';
+    g.font = 'bold 10px sans-serif';
+    g.textAlign = 'center';
+    g.fillText('ÉTAGE 15', p[0], p[1] - 8);
   }
 }

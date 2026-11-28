@@ -1,11 +1,33 @@
 /** Fichier : Données du niveau : cartes des 3 étages, zones, escaliers, conduits, portes, interrupteurs et fonctions de lecture de la carte */
 import demo from '../levels/demo.json';
-import { H, W, wcell } from './utils';
+import { H, PARTY, W, wcell } from './utils';
+import { PARTY_ZONES, buildPartyMap } from './party/layout';
 import type { Character } from './types';
 /* Données de niveau : zones, passages, fumoirs */
 /** Cartes des trois étages, lues dans le niveau de démo (src/levels/demo.json) ; l'éditeur peut les remplacer */
-export const MAP: string[][][] = demo.floors.map(f => f.map(r => r.split('')));
-export const SOLID = new Set(['#', ' ', 'c', 'r', 'd', 'p', 'm', 'b', 'T', 'S', 'x']);
+export const MAP: string[][][] = PARTY
+  ? [buildPartyMap(), ...[1, 2].map(() => Array.from({ length: H }, () => new Array<string>(W).fill(' ')))]
+  : demo.floors.map(f => f.map(r => r.split('')));
+/** Cases infranchissables (les cases B, P, o, W, k, e n'existent que dans le niveau du pot de départ) */
+export const SOLID = new Set([
+  '#',
+  ' ',
+  'c',
+  'r',
+  'd',
+  'p',
+  'm',
+  'b',
+  'T',
+  'S',
+  'x',
+  'B',
+  'P',
+  'o',
+  'W',
+  'k',
+  'e'
+]);
 export const TALL = new Set(['#', 'c', 'r']);
 export const ch = (f: number, x: number, y: number) =>
   x < 0 || y < 0 || x >= W || y >= H ? ' ' : MAP[f][y][x];
@@ -19,28 +41,35 @@ export const isPC = (f: number, x: number, y: number) => {
   return c === 'T' || (c === 'd' && x % 3 === 0);
 };
 export const isDoor = (c: string) => c === '1' || c === '2' || c === '3';
-export const ZN: [number, number, number, number, string][][] = [
-  [
-    [6, 1, 16, 12, 'marble'],
-    [1, 1, 4, 12, 'lino'],
-    [18, 1, 22, 12, 'concrete']
-  ],
-  [
-    [1, 1, 5, 5, 'server'],
-    [1, 11, 4, 12, 'lino'],
-    [19, 1, 22, 5, 'lino'],
-    [19, 7, 22, 8, 'marble'],
-    [19, 10, 22, 12, 'wood']
-  ],
-  [
-    [1, 7, 22, 8, 'corridor'],
-    [15, 1, 22, 5, 'wood'],
-    [1, 10, 8, 12, 'marble'],
-    [10, 10, 13, 12, 'lino']
-  ]
-];
+export const ZN: [number, number, number, number, string][][] = PARTY
+  ? [PARTY_ZONES, [], []]
+  : [
+      [
+        [6, 1, 16, 12, 'marble'],
+        [1, 1, 4, 12, 'lino'],
+        [18, 1, 22, 12, 'concrete']
+      ],
+      [
+        [1, 1, 5, 5, 'server'],
+        [1, 11, 4, 12, 'lino'],
+        [19, 1, 22, 5, 'lino'],
+        [19, 7, 22, 8, 'marble'],
+        [19, 10, 22, 12, 'wood']
+      ],
+      [
+        [1, 7, 22, 8, 'corridor'],
+        [15, 1, 22, 5, 'wood'],
+        [1, 10, 8, 12, 'marble'],
+        [10, 10, 13, 12, 'lino']
+      ]
+    ];
 export const STY: Record<string, string[]> = {
   carpet: ['#3d4d69', '#394965'],
+  dance: ['#3b2a5a', '#35264f'],
+  pongfloor: ['#6a4a3a', '#634434'],
+  tile: ['#bcd3da', '#b3cbd3'],
+  grass: ['#4f8f4a', '#478843'],
+  deck: ['#a07a52', '#98724a'],
   marble: ['#d5d0c4', '#c9c3b5'],
   lino: ['#a9bca8', '#a0b39f'],
   server: ['#27394b', '#223340'],
@@ -55,15 +84,19 @@ export function zoneOf(f: number, x: number, y: number) {
   return z;
 }
 
-export const VENTS = [
-  { f: 2, x: 16, y: 8, to: { f: 2, x: 16, y: 2 } },
-  { f: 2, x: 16, y: 2, to: { f: 2, x: 16, y: 8 } }
-];
-export const STAIRS = [
-  { f: 0, x: 19, y: 1, to: { f: 1, x: 20.5, y: 8.5 } },
-  { f: 1, x: 20, y: 7, to: { f: 0, x: 19.5, y: 2.5 } },
-  { f: 1, x: 22, y: 7, to: { f: 2, x: 3.5, y: 11.5 } },
-  { f: 2, x: 2, y: 11, to: { f: 1, x: 21.5, y: 8.5 } }
-];
-export const SMK = [{ x: 8.5, y: 2.5 }, null, null];
-export const CAFE = [null, { x: 20.5, y: 2.5 }, null];
+export const VENTS = PARTY
+  ? []
+  : [
+      { f: 2, x: 16, y: 8, to: { f: 2, x: 16, y: 2 } },
+      { f: 2, x: 16, y: 2, to: { f: 2, x: 16, y: 8 } }
+    ];
+export const STAIRS = PARTY
+  ? []
+  : [
+      { f: 0, x: 19, y: 1, to: { f: 1, x: 20.5, y: 8.5 } },
+      { f: 1, x: 20, y: 7, to: { f: 0, x: 19.5, y: 2.5 } },
+      { f: 1, x: 22, y: 7, to: { f: 2, x: 3.5, y: 11.5 } },
+      { f: 2, x: 2, y: 11, to: { f: 1, x: 21.5, y: 8.5 } }
+    ];
+export const SMK = PARTY ? [null, null, null] : [{ x: 8.5, y: 2.5 }, null, null];
+export const CAFE = PARTY ? [null, null, null] : [null, { x: 20.5, y: 2.5 }, null];

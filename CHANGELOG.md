@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.28
+- Nouveau niveau jouable : l'étage 14, le pot de départ de Sam (carte de 60 x 40 cases : salle, bar, piste, beer pong, toilettes, cuisine, bureaux, toit terrasse), protégé par le code 0504 depuis le choix du niveau
+- 25 invités (8 managers dont Nico, 17 collègues dont Sam et Léa), jauge d'ivresse des invités et des héros
+- Acte 1 : parler puis trinquer avec les managers, les plus saouls rentrent ; acte 2 : tournoi de beer pong (mini-jeu d'adresse qui dépend de l'ivresse, raclée = un invité part) ; acte 3 : feuilles à rouler, mise à pied si on les demande à un manager, Nico et son événement bonus ; acte 4 : rassemblement sur la terrasse et porte de l'étage 15
+- Kévin s'endort s'il boit trop, les autres vomissent ; toilettes pour décuver
+- La taille de la grille est fixée par session : le niveau se charge par rechargement de la page
 ## 1.27
 - Choix du niveau : démo (parking) et 20 niveaux à venir (4 sous-sols, RDC, 15 étages), écran de paramètres avec difficulté et fond de carte
 - Éditeur : rattachement d'un fond de carte à un niveau du jeu

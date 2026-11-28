@@ -4,7 +4,9 @@ import { VH, VW, render, resize } from './renderLoop';
 import { KEYS, cam, getC, getE, newState, selC } from './state';
 import { buildFloor } from './renderFloors';
 import { buildActs, mkUI, selectChar, updateUI } from './ui';
-import { $, iso } from './utils';
+import { $, PARTY, iso } from './utils';
+import { PONG } from './party/pong';
+import { partyIntro, partyJump, syncPartyMap } from './party/script';
 import { fxTick } from './events';
 import { commitLevel } from './editor';
 import { allLevels, applyLevel, applySelectedLevel } from './levels';
@@ -24,6 +26,13 @@ import { goCoffee, hear, smokeBreak } from './noise';
 import { findPath } from './pathing';
 /* démarrage */
 resize();
+if (PARTY) {
+  document.body.classList.add('party');
+  $('intro').querySelector('p')!.innerHTML =
+    '<b>Étage 14 : le pot de départ de Sam.</b> Faites boire les managers, gagnez le tournoi de beer pong, trouvez des feuilles et montez sur la terrasse : la porte du dernier étage vous attend.';
+  $('intro').querySelector('.sub')!.textContent = "L'avant-dernier étage";
+  $('bResume').style.display = 'none';
+}
 for (let f = 0; f < 3; f++) {
   ST.S = ST.S || newState();
   buildFloor(f);
@@ -64,7 +73,7 @@ export function frame(now: number) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-if (location.hash !== '#novid') {
+if (location.hash !== '#novid' && !PARTY) {
   /* le son démarre dès la première image : on attend un geste (obligatoire sur mobile) pour débloquer l'audio puis lancer la vidéo */
   const gate = $('gate');
   gate.classList.add('show');
@@ -88,8 +97,12 @@ if ('serviceWorker' in navigator && location.protocol === 'https:')
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => undefined);
   });
-applySelectedLevel();
+if (!PARTY) applySelectedLevel();
 window.__G = {
+  PONG,
+  partyIntro,
+  partyJump,
+  syncPartyMap,
   smokeBreak,
   goCoffee,
   applyLevel,

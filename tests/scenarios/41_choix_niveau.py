@@ -7,7 +7,7 @@ async def main():
         await g.ev("document.getElementById('bLevels').click()")
         n = await g.ev("document.querySelectorAll('#lvList button').length")
         locked = await g.ev("document.querySelectorAll('#lvList button:disabled').length")
-        assert n == 21 and locked == 20, (n, locked)
+        assert n == 21 and locked == 19, (n, locked)  # la démo et l'étage 14 (code) sont jouables
         names = await g.ev("[...document.querySelectorAll('#lvList button')].map(b=>b.textContent)")
         assert sum('Sous-sol' in x for x in names) == 4, names
         # un niveau verrouillé ne s'ouvre pas ; la démo mène aux paramètres

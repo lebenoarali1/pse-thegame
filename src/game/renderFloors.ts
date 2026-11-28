@@ -1,5 +1,5 @@
 /** Fichier : Rendu du sol de chaque étage mis en cache (zones, textures) et positions des lumières */
-import { H, OFFY, W, isoV, offx, vdim, wcell } from './utils';
+import { H, OFFY, PARTY, W, isoV, offx, vdim, wcell } from './utils';
 import { STY, ch, vch, zoneOf } from './levelData';
 /* rendu : floors pré-rendus */
 export const FLOORC: HTMLCanvasElement[] = [];
@@ -18,6 +18,12 @@ export function diamond(g: CanvasRenderingContext2D, x: number, y: number, fill:
 /** Dessine et met en cache le sol d'un étage */
 export function buildFloor(f: number) {
   const cv = document.createElement('canvas');
+  /* pot de départ : un seul étage, les autres restent minuscules (économie de mémoire sur mobile) */
+  if (PARTY && f > 0) {
+    cv.width = cv.height = 1;
+    FLOORC[f] = cv;
+    return;
+  }
   cv.width = (W + H) * 32 + 140;
   cv.height = (W + H) * 16 + OFFY + 90;
   const g = cv.getContext('2d') as CanvasRenderingContext2D;
@@ -46,6 +52,19 @@ export function buildFloor(f: number) {
           g.lineTo(sx + 32 * t, sy + 32 - 16 * t);
         }
         g.stroke();
+      }
+      if (z === 'deck') {
+        g.strokeStyle = 'rgba(60,35,10,.2)';
+        g.lineWidth = 1;
+        g.beginPath();
+        g.moveTo(sx - 16, sy + 8);
+        g.lineTo(sx + 16, sy + 24);
+        g.stroke();
+      }
+      if (z === 'dance' && (x + y) % 2 === 0) {
+        g.globalAlpha = 0.16;
+        diamond(g, x, y, ['#ff5ad0', '#5ad0ff', '#ffd25a'][(x * 3 + y) % 3]);
+        g.globalAlpha = 1;
       }
       if (z === 'server') {
         g.strokeStyle = 'rgba(78,227,240,.18)';
@@ -126,7 +145,17 @@ export function rebuildLights() {
         LIGHTS[f].push([
           x + 0.5,
           y + 0.5,
-          z === 'server' ? '#4ee3f0' : z === 'wood' ? '#ffb866' : z === 'lino' ? '#ffe2b0' : null
+          z === 'server'
+            ? '#4ee3f0'
+            : z === 'wood'
+              ? '#ffb866'
+              : z === 'lino'
+                ? '#ffe2b0'
+                : z === 'dance'
+                  ? '#ff5ad0'
+                  : z === 'deck' || z === 'grass'
+                    ? '#ffd28a'
+                    : null
         ]);
       }
   }

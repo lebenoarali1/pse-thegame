@@ -11,7 +11,8 @@ import { detect, updateEnemy } from './enemiesAi';
 import { pcTick } from './pcMenu';
 import { snd } from './sound';
 import { writeSave } from './persist';
-import { rnd } from './utils';
+import { PARTY, rnd } from './utils';
+import { partyUpdate } from './party/script';
 import { hear, smokeBreak } from './noise';
 import { gotoPos } from './powers';
 /* boucle logique */
@@ -42,6 +43,11 @@ function followLeader(dt: number) {
 export function update(dt: number) {
   if (ST.S.over) return;
   ST.S.t += dt;
+  if (PARTY) {
+    if (ST.follow) followLeader(dt);
+    partyUpdate(dt);
+    return;
+  }
   if (ST.S.t > 2 && !ST.dlg) hintOnce('move');
   if (ST.S.t > 6 && !ST.dlg && ST.S.t < 240) {
     const sel = ST.S.chars.find(c => c.id === ST.S.sel);

@@ -32,6 +32,14 @@ Le jeu est écrit en TypeScript, en vrais modules ES (`src/game/*.ts`), construi
 | ui, input | HUD (cartes, boutons, objectifs), souris, tactile, clavier |
 | video | vidéo d'introduction |
 | boot | démarrage |
+| party/layout | carte 60 x 40 de l'étage 14 générée par le code (pure, testée en unitaire : connexité) et lieux importants `SPOTS` |
+| party/cast | les 25 invités (`GUESTS`, `makeGuests`), tolérances à l'alcool, répliques |
+| party/script | scénario du pot : actions des héros (`partyAction`), invités, ivresse, actes 1 à 4, mise à pied, Nico, rassemblement, porte ; `partyUpdate` remplace la logique des gardes |
+| party/pong | mini-jeu de beer pong (fenêtre DOM + canevas), accès de test `PONG` |
+
+## Étage 14 : grille dynamique par session
+
+La taille de la grille (`W`, `H` dans utils.ts) est fixée au chargement de la page : 24 x 14 pour la démo, 60 x 40 quand `sessionStorage['plansocial.party']` vaut `1` (drapeau `PARTY`). Le choix du niveau protégé par le code 0504 positionne ce drapeau puis recharge la page, ce qui évite tout état résiduel (sols en cache, tableaux `WH`/`WA`, `DOORS`). Avec `PARTY`, `levelData` fournit la carte générée, les zones et des listes vides (`STAIRS`, `VENTS`, `SMK`, `CAFE`), `newState` crée les 25 invités (`Enemy.guest`) et l'état `party`, `update()` appelle `partyUpdate` à la place de la logique des gardes, et `doAction` laisse la soirée traiter ses propres actions. Les invités sont des `Enemy` sans champ de vision : ils profitent du rendu, des bulles et du ciblage. Un invité parti est marqué `ko` et `hidden`. L'ivresse des héros est `Character.drunk`. Essais : `__G.partyJump(n)` saute à l'acte n, `__G.PONG` force les lancers.
 
 ## Recettes
 

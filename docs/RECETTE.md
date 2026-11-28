@@ -138,6 +138,29 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 15.4 | « Commencer ce niveau » lance la partie avec la difficulté et le fond de carte choisis ; l'écran titre rappelle « Niveau : ... · carte : ... » |
 | 15.5 | Éditeur : le champ « Niveau du jeu » rattache une copie à un niveau ; elle apparaît alors dans les fonds de carte de ce niveau |
 
+## 16. Étage 14 : le pot de départ de Sam
+
+| N° | À vérifier |
+|---|---|
+| 16.1 | Choix du niveau : « 🔑 Étage 14 : le pot de départ de Sam » est actif ; le toucher ouvre un pavé numérique |
+| 16.2 | Un code faux (1234) affiche « Code incorrect » ; le code 0504 recharge la page sur l'étage 14 ; le code n'est plus redemandé dans la même session |
+| 16.3 | L'écran titre annonce l'étage 14 ; « Choix du niveau » puis la démo et « Commencer ce niveau » ramènent à la démo |
+| 16.4 | Les quatre héros sont réunis dans la grande salle (60 x 40 cases) ; le bandeau affiche « Acte 1 » et la chaîne Managers, Tournoi, Pétard, Terrasse |
+| 16.5 | Les 25 invités circulent autour de leur coin (bar, piste, cuisine, bureaux, terrasse) ; les managers portent la mention « Manager » |
+| 16.6 | Actions : 💬 Parler, 🍻 Trinquer, 🚽 Toilettes ; toucher un invité sans action choisie lui parle |
+| 16.7 | Acte 1 : un manager refuse de trinquer avant qu'on lui ait parlé ; Nico ne boit jamais ; la jauge violette des invités et des héros monte à chaque santé |
+| 16.8 | Acte 1 terminé quand les 7 managers qui boivent sont saouls : les 4 plus saouls rentrent par l'escalier, les autres restent (Nico reste toujours) |
+| 16.9 | Un héros à 100 d'ivresse : Kévin s'endort 25 s (💤), les autres vomissent sur place ; 🚽 Toilettes ramène l'ivresse à 20 |
+| 16.10 | Acte 2 : 🏓 Beer pong envoie le héros à la table de la salle sud-ouest et ouvre le mini-jeu ; arrêter le curseur dans la zone verte touche un gobelet ; la zone rétrécit et bouge quand l'ivresse monte |
+| 16.11 | Chaque gobelet marqué par l'adversaire fait boire le héros ; trois manches gagnées terminent le tournoi ; une manche perdue se rejoue |
+| 16.12 | Une défaite avec 3 gobelets ou plus restant à l'adversaire fait partir un collègue (jamais Sam ni Léa) |
+| 16.13 | Acte 3 : les cravates tombent, plus aucun manager reconnaissable ; 📄 Feuilles à un manager ordinaire met le héros à pied 90 s (🚫, aucun ordre accepté) |
+| 16.14 | Léa donne des feuilles : le héros roule le pétard en 4 s et l'acte 4 démarre |
+| 16.15 | Nico donne des feuilles sans mise à pied, annonce « Événement bonus » (compté dans « événement(s) » du bandeau) et file fumer au coin fumeur de la terrasse |
+| 16.16 | Acte 4 : tout le monde monte sur la terrasse ; une fois les quatre héros et la plupart des invités réunis, le dialogue (provisoire) se lance puis la porte « ÉTAGE 15 » passe au vert |
+| 16.17 | Avec la porte ouverte, un héros seul ne passe pas : « Attendez les autres » ; tous à la porte, l'écran « Étage 14 terminé » s'affiche |
+| 16.18 | La vue tourne (⟲ ⟳) sans défaut sur la grande carte ; l'animation reste fluide sur mobile |
+
 ## 8. Dialogues
 
 | N° | À vérifier |

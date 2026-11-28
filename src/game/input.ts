@@ -2,7 +2,8 @@
 import { ST } from './store';
 import { VH, VW, cv } from './renderLoop';
 import { DOORS, KEYS, TERMS, cam, selC } from './state';
-import { $, ROT, clamp, iso, vw } from './utils';
+import { $, PARTY, ROT, clamp, iso, vw } from './utils';
+import { partyResume } from './party/script';
 import { rebuildFloors } from './renderFloors';
 import { WA } from './renderShapes';
 import { buildActs, pressAct, selectChar, toggleRun } from './ui';
@@ -188,6 +189,10 @@ export function tapAt(px: number, py: number) {
       }
     }
     if (be) {
+      if (PARTY) {
+        doAction(sc, 'talk', { x: be.x, y: be.y, eid: be.id });
+        return;
+      }
       if (gotoPos(sc, be.x, be.y, { k: 'chat', eid: be.id })) toast('Vous allez parler à ' + be.name, 'g');
       return;
     }
@@ -564,6 +569,7 @@ export function quickLoad() {
     return;
   }
   ST.S = JSON.parse(ST.lastSave);
+  if (PARTY) partyResume();
   ST.dlg = null;
   $('dlg').classList.remove('show');
   document.body.classList.remove('indlg');

@@ -3,7 +3,9 @@ import demo from '../levels/demo.json';
 import { MAP } from './levelData';
 import { SWITCH } from './pcMenu';
 import { rebuildFloors, rebuildLights } from './renderFloors';
-import { H, W } from './utils';
+/** Les cartes des fichiers de niveau font toujours 24 x 14 (la grille de l'étage 14 est générée par le code) */
+const LW = 24,
+  LH = 14;
 
 /** Un niveau : trois étages de 14 lignes de 24 caractères, et la position des interrupteurs */
 export interface LevelDef {
@@ -30,6 +32,8 @@ export interface Stage {
   id: string;
   name: string;
   playable: boolean;
+  /** Code à saisir pour accéder au niveau (protection légère, côté navigateur) */
+  code?: string;
 }
 export const STAGES: Stage[] = [
   { id: 'demo', name: 'Démo : le parking', playable: true },
@@ -37,6 +41,13 @@ export const STAGES: Stage[] = [
   { id: 'rdc', name: 'Rez-de-chaussée', playable: false },
   ...Array.from({ length: 15 }, (_, i) => ({ id: 'e' + (i + 1), name: 'Étage ' + (i + 1), playable: false }))
 ];
+/** L'étage 14 est jouable : le pot de départ de Sam, protégé par un code */
+{
+  const e14 = STAGES.find(s => s.id === 'e14') as Stage;
+  e14.name = 'Étage 14 : le pot de départ de Sam';
+  e14.playable = true;
+  e14.code = '0504';
+}
 const STAGE_KEY = 'plansocial.stage';
 /** Niveau choisi (la démo par défaut) */
 export function selectedStageId(): string {
@@ -72,7 +83,7 @@ export function validLevel(d: unknown): d is LevelDef {
     Array.isArray(l.floors) &&
     l.floors.length === 3 &&
     l.floors.every(
-      f => Array.isArray(f) && f.length === H && f.every(r => typeof r === 'string' && r.length === W)
+      f => Array.isArray(f) && f.length === LH && f.every(r => typeof r === 'string' && r.length === LW)
     ) &&
     Array.isArray(l.switches) &&
     l.switches.length === 3 &&
@@ -113,7 +124,7 @@ export function cloneLevel(d: LevelDef): LevelDef {
 /** Charge un niveau dans le jeu : cartes, interrupteurs, sol et lumières */
 export function applyLevel(d: LevelDef) {
   for (let f = 0; f < 3; f++)
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) MAP[f][y][x] = d.floors[f][y][x];
+    for (let y = 0; y < LH; y++) for (let x = 0; x < LW; x++) MAP[f][y][x] = d.floors[f][y][x];
   for (let f = 0; f < 3; f++) {
     SWITCH[f].x = d.switches[f].x;
     SWITCH[f].y = d.switches[f].y;

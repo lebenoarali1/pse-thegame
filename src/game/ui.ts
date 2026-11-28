@@ -1,6 +1,7 @@
 /** Fichier : Interface : barre des personnages, boutons d'actions, course, mise à jour de l'écran, objectifs */
 import { ST } from './store';
-import { $, iso } from './utils';
+import { $, PARTY, iso } from './utils';
+import { drunkLabel, partyObjective } from './party/script';
 import { ACT, CCOL } from './castData';
 import { TL, cam, getC, selC } from './state';
 import { hintOnce, toast } from './messages';
@@ -140,7 +141,9 @@ export function pressAct(i: number) {
       a.mode === 'body'
         ? 'Touchez un corps assommé'
         : a.mode === 'enemy'
-          ? 'Touchez un garde (ou la cible)'
+          ? PARTY
+            ? 'Touchez un invité'
+            : 'Touchez un garde (ou la cible)'
           : a.mode === 'hack'
             ? 'Touchez un terminal ou une porte bleue'
             : 'Touchez le point à viser';
@@ -161,16 +164,23 @@ export function updateUI() {
   $('ck2').textContent = String(s).padStart(2, '0') + 's';
   $('barf').style.width = Math.min(100, (t / TL) * 100) + '%';
   $('obj').innerHTML = objective();
+  if (PARTY) {
+    const a = Math.min(4, ST.S.party!.act);
+    $('ck').firstChild!.nodeValue = 'Acte ' + a + ' ';
+    $('ck2').textContent = '';
+    $('barf').style.width = (ST.S.party!.act >= 5 ? 100 : (a - 1) * 25) + '%';
+  }
   {
     const T = ST.S.team,
       n = (T.codeInfo ? 1 : 0) + (T.dgInfo ? 1 : 0);
-    $('clues').textContent =
-      '🔑 ' +
-      n +
-      '/2 · ' +
-      (T.codeInfo ? 'code sur le serveur' : 'code ?') +
-      ' · ' +
-      (T.dgInfo ? 'DG seul à 18h' : 'sortie DG ?');
+    $('clues').textContent = PARTY
+      ? '🎉 ' + ST.S.party!.log.length + ' événement(s)'
+      : '🔑 ' +
+        n +
+        '/2 · ' +
+        (T.codeInfo ? 'code sur le serveur' : 'code ?') +
+        ' · ' +
+        (T.dgInfo ? 'DG seul à 18h' : 'sortie DG ?');
   }
   if (ST.dbg) {
     const f = (n: number) => Math.max(0, n).toFixed(1),
@@ -215,6 +225,20 @@ export function updateUI() {
     if (!c.joined) {
       d.querySelector<HTMLElement>('.st')!.textContent = 'à retrouver';
       d.querySelector<HTMLElement>('.pb')!.style.width = '0';
+      return;
+    }
+    if (PARTY) {
+      const dr = c.drunk || 0,
+        bz = c.busy
+          ? (
+              { sleep: 'dort', susp: 'mis à pied', vomit: 'vomit', roll: 'roule le pétard' } as Record<
+                string,
+                string
+              >
+            )[c.busy.k] || 'occupé'
+          : drunkLabel(dr);
+      d.querySelector<HTMLElement>('.st')!.textContent = bz + ' · ' + Math.round(dr);
+      d.querySelector<HTMLElement>('.pb')!.style.width = dr + '%';
       return;
     }
     const st = c.talking
@@ -272,7 +296,30 @@ export function updateUI() {
   $('bSnd').textContent = ST.muted ? '🔇' : '🔊';
 }
 /** Liste complète des étapes indispensables, avec ce qui est fait et qui doit agir (E2-6). */
+/** Liste des objectifs en HTML : fait, en cours, à faire */
+function goalsHtml(L: [boolean, string][]) {
+  const first = L.findIndex(q => !q[0]);
+  return L.map(
+    (q, i) =>
+      '<div class="gl' +
+      (q[0] ? ' ok' : i === first ? ' now' : '') +
+      '">' +
+      (q[0] ? '✔' : i === first ? '▶' : '○') +
+      ' ' +
+      q[1] +
+      '</div>'
+  ).join('');
+}
 export function objectiveList() {
+  if (PARTY) {
+    const a = ST.S.party!.act;
+    return goalsHtml([
+      [a > 1, '<b>Acte 1</b> : parler aux managers et les rendre saouls, la moitié rentre'],
+      [a > 2, '<b>Acte 2</b> : gagner le tournoi de beer pong (3 manches)'],
+      [a > 3, '<b>Acte 3</b> : trouver des feuilles et rouler un pétard (attention aux managers)'],
+      [a > 4, '<b>Acte 4</b> : tout le monde sur la terrasse, dialogue, porte du dernier étage']
+    ]);
+  }
   const T = ST.S.team,
     F = ST.S.flags,
     tm = ST.S.chars.filter(c => c.joined),
@@ -303,20 +350,11 @@ export function objectiveList() {
     [!!T.key, '<b>Kévin</b> ouvre le coffre du DG (par la gaine), une fois le bureau libre'],
     [false, "<b>Tous</b> descendent au RDC et prennent l'ascenseur de service avant la fin du temps"]
   ];
-  const first = L.findIndex(q => !q[0]);
-  return L.map(
-    (q, i) =>
-      '<div class="gl' +
-      (q[0] ? ' ok' : i === first ? ' now' : '') +
-      '">' +
-      (q[0] ? '✔' : i === first ? '▶' : '○') +
-      ' ' +
-      q[1] +
-      '</div>'
-  ).join('');
+  return goalsHtml(L);
 }
 /** Objectif courant */
 export function objective() {
+  if (PARTY) return partyObjective();
   const T = ST.S.team,
     F = ST.S.flags,
     tm = ST.S.chars.filter(c => c.joined),

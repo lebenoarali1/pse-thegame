@@ -1,6 +1,7 @@
 /** Fichier : Fenêtre de dialogue à choix : recrutement et scènes d'introduction, boutons de réponse et retour arrière */
 import { ST } from './store';
-import { $ } from './utils';
+import { $, PARTY } from './utils';
+import { partyIntro } from './party/script';
 import { WHO } from './castData';
 import { RECRUIT, introSteps } from './texts';
 import { say, toast } from './messages';
@@ -137,6 +138,10 @@ export function recruit(n: Character, c: Character) {
 }
 /** Démarre la partie après l'introduction */
 export function beginRun() {
+  if (PARTY) {
+    partyIntro();
+    return;
+  }
   runDlg(introSteps(), () => {
     const n = getC('nadege');
     n.smoke = false;

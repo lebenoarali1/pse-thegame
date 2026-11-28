@@ -6,8 +6,16 @@ export const $ = (id: string): El => document.getElementById(id) as El;
 export const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export const rnd = (a: number, b: number) => a + Math.random() * (b - a);
-export const W = 24,
-  H = 14,
+/** Niveau « pot de départ » (étage 14) : la taille de la grille est fixée au chargement de la page (session), la démo garde 24 x 14 */
+export const PARTY = (() => {
+  try {
+    return sessionStorage.getItem('plansocial.party') === '1';
+  } catch {
+    return false;
+  }
+})();
+export const W = PARTY ? 60 : 24,
+  H = PARTY ? 40 : 14,
   OFFY = 130;
 /** Rotation de la vue par quarts de tour (0 à 3). Tout le dessin se fait en « coordonnées de vue » : la carte est tournée, puis projetée en isométrique */
 export const ROT = { r: 0 };

@@ -15,7 +15,7 @@ OUT = os.path.join(ROOT, 'tests', 'out')
 os.makedirs(OUT, exist_ok=True)
 
 class G:
-    def __init__(self, w=900, h=620): self.w, self.h = w, h
+    def __init__(self, w=900, h=620, party=False): self.w, self.h, self.party = w, h, party
     async def __aenter__(self):
         self.srv = serve(); URL = f'http://127.0.0.1:{self.srv.server_port}/#novid'
         self.p = await async_playwright().start()
@@ -24,6 +24,7 @@ class G:
         self.errs = []
         self.pg.on('console', lambda m: self.errs.append(m.text) if m.type == 'error' and 'ERR_TUNNEL' not in m.text else None)
         self.pg.on('pageerror', lambda e: self.errs.append('PAGEERR: ' + str(e)))
+        if self.party: await self.pg.add_init_script("sessionStorage.setItem('plansocial.party','1')")
         await self.pg.goto(URL); await self.pg.wait_for_timeout(300)
         await self.pg.click('#bStart')
         await self.pg.evaluate("__G.paused=true")

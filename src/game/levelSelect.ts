@@ -1,9 +1,9 @@
 /** Fichier : Choix du niveau : liste des niveaux (démo et 20 niveaux à venir), puis écran de paramètres (difficulté, fond de carte) avant de commencer */
-import { $ } from './utils';
+import { $, PARTY } from './utils';
 import { STAGES, applyLevel, mapsFor, selectStage, selectedLevelId, selectedStageId } from './levels';
 import { curDiff, nextDiff } from './settings';
 
-let stage = selectedStageId();
+let stage = PARTY ? 'e14' : selectedStageId();
 
 const sel = (id: string) => $(id) as unknown as HTMLSelectElement;
 /** Texte du niveau et du fond de carte retenus, affiché sur l'écran titre */
@@ -11,6 +11,79 @@ export function showChoice() {
   const s = STAGES.find(x => x.id === stage) || STAGES[0],
     m = mapsFor(stage).find(x => x.id === selectedLevelId()) || mapsFor(stage)[0];
   $('edUsed').textContent = 'Niveau : ' + s.name + (m ? ' · carte : ' + m.name : '');
+}
+const UNLOCK = 'plansocial.unlock.';
+/** Le code de ce niveau a-t-il déjà été saisi dans cette session ? */
+function unlocked(id: string) {
+  try {
+    return sessionStorage.getItem(UNLOCK + id) === '1';
+  } catch {
+    return false;
+  }
+}
+/** Lance un niveau à grille spéciale : la taille de la carte est fixée au chargement, la page se recharge */
+function launchCoded(id: string) {
+  try {
+    sessionStorage.setItem(UNLOCK + id, '1');
+    if (id === 'e14') sessionStorage.setItem('plansocial.party', '1');
+  } catch {
+    /* stockage indisponible */
+  }
+  location.reload();
+}
+/** Niveau protégé : pavé numérique, puis lancement si le code est bon */
+function enterCoded(id: string, code: string) {
+  if (PARTY && id === 'e14') {
+    $('lvBox').classList.remove('show');
+    $('bStart').click();
+    return;
+  }
+  if (unlocked(id)) {
+    launchCoded(id);
+    return;
+  }
+  let typed = '';
+  const show = () => ($('cdShow').textContent = typed.padEnd(code.length, '·').split('').join(' '));
+  const done = () => {
+    window.removeEventListener('keydown', key);
+    $('codeBox').classList.remove('show');
+  };
+  const push = (d: string) => {
+    if (d === '<') typed = typed.slice(0, -1);
+    else if (typed.length < code.length) typed += d;
+    $('cdP').textContent = 'Entrez le code à ' + code.length + ' chiffres';
+    show();
+    if (typed.length === code.length) {
+      if (typed === code) {
+        done();
+        launchCoded(id);
+      } else {
+        typed = '';
+        $('cdP').textContent = 'Code incorrect';
+        show();
+      }
+    }
+  };
+  const key = (ev: KeyboardEvent) => {
+    if (/^[0-9]$/.test(ev.key)) push(ev.key);
+    else if (ev.key === 'Backspace') push('<');
+    else if (ev.key === 'Escape') done();
+  };
+  $('cdPad').innerHTML = '';
+  ['1', '2', '3', '4', '5', '6', '7', '8', '9', '<', '0'].forEach(d => {
+    const b = document.createElement('button');
+    b.className = 'btn s';
+    b.textContent = d === '<' ? '⌫' : d;
+    b.setAttribute('aria-label', d === '<' ? 'Effacer' : 'Chiffre ' + d);
+    b.dataset.k = d;
+    b.onclick = () => push(d);
+    $('cdPad').appendChild(b);
+  });
+  $('cdCancel').onclick = done;
+  window.addEventListener('keydown', key);
+  $('cdP').textContent = 'Entrez le code à ' + code.length + ' chiffres';
+  show();
+  $('codeBox').classList.add('show');
 }
 /** Écran 1 : tous les niveaux, seuls les jouables sont actifs */
 function showList() {
@@ -22,10 +95,10 @@ function showList() {
     const b = document.createElement('button');
     b.className = 'btn s' + (s.id === stage ? ' on' : '');
     b.disabled = !s.playable;
-    b.textContent = (s.playable ? '' : '🔒 ') + s.name;
+    b.textContent = (s.playable ? (s.code && !unlocked(s.id) ? '🔑 ' : '') : '🔒 ') + s.name;
     b.title = s.playable ? s.name : 'Bientôt disponible';
     b.dataset.stage = s.id;
-    b.onclick = () => showSettings(s.id);
+    b.onclick = () => (s.code ? enterCoded(s.id, s.code) : showSettings(s.id));
     $('lvList').appendChild(b);
   }
 }
@@ -64,6 +137,16 @@ $('lvBack').onclick = () => {
   else showList();
 };
 $('lvGo').onclick = () => {
+  if (PARTY) {
+    /* on quitte l'étage 14 : la grille de la démo se recharge avec la page */
+    try {
+      sessionStorage.removeItem('plansocial.party');
+    } catch {
+      /* stockage indisponible */
+    }
+    location.reload();
+    return;
+  }
   const m = mapsFor(stage).find(x => x.id === sel('lvMap').value) || mapsFor(stage)[0];
   if (m) applyLevel(m);
   showChoice();

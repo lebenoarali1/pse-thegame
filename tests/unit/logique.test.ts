@@ -28,7 +28,7 @@ describe('difficulté', () => {
 });
 
 describe('messages', () => {
-  it('décrit le lieu d\'un incident', () => {
+  it("décrit le lieu d'un incident", () => {
     expect(where(1, 3, 3)).toContain('étage 1');
     expect(where(0, 20, 11)).toContain('côté est');
   });

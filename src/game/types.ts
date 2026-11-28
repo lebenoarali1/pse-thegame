@@ -100,9 +100,36 @@ export interface Character {
   repath: number;
   runN: number;
   small?: boolean;
+  /** Ivresse de 0 à 100 (pot de départ) */
+  drunk?: number;
+  /** Secondes restantes de mise à pied (pot de départ) */
+  susp?: number;
 }
 
+/** Invité du pot de départ (niveau étage 14) : ivresse, relation avec les héros, rôle caché */
+export interface Guest {
+  /** Manager (le rôle est caché à partir de l'acte 3) */
+  mgr: boolean;
+  /** Personnage à part : Sam (le héros du pot), Léa (a des feuilles), Nico (manager rigide, a des feuilles) */
+  role: '' | 'sam' | 'lea' | 'nico';
+  /** Ivresse de 0 à 100 */
+  drunk: number;
+  /** A déjà parlé à un héros (un manager ne trinque qu'ensuite) */
+  rapport: number;
+  /** Part : marche jusqu'à l'escalier puis disparaît */
+  leaving: boolean;
+  /** Prochaine errance (temps de partie) */
+  roamAt: number;
+  /** Rayon d'errance autour de son coin (0 = ne bouge pas) */
+  roam: number;
+  /** Étape du chemin vers la terrasse ou le coin fumeur : '' aucune, 'gather' rassemblement, 'smoke' Nico */
+  go: '' | 'gather' | 'smoke';
+  /** Parti de la soirée (on ne le voit plus) */
+  gone?: boolean;
+}
 export interface Enemy {
+  /** Invité du pot de départ */
+  guest?: Guest;
   /** Priorité de l'ordre en cours (serveur > réunion > lumière > imprimante > gobelet > café) */
   pri?: number;
   id: string;
@@ -175,7 +202,33 @@ export interface Puddle {
   t: number;
 }
 
+/** Déroulement du pot de départ (niveau étage 14) */
+export interface PartyState {
+  /** Acte en cours : 1 managers, 2 beer pong, 3 feuilles, 4 terrasse, 5 terminé */
+  act: number;
+  /** Manche de beer pong en cours (0 à 2) et nombre de manches gagnées */
+  round: number;
+  won: number;
+  /** Feuilles trouvées, pétard roulé, rassemblement et dialogue terminés, porte déverrouillée */
+  papers: boolean;
+  joint: boolean;
+  gathered: boolean;
+  open: boolean;
+  /** Événement bonus de Nico vu */
+  nico: boolean;
+  /** Journal des événements, bonus compris */
+  log: string[];
+  /** Invités perdus au beer pong */
+  lost: string[];
+  /** Temps de partie du début de l'acte 4 */
+  actT: number;
+  /** Temps de partie auquel le pétard est roulé */
+  rollT?: number;
+}
+
 export interface GameState {
+  /** Déroulement du pot de départ (absent dans la démo) */
+  party?: PartyState;
   t: number;
   over: null | 'win' | 'fail';
   sel: string;

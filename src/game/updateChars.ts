@@ -1,6 +1,6 @@
 /** Fichier : Mise à jour des personnages joueurs : déplacement, ordres, portes, escaliers, actions en cours */
 import { ST } from './store';
-import { $, rnd } from './utils';
+import { $, PARTY, rnd } from './utils';
 import { DOORS, KEYS, TERMS, cam, getE } from './state';
 import { say, toast } from './messages';
 import { BAR, BAR_CAT, BAR_R, BAR_R_CAT, PC_SAY, TALK, TALK_R } from './texts';
@@ -224,7 +224,7 @@ export function updateChar(c: Character, dt: number) {
     arrive(c, o);
     if (c.busy) return;
   }
-  if (c.id === 'jordan' && c.moving && !c.busy) {
+  if (c.id === 'jordan' && c.moving && !c.busy && !PARTY) {
     for (let y = Math.floor(c.y) - 1; y <= Math.floor(c.y) + 1; y++)
       for (let x = Math.floor(c.x) - 1; x <= Math.floor(c.x) + 1; x++) {
         const t = ch(c.f, x, y);

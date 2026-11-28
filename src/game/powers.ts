@@ -7,7 +7,8 @@ import { getE } from './state';
 import { snd } from './sound';
 import { spotNear } from './noise';
 import { releaseTalk } from './updateChars';
-import { angDiff } from './utils';
+import { PARTY, angDiff } from './utils';
+import { partyAction } from './party/script';
 import { SMK, VENTS } from './levelData';
 import type { ActionArg, Busy, Character, Enemy, Order } from './types';
 /* ordres */
@@ -55,6 +56,7 @@ export function nearestEnemy(c: Character, pred: (e: Enemy) => boolean, maxd = 9
 /** Exécute une action ou un pouvoir d'un personnage */
 export function doAction(c: Character, k: string, arg: ActionArg = { x: 0, y: 0 }) {
   if (ST.S.over || (ST.paused && !ST.S.over && false)) return;
+  if (PARTY && partyAction(c, k, arg)) return;
   const slot = ['q', 'e', 'w', 'x'][
     Math.max(
       0,

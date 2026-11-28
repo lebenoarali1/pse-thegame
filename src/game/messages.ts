@@ -118,6 +118,24 @@ export function win() {
   $('end').classList.add('show');
 }
 
+/** Écran de fin de l'étage 14 : tous les héros passent la porte du dernier étage */
+export function partyWin() {
+  if (ST.S.over) return;
+  ST.S.over = 'win';
+  $('eSc').textContent = '';
+  $('eS').innerHTML = ['🥳', '🏓', '🌃', '🚪']
+    .map((e, i) => '<span style="animation-delay:' + i * 0.35 + 's">' + e + '</span>')
+    .join('');
+  $('eQ').textContent = '« La chaîne de validation a validé. Le dernier étage attend. »';
+  snd(660, 0.15, 'triangle', 0.07);
+  setTimeout(() => snd(880, 0.3, 'triangle', 0.07), 150);
+  $('eT').textContent = 'Étage 14 terminé';
+  $('eP').textContent =
+    'Sam est parti sous les applaudissements, les managers ont rangé leur cravate et la porte de la terrasse est ouverte. Prochaine étape : le dernier étage, la direction générale (à venir).';
+  $('bRetry').style.display = 'none';
+  $('end').classList.add('show');
+}
+
 /** Affiche une astuce une seule fois (mémorisée dans le navigateur). */
 export function hintOnce(id: string) {
   const t = HINTS[id];

@@ -2,7 +2,9 @@
 import { ST } from './store';
 import type { Character, Enemy, GameState } from './types';
 import { makeChars, makeEnemies } from './castData';
-import { H, W } from './utils';
+import { H, PARTY, W } from './utils';
+import { makeGuests } from './party/cast';
+import { SPOTS } from './party/layout';
 import { MAP, isDoor } from './levelData';
 /* état */
 /** Durée de la partie en secondes de jeu (15 min d'horloge), fixée par la difficulté (settings.ts). */
@@ -108,7 +110,18 @@ export function newState(): GameState {
     e.home = JSON.parse(JSON.stringify(e.route));
     return e;
   };
-  const enemies = makeEnemies(E);
+  const enemies = PARTY ? makeGuests(E) : makeEnemies(E);
+  const chars = makeChars(C);
+  if (PARTY)
+    chars.forEach((c, i) => {
+      /* au pot de Sam, les quatre héros sont déjà réunis, à l'arrivée de l'escalier */
+      c.joined = true;
+      c.smoke = false;
+      c.f = 0;
+      c.drunk = 0;
+      [c.x, c.y] = SPOTS.start[i];
+      c.face = 0;
+    });
   return {
     t: 0,
     over: null,
@@ -116,7 +129,7 @@ export function newState(): GameState {
     age: 0,
     stats: { alerts: 0, ko: 0 },
     talked: {},
-    chars: makeChars(C),
+    chars,
     enemies,
     team: { code: false, key: false, camsUntil: 0, fluxUntil: 0, throws: 5 },
     doorHack: {},
@@ -127,7 +140,24 @@ export function newState(): GameState {
     distCd: {},
     ev: {},
     flags: {},
-    alertT: 0
+    alertT: 0,
+    ...(PARTY
+      ? {
+          party: {
+            act: 1,
+            round: 0,
+            won: 0,
+            papers: false,
+            joint: false,
+            gathered: false,
+            open: false,
+            nico: false,
+            log: [],
+            lost: [],
+            actT: 0
+          }
+        }
+      : {})
   };
 }
 /** Renvoient undefined si l'id est inconnu ; le type reste non nul pour alléger les appels (les gardes `if(!c)` restent valables). */

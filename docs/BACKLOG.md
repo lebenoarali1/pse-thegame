@@ -1,6 +1,6 @@
 # Backlog
 
-Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalités attendues. La version courante est la 1.18.
+Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalités attendues. La version courante est la 1.28.
 
 ## 1. Bilan : ce qui est en place
 
@@ -38,7 +38,8 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Mobile : portrait et paysage, boutons de 44 px, options rares derrière « ⋯ »
 - Musique d'ambiance adaptative (calme, tension, poursuite), volumes musique et effets
 
-### Fait récemment (1.18 à 1.27)
+### Fait récemment (1.18 à 1.28)
+- Étage 14 (pot de départ de Sam) : carte 60 x 40, 25 invités, 4 actes (managers saouls, beer pong, feuilles et pétard, terrasse), code d'accès 0504, mini-jeu de beer pong, ivresse, mise à pied, événement bonus de Nico
 - Choix du niveau : démo (parking) + 20 niveaux verrouillés (4 sous-sols, RDC, 15 étages), écran de paramètres avec difficulté et fond de carte
 - Éditeur : rattacher un fond de carte à un niveau du jeu
 - Éditeur : sélection, copier, coller
@@ -87,6 +88,16 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 
 ### Prochaine étape
 - Déboguer chaque niveau l'un après l'autre : RDC, puis étage 1, puis étage 2
+
+### Étage 14 : pot de départ de Sam, suites
+- Écrire le dialogue définitif de la terrasse (aujourd'hui trois répliques provisoires, marquées « à écrire »)
+- Étage 15 (direction générale) : la porte de la terrasse mène aujourd'hui à l'écran de fin de l'étage 14
+- Titubement visible des héros et des invités saouls, musique et sons de soirée (beer pong, santé, vomi)
+- Plus de répliques propres à chaque invité (aujourd'hui des listes par rôle) et réactions de Sam à chaque acte
+- Réglage de difficulté du pot (seuil d'ivresse des managers, adresse au beer pong, durée de la mise à pied)
+- Sauvegarde automatique à chaque acte
+- Code d'accès : contrôle côté navigateur seulement (à déplacer côté serveur si le niveau doit rester secret)
+- L'éditeur de niveau ne gère pas encore la grille 60 x 40 (bouton masqué dans l'étage 14)
 
 ### Pouvoirs inutiles (un par personnage)
 - Djibril : message misérable, employés figés 8 s (en place, bouton 📨)

@@ -1,6 +1,7 @@
 /** Fichier : Boucle de rendu : caméra, murs transparents, cônes de vision, tri en profondeur, éclairage, disco et interface visuelle */
 import { ST } from './store';
-import { $, W, OFFY, clamp, iso, lerp, offx, vang, vdepth, vdim, wv } from './utils';
+import { $, PARTY, W, OFFY, clamp, iso, lerp, offx, vang, vdepth, vdim, wv } from './utils';
+import { guestLabel } from './party/script';
 import { SET } from './settings';
 import { TERMS, cam, selC } from './state';
 import { FLOORC, LIGHTS, lightSpr } from './renderFloors';
@@ -32,6 +33,41 @@ export function resize() {
   lc.height = cv.height;
 }
 window.addEventListener('resize', resize);
+
+/** Vrai si un point de la scène (coordonnées isométriques) est hors de l'écran, avec une marge */
+function offScreen(sx: number, sy: number, m: number) {
+  const x = (sx - cam.x) * ST.zoom + VW / 2,
+    y = (sy - cam.y) * ST.zoom + VH / 2,
+    k = m * ST.zoom;
+  return x < -k || x > VW + k || y < -k || y > VH + k;
+}
+/** Enseignes des lieux du pot de départ : bar, buffet, beer pong, toilettes, cuisine, terrasse, escalier */
+const SIGNS: [string, number, number, number][] = [
+  ['BAR', 8.5, 3.4, 52],
+  ['BUFFET', 30.5, 3.4, 52],
+  ['PISTE', 20.5, 8.4, 6],
+  ['BEER PONG', 9.5, 28.6, 40],
+  ['TOILETTES', 24.5, 22.4, 44],
+  ['CUISINE', 34.5, 22.4, 44],
+  ['TERRASSE', 40.5, 10.5, 50],
+  ['ESCALIER ↓', 1.2, 11.5, 46],
+  ['COIN FUMEUR', 55.5, 36.4, 40]
+];
+function drawSigns() {
+  ctx.font = '700 12px "Barlow Condensed",sans-serif';
+  ctx.textAlign = 'center';
+  for (const [t, x, y, z] of SIGNS) {
+    const [sx, sy] = iso(x, y, z);
+    if (offScreen(sx, sy, 90)) continue;
+    const w = ctx.measureText(t).width + 12;
+    ctx.fillStyle = 'rgba(15,20,35,.72)';
+    ctx.beginPath();
+    ctx.roundRect(sx - w / 2, sy - 11, w, 16, 4);
+    ctx.fill();
+    ctx.fillStyle = '#ffe9b0';
+    ctx.fillText(t, sx, sy + 1);
+  }
+}
 
 /** Dessine une image du jeu : sol, murs transparents, personnages, cônes, lumière */
 export function render(dt: number) {
@@ -101,7 +137,7 @@ export function render(dt: number) {
   /* cônes */
   if (ST.showCones)
     for (const e of ST.S.enemies) {
-      if (e.ko || e.f !== ST.view || (e.type === 'camera' && e.off) || !enemyVisible(e)) continue;
+      if (e.ko || e.guest || e.f !== ST.view || (e.type === 'camera' && e.off) || !enemyVisible(e)) continue;
       const pts = conePoly(e),
         o = iso(e.x, e.y, 12);
       const dg = e.calm
@@ -225,6 +261,13 @@ export function render(dt: number) {
     for (let i = 0; i < VWd; i++) {
       const c = vch(ST.view, i, j);
       if (c === '.' || c === ' ' || c === 'V' || c === 'X') continue;
+      if (PARTY) {
+        /* grande carte : on n'empile que les cases visibles à l'écran */
+        const sx = ((i - j) * 32 - cam.x) * ST.zoom + VW / 2,
+          sy = ((i + j) * 16 - cam.y) * ST.zoom + VH / 2;
+        if (sx < -80 * ST.zoom || sx > VW + 80 * ST.zoom || sy < -70 * ST.zoom || sy > VH + 90 * ST.zoom)
+          continue;
+      }
       D.push({ d: i + j + 1 + (c === '#' ? -0.2 : 0), fn: () => drawTile(ctx, ST.view, i, j, c) });
     }
   for (const e of ST.S.enemies) {
@@ -256,7 +299,14 @@ export function render(dt: number) {
         ctx.fillStyle = 'rgba(255,255,255,.55)';
         ctx.font = '600 10px "Barlow Condensed",sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(ROLE[e.type], fx, fy + 11);
+        ctx.fillText(e.guest ? guestLabel(e) : ROLE[e.type], fx, fy + 11);
+        if (e.guest && e.guest.drunk > 2) {
+          drawBar(ctx, fx, fy + 15, 22, e.guest.drunk / 100, '#c77dff');
+          if (e.guest.drunk >= 70) {
+            ctx.font = '14px sans-serif';
+            ctx.fillText('🥴', fx + 15, fy - 48);
+          }
+        }
         if (e.det > 0.02)
           drawBar(ctx, fx, fy - 62, 22, Math.min(1, e.det), e.det > 0.6 ? '#ff5d5d' : '#ffb347');
         if (e.state === 'chase') {
@@ -323,6 +373,16 @@ export function render(dt: number) {
           ctx.fillStyle = '#1a1020';
           ctx.font = '700 13px sans-serif';
           ctx.fillText('!', fx, fy - 55.5 + bb);
+        }
+        if (PARTY) {
+          drawBar(ctx, fx, fy + 19, 26, (c.drunk || 0) / 100, '#c77dff');
+          const ic = c.busy
+            ? ({ sleep: '💤', susp: '🚫', vomit: '🤢', roll: '🌿' } as Record<string, string>)[c.busy.k]
+            : '';
+          if (ic) {
+            ctx.font = '16px sans-serif';
+            ctx.fillText(ic, fx + 14, fy - 50);
+          }
         }
         if (c.busy && c.busy.max) {
           const col = c.busy.k === 'hack' ? (c.busy.slow ? '#ff8ad8' : '#4ee3f0') : '#ffd166';
@@ -427,6 +487,7 @@ export function render(dt: number) {
   }
   D.sort((a, b) => a.d - b.d);
   for (const o of D) o.fn();
+  if (PARTY) drawSigns();
   /* vents/X animés */
   for (const v of VENTS)
     if (v.f === ST.view) {
@@ -436,7 +497,7 @@ export function render(dt: number) {
       ctx.ellipse(fx, fy, 20, 10, 0, 0, 7);
       ctx.fill();
     }
-  if (ST.view === 0) {
+  if (!PARTY && ST.view === 0) {
     const [fx, fy] = iso(21.5, 12.5, 0);
     ctx.fillStyle = 'rgba(255,209,102,.9)';
     ctx.font = '700 13px "Barlow Condensed",sans-serif';
@@ -495,6 +556,7 @@ export function render(dt: number) {
   if (!dark)
     for (const l of LIGHTS[ST.view]) {
       const [sx, sy] = iso(l[0], l[1], 20);
+      if (offScreen(sx, sy, 260)) continue;
       lctx.globalAlpha = 0.9;
       lctx.drawImage(lightSpr, sx - 240, sy - 120, 480, 240);
     }
@@ -545,6 +607,7 @@ export function render(dt: number) {
     for (const l of LIGHTS[ST.view])
       if (l[2]) {
         const [sx, sy] = iso(l[0], l[1], 14);
+        if (offScreen(sx, sy, 180)) continue;
         ctx.globalAlpha = 0.22;
         ctx.fillStyle = l[2];
         ctx.save();
