@@ -72,7 +72,7 @@ export function render(dt: number) {
         }
       const k = j * W + i;
       WH[ST.view][k] = base;
-      WA[ST.view][k] = lerp(WA[ST.view][k], occl ? 0.4 : 1, clamp(dt * 10, 0, 1));
+      WA[ST.view][k] = lerp(WA[ST.view][k], occl ? 0.4 : 1, clamp(dt * 5, 0, 1));
     }
   /* chemin prévisualisé */
   if (sc && sc.f === ST.view && sc.path.length) {
