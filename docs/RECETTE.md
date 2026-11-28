@@ -95,6 +95,19 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 11.4 | Menu ☰ : Contraste élevé donne des panneaux noirs à bordure blanche et texte blanc |
 | 11.5 | Menu ☰ : Animations et flashs réduits supprime le flash de la photo, les lumières colorées du disco et les transitions ; ces trois réglages sont conservés au rechargement |
 
+## 12. Éditeur de niveau
+
+| N° | À vérifier |
+|---|---|
+| 12.1 | L'écran titre a un bouton « Éditeur de niveau » ; il liste les niveaux existants (aujourd'hui : la démo) |
+| 12.2 | On choisit un étage (RDC, R+1, R+2) puis un type de case, et on peint en touchant ou en glissant le doigt sur la grille |
+| 12.3 | Les portes, escaliers, gaines, PC, coffre et sortie ne se modifient pas, ni les bords de la carte |
+| 12.4 | L'outil Interrupteur ⚡ déplace l'interrupteur de l'étage affiché |
+| 12.5 | Sur le niveau de démo, Enregistrer refuse (niveau protégé) ; Nouvelle copie crée un niveau local modifiable, qui apparaît dans la liste |
+| 12.6 | Utiliser ce niveau charge la carte modifiée : au lancement, les murs et meubles posés sont bien là, aux 3 étages |
+| 12.7 | Commit sur GitHub, avec un jeton qui a le droit d'écrire sur le dépôt : un fichier src/levels/niveau-xxx.json apparaît dans le dépôt, puis dans la liste des niveaux de tout le monde après git pull et nouveau déploiement |
+| 12.8 | Copier le JSON met le niveau dans le presse-papiers |
+
 ## 8. Dialogues
 
 | N° | À vérifier |

@@ -1,0 +1,117 @@
+/** Fichier : Niveaux : liste des niveaux (démo intégrée et copies locales), chargement d'un niveau dans le jeu, export JSON */
+import demo from '../levels/demo.json';
+import { MAP } from './levelData';
+import { SWITCH } from './pcMenu';
+import { rebuildFloors, rebuildLights } from './renderFloors';
+import { H, W } from './utils';
+
+/** Un niveau : trois étages de 14 lignes de 24 caractères, et la position des interrupteurs */
+export interface LevelDef {
+  id: string;
+  name: string;
+  floors: string[][];
+  switches: { x: number; y: number }[];
+}
+
+const KEY = 'plansocial.levels',
+  SEL = 'plansocial.level';
+/** Niveaux livrés avec le jeu : tous les fichiers de src/levels, la démo en premier */
+const FILES = import.meta.glob('../levels/*.json', { eager: true, import: 'default' }) as Record<
+  string,
+  LevelDef
+>;
+export const BUILTIN: LevelDef[] = Object.values(FILES)
+  .filter(validLevel)
+  .sort((a, b) => (a.id === demo.id ? -1 : b.id === demo.id ? 1 : a.name.localeCompare(b.name)));
+/** Cases que l'éditeur ne modifie pas : leur position est liée au code (portes, escaliers, gaines, PC, coffre, sortie) */
+export const PROTECTED = new Set(['1', '2', '3', 'U', 'N', 'V', 'X', 'T', 'S']);
+
+/** Vérifie qu'un niveau a la bonne forme (3 étages, 14 lignes de 24 caractères) */
+export function validLevel(d: unknown): d is LevelDef {
+  const l = d as LevelDef;
+  return (
+    !!l &&
+    typeof l.id === 'string' &&
+    typeof l.name === 'string' &&
+    Array.isArray(l.floors) &&
+    l.floors.length === 3 &&
+    l.floors.every(
+      f => Array.isArray(f) && f.length === H && f.every(r => typeof r === 'string' && r.length === W)
+    ) &&
+    Array.isArray(l.switches) &&
+    l.switches.length === 3 &&
+    l.switches.every(s => typeof s.x === 'number' && typeof s.y === 'number')
+  );
+}
+
+/** Copies locales enregistrées dans le navigateur */
+export function localLevels(): LevelDef[] {
+  try {
+    const a = JSON.parse(localStorage.getItem(KEY) || '[]');
+    return Array.isArray(a) ? a.filter(validLevel) : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Tous les niveaux disponibles : intégrés puis copies locales */
+export function allLevels(): LevelDef[] {
+  return [...BUILTIN, ...localLevels()];
+}
+
+/** Enregistre ou remplace une copie locale (le niveau intégré n'est jamais écrasé) */
+export function saveLocalLevel(d: LevelDef) {
+  const rest = localLevels().filter(l => l.id !== d.id);
+  try {
+    localStorage.setItem(KEY, JSON.stringify([...rest, d]));
+  } catch {
+    /* stockage indisponible */
+  }
+}
+
+/** Copie profonde d'un niveau */
+export function cloneLevel(d: LevelDef): LevelDef {
+  return JSON.parse(JSON.stringify(d)) as LevelDef;
+}
+
+/** Charge un niveau dans le jeu : cartes, interrupteurs, sol et lumières */
+export function applyLevel(d: LevelDef) {
+  for (let f = 0; f < 3; f++)
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) MAP[f][y][x] = d.floors[f][y][x];
+  for (let f = 0; f < 3; f++) {
+    SWITCH[f].x = d.switches[f].x;
+    SWITCH[f].y = d.switches[f].y;
+  }
+  rebuildLights();
+  rebuildFloors();
+  try {
+    localStorage.setItem(SEL, d.id);
+  } catch {
+    /* stockage indisponible */
+  }
+}
+
+/** Identifiant du dernier niveau choisi */
+export function selectedLevelId(): string {
+  try {
+    return localStorage.getItem(SEL) || BUILTIN[0].id;
+  } catch {
+    return BUILTIN[0].id;
+  }
+}
+
+/** Charge au démarrage le dernier niveau choisi, s'il existe encore */
+export function applySelectedLevel() {
+  const d = allLevels().find(l => l.id === selectedLevelId());
+  if (d && d.id !== BUILTIN[0].id) applyLevel(d);
+}
+
+/** Niveau courant tel que dessiné dans la carte du jeu */
+export function currentLevel(name: string, id: string): LevelDef {
+  return {
+    id,
+    name,
+    floors: MAP.map(f => f.map(r => r.join(''))),
+    switches: SWITCH.map(s => ({ x: s.x, y: s.y }))
+  };
+}

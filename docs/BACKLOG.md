@@ -38,7 +38,9 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Mobile : portrait et paysage, boutons de 44 px, options rares derrière « ⋯ »
 - Musique d'ambiance adaptative (calme, tension, poursuite), volumes musique et effets
 
-### Fait récemment (1.18 à 1.23)
+### Fait récemment (1.18 à 1.24)
+- Éditeur de niveau : choix du niveau, peinture des cases des 3 étages, déplacement des interrupteurs, copies locales, commit GitHub
+- Les cartes sont dans des fichiers de données (src/levels/*.json) au lieu du code
 - Pouvoirs inutiles : 📸 Photo de groupe de Kévin (3 s) et 📨 Message misérable de Djibril (8 s, employés seulement)
 - Score de fin sur 1000 (temps, discrétion, équipe), note S à D, classement local des 5 meilleurs
 - Accessibilité : taille du texte, contraste élevé, animations et flashs réduits (menu ☰, mémorisés)
@@ -67,7 +69,7 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Installation comme application et mode hors connexion
 
 ### Qualité et livraison
-- TypeScript strict sans `any`, lint, 8 tests unitaires, 36 scénarios de bout en bout
+- TypeScript strict sans `any`, lint, 8 tests unitaires, 37 scénarios de bout en bout
 - Publication automatique sur GitHub Pages après vérifications
 - Documentation en ligne : MCO, architecture, conception, changelog
 - Releases GitHub à chaque tag de version, mises à jour automatiques des dépendances
@@ -84,7 +86,8 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Max : nettoie un rayon d'une case autour de lui quand il ne fait rien (en place)
 
 ### À faire ensuite
-- Mode éditeur de niveau : déplacer les interrupteurs et les objets sans toucher au code
+- Éditeur : modifier aussi les zones de sol, les escaliers, les portes, les gardes et leurs rondes, les points de départ
+- Éditeur : annuler et rétablir, remplir une zone, copier-coller
 - Donner un ordre de groupe : tous les personnages suivent celui qui est actif
 - Rendre le danger lisible sans la couleur (motif ou icône)
 - Navigation complète au clavier et libellés pour lecteur d'écran
@@ -92,6 +95,6 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Bouton « envoyer un retour » qui exporte l'état de la partie
 - Employés qui réagissent aux cris et objets qui tombent
 - Sprites et animations plus soignés
-- Sortir les cartes et les rondes dans des fichiers de données modifiables sans toucher au code
+- Sortir aussi les rondes, les zones et les escaliers dans les fichiers de niveau (les cartes y sont déjà)
 - Tests automatiques de chaque état de l'IA des gardes
 - Passer les tests de bout en bout en TypeScript pour un simple `npm test`

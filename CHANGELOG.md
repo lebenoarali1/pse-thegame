@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.24
+- Éditeur de niveau : sélection du niveau, peinture des 3 étages, interrupteurs, copies locales, export JSON, commit GitHub
+- Les cartes passent dans src/levels/demo.json (plus de code par étage)
+
 ## 1.23
 - Pouvoirs inutiles : 📸 Photo de groupe (Kévin) et 📨 Message misérable (Djibril)
 - Score de fin sur 1000 avec note et classement local des 5 meilleurs

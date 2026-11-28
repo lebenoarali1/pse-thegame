@@ -68,7 +68,7 @@ Règles :
 | Recharges et durées des pouvoirs | `game/powers.ts` (`c.cd.*`, durées `startBusy`) | clope 40 s, flux 26 s, flaque 20 s |
 | Pause café, gobelet, SMS | `game/noise.ts` | clope 60 s, nettoyage 10 s, SMS 45 s |
 | Menu de piratage (actions, durées) | `game/pcMenu.ts` (`PCACT`, `PCACT.t`) | 4 à 10 s, recharge 45 s par action |
-| Cartes des étages | `game/floorRdc.ts`, `floor1.ts`, `floor2.ts` | grille 24 x 14, légende dans `ARCHITECTURE.md` |
+| Cartes des étages | `src/levels/*.json` (éditeur : `game/editor.ts`) | grille 24 x 14, légende dans `ARCHITECTURE.md` |
 | Textes drôles et dialogues | `game/texts.ts` | |
 | Zones de sol, escaliers, fumoirs, café | `game/levelData.ts` | |
 

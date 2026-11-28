@@ -113,19 +113,25 @@ export function rebuildFloors() {
   for (let f = 0; f < 3; f++) buildFloor(f);
 }
 export const LIGHTS: [number, number, string | null][][] = [[], [], []];
-for (let f = 0; f < 3; f++)
-  for (let y = 1; y < H - 1; y++)
-    for (let x = 1; x < W - 1; x++) {
-      if (x % 4 !== 2 || y % 4 !== 2) continue;
-      const c = ch(f, x, y);
-      if (c === '#' || c === ' ') continue;
-      const z = zoneOf(f, x, y);
-      LIGHTS[f].push([
-        x + 0.5,
-        y + 0.5,
-        z === 'server' ? '#4ee3f0' : z === 'wood' ? '#ffb866' : z === 'lino' ? '#ffe2b0' : null
-      ]);
-    }
+/** Recalcule les points de lumière de chaque étage d'après la carte courante */
+export function rebuildLights() {
+  for (let f = 0; f < 3; f++) {
+    LIGHTS[f].length = 0;
+    for (let y = 1; y < H - 1; y++)
+      for (let x = 1; x < W - 1; x++) {
+        if (x % 4 !== 2 || y % 4 !== 2) continue;
+        const c = ch(f, x, y);
+        if (c === '#' || c === ' ') continue;
+        const z = zoneOf(f, x, y);
+        LIGHTS[f].push([
+          x + 0.5,
+          y + 0.5,
+          z === 'server' ? '#4ee3f0' : z === 'wood' ? '#ffb866' : z === 'lino' ? '#ffe2b0' : null
+        ]);
+      }
+  }
+}
+rebuildLights();
 export const lightSpr = (() => {
   const c = document.createElement('canvas');
   c.width = c.height = 256;

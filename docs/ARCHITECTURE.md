@@ -12,7 +12,7 @@ Le jeu est écrit en TypeScript, en vrais modules ES (`src/game/*.ts`), construi
 |---|---|
 | utils | helpers (clamp, iso, angles), dimensions de grille |
 | mapHelpers | outils de dessin de carte (room, hline, vline, put) |
-| floorRdc, floor1, floor2 | une fonction par étage : la carte en code (`#` mur, `.` sol, `1 2 3` portes niveaux 1 à 3, `U N` escaliers, `V` gaine, `X` ascenseur, `S` coffre, `T` terminal, `c r d p m b x` mobilier) |
+| levels, editor | niveaux (src/levels/*.json : 3 étages et interrupteurs) et éditeur de niveau ; la carte en données (`#` mur, `.` sol, `1 2 3` portes niveaux 1 à 3, `U N` escaliers, `V` gaine, `X` ascenseur, `S` coffre, `T` terminal, `c r d p m b x` mobilier) |
 | levelData | zones de sol, escaliers, gaines, fumoirs (`SMK`) |
 | pathing | A*, ligne de vue, cônes de vision |
 | castData | personnages (pouvoirs `ACT`, apparences `APP`, départs `makeChars`) et PNJ (`makeEnemies`) |
@@ -41,7 +41,7 @@ Le jeu est écrit en TypeScript, en vrais modules ES (`src/game/*.ts`), construi
 
 **Ajouter un pouvoir** : 1) une entrée dans `ACT` (castData.ts) avec `mode` (`auto`, `tile`, `enemy`, `hack`) ; 2) un `else if(k==='...')` dans `doAction` (36) ; 3) l'effet de fin de tâche dans `updateBusy` si le pouvoir dure ; 4) un scénario de test.
 
-**Ajouter un étage** : une fonction `buildFloorN` (fichier 1x), l'ajouter à `buildMaps` (14), zones `ZN`, escaliers `STAIRS`, `MAP`/`FLOORC` (boucles `for f<3` à passer à N+1 : chercher `f<3`).
+**Ajouter un étage** : une grille de plus dans le fichier de niveau (`src/levels/demo.json`), zones `ZN`, escaliers `STAIRS`, `MAP`/`FLOORC` (boucles `for f<3` à passer à N+1 : chercher `f<3`).
 
 **Modifier un réglage** : portées, durées et vitesses sont dans les données de PNJ et dans `doAction`. Le tableau des valeurs est dans `docs/GAME_DESIGN.md`.
 

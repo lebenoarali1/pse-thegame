@@ -58,6 +58,8 @@
   <button class="btn" id="bStart">Commencer</button>
   <button class="btn s" id="bResume" style="display:none">Reprendre la sauvegarde</button>
   <button class="btn s" id="bDiff"></button>
+  <button class="btn s" id="bEditor">Éditeur de niveau</button>
+  <div class="keys" id="edUsed" style="opacity:.8"></div>
   <div class="keys" id="ver" style="opacity:.6"></div>
 </div></div>
 
@@ -68,6 +70,18 @@
   <h2 id="swT">Interrupteur</h2>
   <button class="btn" id="swYes"></button>
   <button class="btn s" id="swNo">Annuler</button>
+</div></div>
+<div class="ov" id="edBox"><div class="box" id="edIn">
+  <h2>Éditeur de niveau</h2>
+  <div class="edrow"><select id="edLevel" aria-label="Niveau"></select><input id="edName" aria-label="Nom du niveau" maxlength="40"><button class="btn s" id="edDup">Nouvelle copie</button></div>
+  <div class="edrow" id="edFloors"></div>
+  <canvas id="edCv" width="672" height="392"></canvas>
+  <div class="edrow" id="edPal"></div>
+  <div id="edNote">Cases protégées : portes, escaliers, gaines, PC, coffre, sortie (liées au code). Bords de la carte fixes.</div>
+  <div class="edrow"><button class="btn s" id="edSave">Enregistrer</button><button class="btn" id="edUse">Utiliser ce niveau</button><button class="btn s" id="edExp">Copier le JSON</button></div>
+  <div class="edrow"><input id="edTok" type="password" placeholder="Jeton GitHub (écriture sur le dépôt)" autocomplete="off"><button class="btn s" id="edGit">Commit sur GitHub</button></div>
+  <div id="edMsg" aria-live="polite"></div>
+  <button class="btn s" id="edClose">Fermer</button>
 </div></div>
 <div class="ov" id="menuBox"><div class="box">
   <h2>Menu</h2>

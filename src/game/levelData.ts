@@ -1,14 +1,10 @@
 /** Fichier : Données du niveau : cartes des 3 étages, zones, escaliers, conduits, portes, interrupteurs et fonctions de lecture de la carte */
-import { buildFloor0 } from './floorRdc';
-import { buildFloor1 } from './floor1';
-import { buildFloor2 } from './floor2';
+import demo from '../levels/demo.json';
 import { H, W, wcell } from './utils';
 import type { Character } from './types';
 /* Données de niveau : zones, passages, fumoirs */
-export function buildMaps() {
-  return [buildFloor0(), buildFloor1(), buildFloor2()];
-}
-export const MAP = buildMaps();
+/** Cartes des trois étages, lues dans le niveau de démo (src/levels/demo.json) ; l'éditeur peut les remplacer */
+export const MAP: string[][][] = demo.floors.map(f => f.map(r => r.split('')));
 export const SOLID = new Set(['#', ' ', 'c', 'r', 'd', 'p', 'm', 'b', 'T', 'S', 'x']);
 export const TALL = new Set(['#', 'c', 'r']);
 export const ch = (f: number, x: number, y: number) =>

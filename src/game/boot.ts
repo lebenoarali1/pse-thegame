@@ -6,6 +6,8 @@ import { buildFloor } from './renderFloors';
 import { buildActs, mkUI, selectChar, updateUI } from './ui';
 import { $, iso } from './utils';
 import { fxTick } from './events';
+import { commitLevel } from './editor';
+import { allLevels, applyLevel, applySelectedLevel } from './levels';
 import { win } from './messages';
 import { update } from './logicLoop';
 import { trailerTick } from './trailer';
@@ -84,7 +86,11 @@ if ('serviceWorker' in navigator && location.protocol === 'https:')
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => undefined);
   });
+applySelectedLevel();
 window.__G = {
+  applyLevel,
+  allLevels,
+  commitLevel,
   win,
   rotateView,
   toWorld,
