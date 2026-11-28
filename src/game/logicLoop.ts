@@ -1,3 +1,4 @@
+/** Fichier : Boucle de logique du jeu : avance le temps, déclenche les événements et appelle la mise à jour des personnages et des ennemis */
 import { ST } from './store';
 import { EVENTS } from './events';
 import { TL, getE } from './state';

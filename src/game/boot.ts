@@ -1,3 +1,4 @@
+/** Fichier : Point d'entrée : écran de démarrage, lancement de la vidéo puis de la partie, boucle principale (logique, rendu, vidéo) et accès de test window.__G */
 import { ST } from './store';
 import { VH, VW, render, resize } from './renderLoop';
 import { KEYS, cam, getC, getE, newState, selC } from './state';

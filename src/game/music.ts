@@ -1,3 +1,4 @@
+/** Fichier : Musique procédurale (Web Audio) : basses, mélodie et rythme selon l'ambiance calme, tension, poursuite ou disco */
 import { ST } from './store';
 import { SET } from './settings';
 import { TL } from './state';

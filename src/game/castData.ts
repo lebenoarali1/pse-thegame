@@ -1,3 +1,4 @@
+/** Fichier : Données des personnages jouables et des ennemis : couleurs, apparences, pouvoirs (actions), positions de départ */
 import type { Action, Appearance, CharFactory, EnemyFactory } from './types';
 /* Personnages jouables : couleurs, pouvoirs (ACT), apparences, position de départ */
 export const CCOL: Record<string, string>={jordan:'#4fd1c5',marc:'#4c8dff',nadege:'#b57bff',kevin:'#ffa23a'};

@@ -1,3 +1,4 @@
+/** Fichier : Vidéo d'introduction en 3 parties (mail et SMS, présentation des personnages, faux gameplay) : montage, pauses, sous-titres, boutons Passer */
 import { ST } from './store';
 import { $, clamp, iso } from './utils';
 import { drawPerson } from './renderPeople';

@@ -1,3 +1,4 @@
+/** Fichier : Sauvegarde et chargement de la partie dans le navigateur (localStorage, versionnée) */
 // Sauvegarde persistante (localStorage) : une seule partie rapide, versionnée.
 const KEY = 'plansocial.save';
 /** À incrémenter si le format de GameState change de façon incompatible. */

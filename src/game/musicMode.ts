@@ -1,3 +1,4 @@
+/** Fichier : Choix de l'ambiance musicale selon la situation (logique pure, testée à part) */
 /** Intensité de la musique selon la situation (E7-6). Logique pure, testée à part. */
 export type Mode = 'calm' | 'tension' | 'chase' | 'disco';
 export interface Situation { chase: boolean; maxDet: number; alert: boolean; left: number }

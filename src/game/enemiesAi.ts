@@ -1,3 +1,4 @@
+/** Fichier : Intelligence des ennemis : patrouille, détection par cône de vision, pause, poursuite, caméras, danse, appel des gardes */
 import { ST } from './store';
 import { findPath, los } from './pathing';
 import { angDiff } from './utils';

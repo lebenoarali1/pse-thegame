@@ -1,3 +1,4 @@
+/** Fichier : Dessin des formes isométriques : cubes, murs, meubles, portes, escaliers et surbrillance des escaliers */
 import { ST } from './store';
 import { H, W, iso } from './utils';
 import { ch, isDoor } from './levelData';

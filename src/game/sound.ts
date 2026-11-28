@@ -1,3 +1,4 @@
+/** Fichier : Effets sonores courts générés en Web Audio (fonction snd) */
 import { ST } from './store';
 import { SET } from './settings';
 /* sons */

@@ -1,3 +1,4 @@
+/** Fichier : Messages à l'écran : bulles de parole, toasts, indices, écrans de victoire et d'échec */
 import { ST } from './store';
 import { $ } from './utils';
 import { snd } from './sound';

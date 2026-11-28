@@ -1,3 +1,4 @@
+/** Fichier : Plan du rez-de-chaussée : accueil, hall, portillon, ascenseur de service */
 import { hline, mk, put, room, vline } from './mapHelpers';
 /* RDC : accueil, hall, portillon bleu, ascenseur de service */
 export function buildFloor0(){

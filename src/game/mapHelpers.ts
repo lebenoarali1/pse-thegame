@@ -1,3 +1,4 @@
+/** Fichier : Outils de construction de cartes : grille vide, pièces, lignes de murs, objets posés */
 import { H, W } from './utils';
 export function mk(){const g=[];for(let y=0;y<H;y++)g.push(new Array(W).fill(' '));return g}
 export function rect(g: string[][],x0: number,y0: number,x1: number,y1: number,c: string){for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)g[y][x]=c}

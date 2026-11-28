@@ -1,3 +1,4 @@
+/** Fichier : Entrées du joueur : clics et touches, sélection, ordres de déplacement, boutons (menu, debug, god), zoom et caméra libre */
 import { ST } from './store';
 import { VH, VW, cv } from './renderLoop';
 import { DOORS, KEYS, TERMS, cam, selC } from './state';

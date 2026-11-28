@@ -1,3 +1,4 @@
+/** Fichier : Plan de l'étage 1 : open space, serveur, salle de réunion, toilettes */
 import { hline, mk, put, room, vline } from './mapHelpers';
 /* Étage 1 : open space, serveur, salle de réunion (Djibril), toilettes (Max) */
 export function buildFloor1(){

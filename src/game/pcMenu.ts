@@ -1,3 +1,4 @@
+/** Fichier : Menu des ordinateurs : piratage de caméras, lumières, portes, interrupteurs, avec confirmation et durées */
 import { ST } from './store';
 import { DOORS, getC, getE } from './state';
 import { CAFE } from './levelData';

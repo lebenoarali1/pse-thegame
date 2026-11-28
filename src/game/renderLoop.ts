@@ -1,3 +1,4 @@
+/** Fichier : Boucle de rendu : caméra, murs transparents, cônes de vision, tri en profondeur, éclairage, disco et interface visuelle */
 import { ST } from './store';
 import { $, H, OFFX, OFFY, W, clamp, iso, lerp } from './utils';
 import { TERMS, cam, selC } from './state';

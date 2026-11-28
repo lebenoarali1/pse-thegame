@@ -1,3 +1,4 @@
+/** Fichier : Visibilité : quels ennemis le joueur peut voir selon la ligne de vue de son équipe */
 import { ST } from './store';
 import { los } from './pathing';
 import type { Enemy } from './types';

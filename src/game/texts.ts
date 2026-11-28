@@ -1,3 +1,4 @@
+/** Fichier : Textes du jeu : dialogues, bandeaux de la vidéo, répliques des personnages et des ennemis */
 import { ST } from './store';
 import type { DlgStep, Point } from './types';
 /* Textes du jeu : humour, dialogues, bavardages. Modifiable sans toucher aux règles */

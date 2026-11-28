@@ -1,3 +1,4 @@
+/** Fichier : Réglages du joueur (niveaux de difficulté, options) mémorisés dans le navigateur */
 import { setTL } from './state';
 
 /** Tableau unique des réglages de difficulté (E1-3). Le niveau choisi est mémorisé dans le navigateur (E5-4). */

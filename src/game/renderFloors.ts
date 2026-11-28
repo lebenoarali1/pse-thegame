@@ -1,3 +1,4 @@
+/** Fichier : Rendu du sol de chaque étage mis en cache (zones, textures) et positions des lumières */
 import { H, OFFX, OFFY, W, iso } from './utils';
 import { STY, ch, zoneOf } from './levelData';
 /* rendu : floors pré-rendus */

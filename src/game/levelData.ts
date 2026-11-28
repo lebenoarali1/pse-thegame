@@ -1,3 +1,4 @@
+/** Fichier : Données du niveau : cartes des 3 étages, zones, escaliers, conduits, portes, interrupteurs et fonctions de lecture de la carte */
 import { buildFloor0 } from './floorRdc';
 import { buildFloor1 } from './floor1';
 import { buildFloor2 } from './floor2';

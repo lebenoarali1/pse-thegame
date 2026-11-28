@@ -1,3 +1,4 @@
+/** Fichier : Dessin des personnages et des ennemis : corps, bras, accessoires (gobelet, cigarette, téléphone, balai), danse */
 import { ST } from './store';
 import { APP } from './castData';
 import { clamp, iso } from './utils';

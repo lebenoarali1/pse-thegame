@@ -1,3 +1,4 @@
+/** Fichier : Pouvoirs et actions des personnages : gobelet, cigarette, baratin, disco, assommer, déguisement, etc. */
 import { ST } from './store';
 import { say, toast } from './messages';
 import { findPath, los, passable } from './pathing';

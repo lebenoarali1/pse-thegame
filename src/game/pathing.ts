@@ -1,3 +1,4 @@
+/** Fichier : Recherche de chemin (A*), cases franchissables et ligne de vue */
 import { ST } from './store';
 import { H, W } from './utils';
 import { MAP, SOLID, ch, isDoor } from './levelData';

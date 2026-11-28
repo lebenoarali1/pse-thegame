@@ -1,3 +1,4 @@
+/** Fichier : Événements scénarisés de la partie (chronologie TL) et effets visuels périodiques (fumée, particules) */
 import { ST } from './store';
 import { TL, getC, getE } from './state';
 import { toast } from './messages';

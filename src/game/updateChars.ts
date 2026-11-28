@@ -1,3 +1,4 @@
+/** Fichier : Mise à jour des personnages joueurs : déplacement, ordres, portes, escaliers, actions en cours */
 import { ST } from './store';
 import { $, rnd } from './utils';
 import { DOORS, KEYS, TERMS, cam, getE } from './state';

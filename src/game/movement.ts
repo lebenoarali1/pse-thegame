@@ -1,3 +1,4 @@
+/** Fichier : Règles de déplacement : pas d'une entité, collisions, ouverture et fermeture des portes selon les accès */
 import { ST } from './store';
 import { ch, isDoor } from './levelData';
 import { say } from './messages';

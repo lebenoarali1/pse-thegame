@@ -1,3 +1,4 @@
+/** Fichier : Plan de l'étage 2 : direction, bureau du DG, coffre */
 import { hline, mk, put, room, vline } from './mapHelpers';
 /* Étage 2 : direction, bureau du DG, coffre */
 export function buildFloor2(){

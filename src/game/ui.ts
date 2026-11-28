@@ -1,3 +1,4 @@
+/** Fichier : Interface : barre des personnages, boutons d'actions, course, mise à jour de l'écran, objectifs */
 import { ST } from './store';
 import { $, iso } from './utils';
 import { ACT, CCOL } from './castData';

@@ -1,3 +1,4 @@
+/** Fichier : Réactions des ennemis aux événements : bruit entendu, pauses café et cigarette, SMS d'alerte vers le serveur */
 import { ST } from './store';
 import { passable } from './pathing';
 import { CAFE, SMK } from './levelData';

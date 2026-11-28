@@ -1,3 +1,4 @@
+/** Fichier : Vidéo 3 : mise en scène du faux gameplay sur 4 niveaux imaginaires (salle serveur, garage, toit terrasse, archives) avec le vrai moteur d'affichage */
 import { ST } from './store';
 import { cam, getC, newState, selC } from './state';
 import { mkUI, buildActs } from './ui';

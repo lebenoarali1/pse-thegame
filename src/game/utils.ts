@@ -1,3 +1,4 @@
+/** Fichier : Utilitaires : projection isométrique, bornes, interpolation, accès au DOM, constantes de la grille */
 /* utilitaires */
 /** Élément du DOM par id (typé large : le HTML du jeu est statique). */
 export type El = HTMLElement & HTMLInputElement & HTMLCanvasElement;

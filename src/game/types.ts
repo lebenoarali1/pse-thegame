@@ -1,3 +1,4 @@
+/** Fichier : Modèle de données TypeScript du jeu : personnages, ennemis, état, vidéo, actions */
 // Modèle de données du jeu. Les champs ajoutés dynamiquement par les mécaniques restent accessibles via l'index.
 
 export type CharId = 'kevin' | 'nadege' | 'marc' | 'jordan';

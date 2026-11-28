@@ -1,3 +1,4 @@
+/** Fichier : Fenêtre de dialogue à choix : recrutement et scènes d'introduction, boutons de réponse et retour arrière */
 import { ST } from './store';
 import { $ } from './utils';
 import { WHO } from './castData';

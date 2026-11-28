@@ -1,3 +1,4 @@
+/** Fichier : Création et accès à l'état de partie : nouveau jeu, personnages, ennemis, caméra, sélection */
 import { ST } from './store';
 import type { Character, Enemy, GameState } from './types';
 import { makeChars, makeEnemies } from './castData';
