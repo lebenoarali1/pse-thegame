@@ -180,12 +180,12 @@ export function partyMap(): MapDef {
   syncObjects(m);
   return m;
 }
-/** Les dix cartes de bureaux livrées (identifiants « livre-... ») sont derrière un code : le menu « Choix du niveau » les débloque pour la session */
-export const CARTES_KEY = 'plansocial.unlock.cartes';
-export const CARTES_CODE = '1234';
+/** Le menu Administration (choix du niveau, éditeur de cartes) est derrière un code ; une fois saisi, il reste ouvert pour la session et débloque les dix cartes de bureaux livrées (identifiants « livre-... ») */
+export const ADMIN_KEY = 'plansocial.unlock.admin';
+export const ADMIN_CODE = '1234';
 export const cartesUnlocked = (): boolean => {
   try {
-    return sessionStorage.getItem(CARTES_KEY) === '1';
+    return sessionStorage.getItem(ADMIN_KEY) === '1';
   } catch {
     return false;
   }

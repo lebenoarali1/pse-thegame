@@ -15,7 +15,7 @@ async def main():
         async def type_(code):
             for d in code:
                 await g.ev(f"document.querySelector('#cdPad button[data-k=\"{d}\"]').click()")
-        await type_('1234')
+        await type_('0000')
         assert 'incorrect' in await g.ev("document.getElementById('cdP').textContent"), 'code faux refusé'
         assert await g.ev("sessionStorage.getItem('plansocial.party')") is None
         # code juste : la page se recharge avec la grille de l'étage 14

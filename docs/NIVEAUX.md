@@ -49,7 +49,7 @@ Statut : jouable (versions 0.x à 1.29)
 17h45, vendredi. À 18h, la direction annonce un plan social et les quatre collègues sont sur la liste. Dans le coffre du DG Vasseur, au deuxième étage, il y a de quoi lui faire très mal et donc de quoi garder leurs postes. Il faut récupérer la clé, puis sortir tous ensemble par l'ascenseur de service avant la réunion.
 
 ### Déclenchement
-- Bouton Commencer de l'écran titre, ou Choix du niveau puis Démo
+- Bouton Commencer de l'écran titre, ou Administration (code 1234), Choix du niveau puis Démo
 - Vidéo d'introduction (passable), puis dialogue d'intro entre Nadia et Kévin
 - Le dialogue pose une question à Kévin sur son âge (secret, 7 ans ou 77 ans) : ce choix ne change que les répliques
 - Difficulté réglable avant le départ : Stagiaire (720 s, gardes plus distraits), Cadre (600 s, référence), Directeur (480 s, gardes plus vigilants)
@@ -148,7 +148,7 @@ Statut : jouable (version 1.28 et suivantes)
 Étage 14, l'avant-dernier. Sam, collègue adoré, fête son départ. Les managers sont là, la porte du dernier étage est sur la terrasse, verrouillée par une chaîne de validation : faire boire les managers, gagner le tournoi de beer pong, rouler un pétard sans se faire mettre à pied, et rejoindre tout le monde sur la terrasse. Une soirée de bureau, avec des chips.
 
 ### Déclenchement
-- Choix du niveau, Étage 14, puis saisie du code **0504**
+- Administration (code 1234), Choix du niveau, Étage 14, puis saisie du code **0504**
 - La page se recharge avec une grille de 60 x 40 cases (mémorisée pour la session) et le niveau démarre sur une courte scène d'introduction
 - Pas de vidéo ni de limite de temps : le niveau se joue par actes
 

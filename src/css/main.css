@@ -64,6 +64,7 @@ body.party #fl,body.party #bEditor,body.party #bResume{display:none!important}
 #ban{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 150px);transform:translateX(-50%);padding:6px 14px;border-radius:20px;background:var(--or);color:#1a1020;font-weight:700;font-size:15px;display:none;white-space:nowrap}
 .ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,rgba(25,30,55,.82),rgba(5,7,14,.96));z-index:5;padding:14px;overflow:auto}
 .ov.show{display:flex}
+#admBox{background:#05070e}
 #vid{position:fixed;left:0;top:0;width:100%;height:100%;height:100dvh;z-index:20;background:#000;display:none;overflow:hidden}#vid.show{display:block}#vc{width:100%;height:100%;display:block}
 #vSkip{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:8px 14px;font:600 14px Arial;cursor:pointer}
 #vGo{position:absolute;left:50%;bottom:max(5%,env(safe-area-inset-bottom));transform:translateX(-50%);display:none;background:#ff8a3d;color:#1a1020;border:0;border-radius:10px;padding:14px 34px;font:800 18px Arial;cursor:pointer}

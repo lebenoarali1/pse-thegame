@@ -1,6 +1,6 @@
 /** Fichier : Choix du niveau : liste des niveaux (démo et 20 niveaux à venir), puis écran de paramètres (difficulté, fond de carte) avant de commencer */
 import { $, PARTY } from './utils';
-import { CARTES_KEY, shippedMaps } from './mapTemplates';
+import { ADMIN_CODE, ADMIN_KEY, shippedMaps } from './mapTemplates';
 import { PLAY_ID, savePlayCopy } from './maps';
 import { tooBig } from './customLevel';
 import { STAGES, applyLevel, mapsFor, selectStage, selectedLevelId, selectedStageId } from './levels';
@@ -106,14 +106,8 @@ function playShipped(id: string) {
   location.hash = '#novid';
   location.reload();
 }
-/** Écran des cartes de bureaux (après le code) : cinq plans, chacun sans puis avec PNJ */
+/** Écran des cartes de bureaux : cinq plans, chacun sans puis avec PNJ */
 function showMaps() {
-  try {
-    sessionStorage.setItem(UNLOCK + 'cartes', '1');
-    sessionStorage.setItem(CARTES_KEY, '1');
-  } catch {
-    /* stockage indisponible */
-  }
   $('lvT').textContent = 'Cartes de bureaux';
   $('lvSet').style.display = 'none';
   $('lvList').style.display = '';
@@ -142,11 +136,7 @@ function showList() {
     b.title = s.playable ? s.name : 'Bientôt disponible';
     b.dataset.stage = s.id;
     b.onclick = () =>
-      s.id === 'cartes'
-        ? enterCoded(s.id, s.code as string, showMaps)
-        : s.code
-          ? enterCoded(s.id, s.code)
-          : showSettings(s.id);
+      s.id === 'cartes' ? showMaps() : s.code ? enterCoded(s.id, s.code) : showSettings(s.id);
     $('lvList').appendChild(b);
   }
 }
@@ -171,6 +161,17 @@ function showSettings(id: string) {
   const cur = selectedLevelId();
   el.value = mapsFor(id).some(m => m.id === cur) ? cur : mapsFor(id)[0].id;
 }
+/** Menu Administration : code 1234 (retenu pour la session), puis choix du niveau et éditeur de cartes */
+function openAdmin() {
+  try {
+    sessionStorage.setItem(ADMIN_KEY, '1');
+  } catch {
+    /* stockage indisponible */
+  }
+  $('admBox').classList.add('show');
+}
+$('bAdmin').onclick = () => enterCoded('admin', ADMIN_CODE, openAdmin);
+$('admBack').onclick = () => $('admBox').classList.remove('show');
 $('bLevels').onclick = () => {
   $('lvBox').classList.add('show');
   showList();
@@ -200,6 +201,7 @@ $('lvGo').onclick = () => {
   if (m) applyLevel(m);
   showChoice();
   $('lvBox').classList.remove('show');
+  $('admBox').classList.remove('show');
   $('bStart').click();
 };
 showChoice();

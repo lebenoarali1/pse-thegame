@@ -1,8 +1,13 @@
 # Changelog
 
+## 1.40
+- Menu « 🔑 Administration » sur l'écran titre, protégé par le code 1234 (retenu pour la session) ; « Choix du niveau » et « Éditeur de cartes » en sont des sous-menus, le retour d'un sous-menu ramène à l'Administration
+- Les cartes de bureaux n'ont plus de second code : l'Administration les débloque (liste des niveaux et bibliothèque de l'éditeur) ; le code 0504 de l'étage 14 reste demandé
+- Sur une carte jouée, le bouton « Quitter cette carte » reste sur l'écran titre ; il ne partage plus la place de « Choix du niveau »
+
 ## 1.39
 - Dix cartes de bureaux livrées, inspirées de plans d'étages : cinq plans (petit plateau avec terrasse, plateau parquet en trapèze, grand plateau ouvert avec atrium, rez-de-chaussée du siège, siège sur deux étages avec escalier et gaine), chacun sans puis avec PNJ (vigiles, manager, DRH, assistante, employés, caméras)
-- Menu « Choix du niveau » : « Cartes de bureaux (10 plans) » protégé par le code 1234 ; une fois le code saisi, les dix cartes se jouent d'un toucher et apparaissent aussi dans la bibliothèque de l'éditeur (modèles livrés, à dupliquer pour les modifier)
+- Menu « Choix du niveau » : « Cartes de bureaux (10 plans) » (le code 1234 est devenu celui du menu Administration en 1.40) ; une fois le code saisi, les dix cartes se jouent d'un toucher et apparaissent aussi dans la bibliothèque de l'éditeur (modèles livrés, à dupliquer pour les modifier)
 - Moquette en neuf couleurs au choix (bleue, grise, rouge, verte, orange, violette, beige, turquoise, jaune) ; la terrasse et la pelouse existaient déjà dans les matières
 - Six nouveaux éléments de case : cloison vitrée (solide, on voit à travers), table de réunion (les cases voisines se raccordent), fontaine à eau, armoire, canapé, pouf
 - Cartes jouées : étiquette « SORTIE ⬆ » sur la sortie, défaite de Kévin sans la fin de la démo (l'équipe continue sans lui)

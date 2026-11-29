@@ -72,11 +72,11 @@ async def main():
 
         # 4. retour à la démo
         await g.ev("document.getElementById('end').classList.remove('show')")
-        await g.ev("document.getElementById('bLevels').click()")
+        await g.ev("document.getElementById('bQuit').click()")
         await g.pg.wait_for_function("!document.body.classList.contains('custom')", timeout=15000)
         await wait(400)
         assert await g.ev("sessionStorage.getItem('plansocial.custom')") is None
-        assert 'Choix du niveau' in await g.ev("document.getElementById('bLevels').textContent")
+        assert await g.ev("document.getElementById('bQuit').offsetParent===null"), 'bouton Quitter caché hors carte'
         await g.pg.click('#bStart')
         await g.ev("__G.paused=true")
         assert await g.ev("__G.S.enemies.length") >= 10, 'démo rechargée'

@@ -1,4 +1,4 @@
-# Recette 2 (version 1.39)
+# Recette 2 (version 1.40)
 
 Pour chaque ligne, touchez le bouton de la colonne Résultat : — (non testé), puis Oui, puis Non. Ajoutez un commentaire si besoin. Tout est mémorisé dans ce navigateur. Les boutons « Copier » en bas donnent un texte à me coller. Les résultats de la recette 1 sont conservés dans la page [Résultats recette](recette-resultats.html).
 
@@ -99,7 +99,7 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 
 | N° | À vérifier |
 |---|---|
-| 12.1 | L'écran titre a un bouton « Éditeur de cartes » qui ouvre l'éditeur plein écran (section 20) |
+| 12.1 | L'écran titre a un bouton « 🔑 Administration » ; après le code 1234, le sous-menu « Éditeur de cartes » ouvre l'éditeur plein écran (section 20) |
 | 12.2 | Commit sur GitHub, avec un jeton qui a le droit d'écrire sur le dépôt : un fichier src/maps/xxx.json apparaît dans le dépôt, puis dans les modèles livrés de tout le monde après `git pull` et déploiement |
 | 12.3 | « Copier le JSON » met la carte dans le presse-papiers |
 
@@ -127,7 +127,7 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 
 | N° | À vérifier |
 |---|---|
-| 15.1 | L'écran titre a un bouton « Choix du niveau » ; il affiche la démo (le parking) puis 20 niveaux : 4 sous-sols (-4 à -1), le rez-de-chaussée et 15 étages |
+| 15.1 | Le menu Administration (code 1234, section 26) a un sous-menu « Choix du niveau » ; il affiche la démo (le parking) puis 20 niveaux : 4 sous-sols (-4 à -1), le rez-de-chaussée et 15 étages |
 | 15.2 | Seule la démo est active ; les 20 autres sont grisés avec 🔒 et ne s'ouvrent pas |
 | 15.3 | Toucher la démo ouvre l'écran de paramètres : difficulté (un appui change de niveau de difficulté) et fond de carte (liste déroulante : la carte livrée et les copies de l'éditeur rattachées à ce niveau) |
 | 15.4 | « Commencer ce niveau » lance la partie avec la difficulté et le fond de carte choisis ; l'écran titre rappelle « Niveau : ... · carte : ... » |
@@ -138,7 +138,7 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | N° | À vérifier |
 |---|---|
 | 16.1 | Choix du niveau : « 🔑 Étage 14 : le pot de départ de Sam » est actif ; le toucher ouvre un pavé numérique |
-| 16.2 | Un code faux (1234) affiche « Code incorrect » ; le code 0504 recharge la page sur l'étage 14 ; le code n'est plus redemandé dans la même session |
+| 16.2 | Un code faux (0000) affiche « Code incorrect » ; le code 0504 recharge la page sur l'étage 14 ; le code n'est plus redemandé dans la même session |
 | 16.3 | L'écran titre annonce l'étage 14 ; « Choix du niveau » puis la démo et « Commencer ce niveau » ramènent à la démo |
 | 16.4 | Les quatre héros sont réunis dans la grande salle (60 x 40 cases) ; le bandeau affiche « Acte 1 » et la chaîne Managers, Tournoi, Pétard, Terrasse |
 | 16.5 | Les 25 invités circulent autour de leur coin (bar, piste, cuisine, bureaux, terrasse) ; les managers portent la mention « Manager » |
@@ -214,7 +214,7 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 
 | N° | À vérifier |
 |---|---|
-| 20.1 | L'écran titre propose « Éditeur de cartes » ; l'éditeur s'ouvre plein écran avec le modèle « Démo : le parking » et un bandeau « Modèle livré : toute modification crée votre copie » |
+| 20.1 | Le menu Administration propose « Éditeur de cartes » ; l'éditeur s'ouvre plein écran avec le modèle « Démo : le parking » et un bandeau « Modèle livré : toute modification crée votre copie » |
 | 20.2 | Première modification d'un modèle : une copie « Copie de ... » est créée et enregistrée, le modèle reste intact ; le bandeau disparaît |
 | 20.3 | 📚 Cartes : liste « Mes cartes » (ouvrir, ⧉ dupliquer) et « Modèles livrés » (démo, pot de départ 60 x 40, ⧉ Copie) ; les anciens niveaux créés avec l'ancien éditeur y figurent une seule fois |
 | 20.4 | ➕ Nouvelle carte : nom, taille libre de 8 à 100 cases en largeur et en hauteur, 1 à 5 étages, pourtour muré en option, quatre tailles prédéfinies (24 x 14, 40 x 30, 60 x 40, 100 x 100) ; les valeurs hors limites sont ramenées dans la plage |
@@ -315,12 +315,12 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 
 | N° | À vérifier |
 |---|---|
-| 26.1 | Choix du niveau : « 🔑 Cartes de bureaux (10 plans) » demande un code à 4 chiffres ; un mauvais code est refusé, 1234 ouvre la liste des dix cartes (le code n'est plus redemandé dans la session) |
-| 26.2 | La liste donne cinq plans du plus petit au plus grand, chacun sans PNJ puis avec PNJ, avec la taille et le nombre d'étages ; un toucher lance la carte, ← revient à la liste des niveaux |
+| 26.1 | L'écran titre n'a plus que « 🔑 Administration » (plus de boutons Choix du niveau ni Éditeur de cartes) ; il demande un code à 4 chiffres, un mauvais code est refusé, 1234 ouvre le menu avec « Choix du niveau » et « Éditeur de cartes » (le code n'est plus redemandé dans la session) ; « Retour » ferme le menu, et la fermeture d'un sous-menu ramène à l'Administration |
+| 26.2 | Choix du niveau, « Cartes de bureaux (10 plans) » (sans second code) : la liste donne cinq plans du plus petit au plus grand, chacun sans PNJ puis avec PNJ, avec la taille et le nombre d'étages ; un toucher lance la carte, ← revient à la liste des niveaux |
 | 26.3 | Sans PNJ : aucun garde ni caméra, on peut explorer à son rythme jusqu'à la sortie ⬆ ; avec PNJ : vigiles en ronde, manager, employés à leur poste, DRH et assistante, caméras |
 | 26.4 | Aucun PNJ ne voit les héros à l'instant du départ (quelques secondes pour s'organiser) ; les pauses café et cigarette envoient certains employés à la cafétéria ou au coin fumeur |
 | 26.5 | « Siège sur deux étages » : départ à l'étage sur la terrasse, escalier central, gaine entre la salle de réunion et le bureau du DG, sortie au rez-de-chaussée dans l'accueil |
-| 26.6 | Une fois le code saisi, les cartes apparaissent aussi dans l'éditeur (📚 Cartes, modèles livrés) ; elles se dupliquent pour être modifiées ; sans le code elles n'y sont pas |
+| 26.6 | Une fois le code de l'Administration saisi, les cartes apparaissent aussi dans l'éditeur (📚 Cartes, modèles livrés) ; elles se dupliquent pour être modifiées |
 | 26.7 | Matières de sol : neuf moquettes de couleurs (bleue, grise, rouge, verte, orange, violette, beige, turquoise, jaune), terrasse et pelouse ; une pastille de couleur accompagne chaque matière |
 | 26.8 | Nouveaux éléments de la palette : cloison vitrée (on voit à travers, on ne passe pas), table de réunion (des cases voisines forment une longue table), fontaine à eau, armoire, canapé, pouf ; ils s'affichent dans l'éditeur, l'aperçu isométrique et le jeu |
 | 26.9 | Kévin repéré sur une carte livrée : il est écarté mais la partie continue avec les autres héros (pas de message sur le coffre du DG) |

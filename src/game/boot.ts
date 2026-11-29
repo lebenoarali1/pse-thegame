@@ -46,8 +46,8 @@ if (CMAP) {
   $('intro').querySelector('.sub')!.textContent = "Carte de l'éditeur";
   $('bResume').style.display = 'none';
   $('edUsed').textContent = 'Carte : ' + CMAP.name + ' · ' + CMAP.w + ' × ' + CMAP.h;
-  $('bLevels').textContent = '↩ Quitter cette carte (retour à la démo)';
-  $('bLevels').onclick = () => {
+  $('bQuit').style.display = '';
+  $('bQuit').onclick = () => {
     try {
       sessionStorage.removeItem('plansocial.custom');
     } catch {

@@ -1,4 +1,4 @@
-"""Cartes de bureaux livrées : menu protégé par le code 1234, dix cartes jouables (sans et avec PNJ), victoire à la sortie, cartes visibles dans l'éditeur une fois le code saisi."""
+"""Cartes de bureaux livrées : menu Administration protégé par le code 1234 (choix du niveau et éditeur en sous-menus), dix cartes jouables (sans et avec PNJ), victoire à la sortie, cartes visibles dans l'éditeur une fois le code saisi."""
 import sys, json; sys.path.insert(0,'tests')
 from lib import G
 async def main():
@@ -13,15 +13,22 @@ async def main():
         await click('edLibBtn')
         assert 'Plateau parquet' not in await g.ev("document.getElementById('edPanel').textContent"), 'cartes cachées sans le code'
         await click('edPanelClose'); await click('edClose')
-        # menu protégé
-        await click('bLevels')
-        btn = "document.querySelector('#lvList button[data-stage=cartes]')"
-        assert '🔑' in await g.ev(btn + ".textContent"), 'clé : accès protégé'
-        await g.ev(btn + ".click()")
+        # menu Administration protégé : les deux sous-menus n'apparaissent qu'après le code
+        assert await g.ev("document.getElementById('bLevels').offsetParent===null && document.getElementById('bEditor').offsetParent===null"), 'sous-menus cachés'
+        assert '🔑' in await g.ev("document.getElementById('bAdmin').textContent"), 'clé : accès protégé'
+        await click('bAdmin')
         assert await g.ev("document.getElementById('codeBox').classList.contains('show')"), 'pavé de code'
         await type_('0000')
         assert 'incorrect' in await g.ev("document.getElementById('cdP').textContent"), 'code faux refusé'
+        assert not await g.ev("document.getElementById('admBox').classList.contains('show')"), 'menu fermé après un code faux'
         await type_('1234')
+        assert await g.ev("document.getElementById('admBox').classList.contains('show')"), 'menu Administration ouvert'
+        assert await g.ev("document.getElementById('bLevels').offsetParent!==null && document.getElementById('bEditor').offsetParent!==null"), 'choix du niveau et éditeur en sous-menus'
+        await click('bLevels')
+        btn = "document.querySelector('#lvList button[data-stage=cartes]')"
+        assert '🔑' not in await g.ev(btn + ".textContent"), 'pas de second code'
+        await g.ev(btn + ".click()")
+        assert not await g.ev("document.getElementById('codeBox').classList.contains('show')"), 'pas de second code'
         n = await g.ev("document.querySelectorAll('#lvList button[data-map]').length")
         assert n == 10, ('dix cartes', n)
         names = await g.ev("[...document.querySelectorAll('#lvList button[data-map]')].map(b=>b.textContent)")
@@ -30,8 +37,10 @@ async def main():
         await click('lvBack')
         assert await g.ev("document.getElementById('lvT').textContent") == 'Choix du niveau', 'retour à la liste'
         await click('lvBack')
+        assert await g.ev("document.getElementById('admBox').classList.contains('show')"), 'retour au menu Administration'
         # les cartes sont dans l'éditeur une fois le code saisi
-        await g.ed_open()
+        await click('bEditor')
+        await g.pg.wait_for_timeout(250)
         await click('edLibBtn')
         assert 'Plateau parquet' in await g.ev("document.getElementById('edPanel').textContent"), 'cartes visibles après le code'
         await click('edPanelClose'); await click('edClose')
@@ -40,7 +49,7 @@ async def main():
             """Lance la i-ème carte du menu (le code est retenu pour la session)"""
             if await g.ev("document.body.classList.contains('custom')"):
                 async with g.pg.expect_navigation():
-                    await click('bLevels')
+                    await click('bQuit')
                 await g.pg.wait_for_function("!document.body.classList.contains('custom')", timeout=15000)
                 await wait(300)
             await click('bLevels')
