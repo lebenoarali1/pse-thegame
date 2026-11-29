@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.41
+- Lint à zéro avertissement et bloquant (`--max-warnings 0`) : imports, paramètres et échappements inutiles retirés
+- Affichage : le sol, les cônes de vision et les cases ne sont plus dessinés hors de l'écran sur les cartes jouées
+- Mobile : les messages s'affichent sous le panneau d'objectif, même quand son texte est long
+- Nouvelle page de documentation « Analyse du jeu » (constats et feuille de route vers la 2.0)
+
 ## 1.40
 - Menu « 🔑 Administration » sur l'écran titre, protégé par le code 1234 (retenu pour la session) ; « Choix du niveau » et « Éditeur de cartes » en sont des sous-menus, le retour d'un sous-menu ramène à l'Administration
 - Les cartes de bureaux n'ont plus de second code : l'Administration les débloque (liste des niveaux et bibliothèque de l'éditeur) ; le code 0504 de l'étage 14 reste demandé

@@ -2,7 +2,6 @@
 import { ST } from './store';
 import { NF, W, isoV, vdim, wcell } from './utils';
 import { vch, isDoor } from './levelData';
-import type { Character } from './types';
 /* rendu : formes */
 export function poly(g: CanvasRenderingContext2D, pts: number[][], fill: string, stroke?: string) {
   g.beginPath();
@@ -137,19 +136,18 @@ export function drawTile(
   f: number,
   i: number,
   j: number,
-  c: string,
-  t?: number
+  c: string
 ) {
   const a = c === '#' || c === 'c' || c === 'r' ? WA[f][j * W + i] : 1;
   if (a < 0.99) {
     g.save();
     g.globalAlpha = a;
-    drawTile0(g, f, i, j, c, t);
+    drawTile0(g, f, i, j, c);
     g.restore();
-  } else drawTile0(g, f, i, j, c, t);
+  } else drawTile0(g, f, i, j, c);
 }
 /** Dessine le contenu d'une case (mur, meuble, porte, escalier, etc.) */
-function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number, c: string, t?: number) {
+function drawTile0(g: CanvasRenderingContext2D, f: number, i: number, j: number, c: string) {
   if (c === '#') {
     const h = WH[f][j * W + i],
       out = isOuter(i, j);

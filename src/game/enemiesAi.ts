@@ -13,7 +13,7 @@ import { goCoffee } from './noise';
 import { curDiff } from './settings';
 import type { Character, Enemy } from './types';
 /* ennemis */
-export function canSee(e: Enemy, c: Character, fovExtra?: number) {
+export function canSee(e: Enemy, c: Character) {
   const dx = c.x - e.x,
     dy = c.y - e.y,
     d = Math.hypot(dx, dy);

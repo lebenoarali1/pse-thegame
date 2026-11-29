@@ -15,7 +15,7 @@ import { E as ED } from './editorState';
 import { allLevels, applyLevel, applySelectedLevel } from './levels';
 import { win } from './messages';
 import { update } from './logicLoop';
-import { VT, VID, playVid, startGame, vidFrame, vidLoop, skipPart } from './video';
+import { VID, playVid, startGame, vidFrame, vidLoop, skipPart } from './video';
 import { MAP } from './levelData';
 import { pcChoose, pcOpen, pcm } from './pcMenu';
 import { advDlg, beginRun, recruit } from './dialogues';
@@ -121,6 +121,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:')
   });
 if (!PARTY && !CMAP) applySelectedLevel();
 window.__G = {
+  render,
   PONG,
   DGFIGHT,
   LOCKPICK,

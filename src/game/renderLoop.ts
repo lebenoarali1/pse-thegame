@@ -137,7 +137,18 @@ export function render(dt: number) {
   }
   const T = DPR * ST.zoom;
   ctx.setTransform(T, 0, 0, T, (VW / 2 - cam.x * ST.zoom) * DPR, (VH / 2 - cam.y * ST.zoom) * DPR);
-  ctx.drawImage(FLOORC[ST.view], -offx(), -OFFY);
+  /* sol : seule la partie visible du grand canevas est recopiée */
+  {
+    const fc = FLOORC[ST.view],
+      ox = offx(),
+      vw = VW / ST.zoom,
+      vh = VH / ST.zoom,
+      sx = clamp(Math.floor(cam.x - vw / 2 + ox) - 2, 0, fc.width),
+      sy = clamp(Math.floor(cam.y - vh / 2 + OFFY) - 2, 0, fc.height),
+      ex = clamp(Math.ceil(cam.x + vw / 2 + ox) + 2, 0, fc.width),
+      ey = clamp(Math.ceil(cam.y + vh / 2 + OFFY) + 2, 0, fc.height);
+    if (ex > sx && ey > sy) ctx.drawImage(fc, sx, sy, ex - sx, ey - sy, sx - ox, sy - OFFY, ex - sx, ey - sy);
+  }
   /* mur : hauteur animée (cutaway) */
   const ents = [];
   for (const c of ST.S.chars) if (c.f === ST.view && !c.hide) ents.push(c);
@@ -192,8 +203,14 @@ export function render(dt: number) {
   if (ST.showCones)
     for (const e of ST.S.enemies) {
       if (e.ko || e.guest || e.f !== ST.view || (e.type === 'camera' && e.off) || !enemyVisible(e)) continue;
-      const pts = conePoly(e),
-        o = iso(e.x, e.y, 12);
+      const o = iso(e.x, e.y, 12),
+        reach = e.range * 32 + 40;
+      if (
+        Math.abs(o[0] - cam.x) * ST.zoom > VW / 2 + reach * ST.zoom ||
+        Math.abs(o[1] - cam.y) * ST.zoom > VH / 2 + reach * ST.zoom
+      )
+        continue;
+      const pts = conePoly(e);
       const dg = e.calm
         ? e.det > 0.1
           ? [255, 150, 60]
@@ -315,7 +332,7 @@ export function render(dt: number) {
     for (let i = 0; i < VWd; i++) {
       const c = vch(ST.view, i, j);
       if (c === '.' || c === ' ' || c === 'V' || c === 'X') continue;
-      if (PARTY) {
+      if (PARTY || CL) {
         /* grande carte : on n'empile que les cases visibles à l'écran */
         const sx = ((i - j) * 32 - cam.x) * ST.zoom + VW / 2,
           sy = ((i + j) * 16 - cam.y) * ST.zoom + VH / 2;

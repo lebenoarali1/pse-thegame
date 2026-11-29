@@ -162,12 +162,20 @@ export function updateGodUI() {
   const t = ST.godCond ? '👼 Pouvoirs à condition : libres' : '👼 Pouvoirs à condition : normaux';
   if (b.textContent !== t) b.textContent = t;
 }
+let tlMeasured = 0;
+/** Place les messages sous le panneau d'objectif, quelle que soit sa hauteur (texte long sur mobile) */
+function placeToasts() {
+  const now = performance.now();
+  if (now - tlMeasured < 400) return;
+  tlMeasured = now;
+  const b = Math.ceil($('tl').getBoundingClientRect().bottom) + 8;
+  if (b > 20) document.documentElement.style.setProperty('--toast-top', b + 'px');
+}
 /** Met à jour l'interface (chrono, jauges, objectifs) */
 export function updateUI() {
+  placeToasts();
   const t = ST.S.t,
-    mins = 15 - t / (TL / 15),
     cl = Math.min(15, t / (TL / 15)),
-    h = 17,
     m = 45 + Math.floor(cl),
     s = Math.floor((cl % 1) * 60);
   $('ck').firstChild!.nodeValue =

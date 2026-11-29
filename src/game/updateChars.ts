@@ -1,6 +1,6 @@
 /** Fichier : Mise à jour des personnages joueurs : déplacement, ordres, portes, escaliers, actions en cours */
 import { ST, condFree } from './store';
-import { $, PARTY, rnd } from './utils';
+import { PARTY, rnd } from './utils';
 import { DOORS, KEYS, TERMS, cam, getE } from './state';
 import { say, toast } from './messages';
 import { BAR, BAR_CAT, BAR_R, BAR_R_CAT, PC_SAY, TALK, TALK_R } from './texts';

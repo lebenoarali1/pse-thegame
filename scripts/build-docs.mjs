@@ -10,13 +10,14 @@ const pages = [
   { file: 'docs/ARCHITECTURE.md', slug: 'architecture', title: 'Architecture du code' },
   { file: 'docs/GAME_DESIGN.md', slug: 'conception', title: 'Conception du jeu' },
   { file: 'docs/NIVEAUX.md', slug: 'niveaux', title: 'Niveaux' },
+  { file: 'docs/ANALYSE.md', slug: 'analyse', title: 'Analyse du jeu' },
   { file: 'docs/BACKLOG.md', slug: 'backlog', title: 'Backlog' },
   { file: 'docs/RECETTE.md', slug: 'recette', title: 'Recette' },
   { file: 'docs/RECETTE_RESULTATS.md', slug: 'recette-resultats', title: 'Résultats recette' },
   { file: 'CHANGELOG.md', slug: 'changelog', title: 'Historique des versions' },
   { file: 'README.md', slug: 'readme', title: 'Présentation' },
 ];
-const linkMap = { 'MCO.md': 'index.html', 'ARCHITECTURE.md': 'architecture.html', 'GAME_DESIGN.md': 'conception.html', 'NIVEAUX.md': 'niveaux.html', 'BACKLOG.md': 'backlog.html', 'RECETTE.md': 'recette.html', 'RECETTE_RESULTATS.md': 'recette-resultats.html', 'CHANGELOG.md': 'changelog.html', 'README.md': 'readme.html' };
+const linkMap = { 'MCO.md': 'index.html', 'ARCHITECTURE.md': 'architecture.html', 'GAME_DESIGN.md': 'conception.html', 'NIVEAUX.md': 'niveaux.html', 'ANALYSE.md': 'analyse.html', 'BACKLOG.md': 'backlog.html', 'RECETTE.md': 'recette.html', 'RECETTE_RESULTATS.md': 'recette-resultats.html', 'CHANGELOG.md': 'changelog.html', 'README.md': 'readme.html' };
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 const css = `

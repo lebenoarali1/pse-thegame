@@ -1,6 +1,6 @@
 {
   "name": "plan-social",
-  "version": "1.40.0",
+  "version": "1.41.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,7 +11,7 @@
     "test": "python3 tests/run_all.py",
     "docs": "node scripts/build-docs.mjs",
     "test:unit": "vitest run",
-    "lint": "eslint src vite.config.ts",
+    "lint": "eslint src vite.config.ts --max-warnings 0",
     "format": "prettier --write \"src/**/*.ts\""
   },
   "devDependencies": {

@@ -463,7 +463,7 @@ export function pcEffect(k: string, c: Character) {
     say(c, 'Écran noir. Les caméras font la sieste.', 2.4);
   } else if (k === 'print') {
     const p = PRN[f] as { x: number; y: number };
-    ST.S.enemies.forEach((e, i) => {
+    ST.S.enemies.forEach(e => {
       if (e.f !== f || e.ko || e.type === 'camera' || e.state === 'chase' || e.state === 'break') return;
       if (sendTo(e, p, 20, PRN_SAY, "L'imprimante sonne !", n, PRI.print)) n++;
     });

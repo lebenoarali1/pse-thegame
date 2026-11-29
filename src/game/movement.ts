@@ -6,9 +6,6 @@ import { DOORS } from './state';
 import type { Character } from './types';
 import type { Enemy } from './types';
 /* déplacement */
-export function doorOpenFor(e: Enemy) {
-  return true;
-}
 /** Déplace une entité d'un pas en gérant les collisions */
 export function stepEntity(e: Character | Enemy, dt: number, speed: number, isChar: boolean) {
   e.moving = false;

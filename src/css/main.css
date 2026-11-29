@@ -57,7 +57,7 @@ body.party #fl,body.party #bEditor,body.party #bResume{display:none!important}
 .cd4 .pb{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--c)}
 .cd4 .dot{width:9px;height:9px;border-radius:50%;background:var(--c);display:inline-block;margin-right:5px}
 .cd4 .ic{position:absolute;right:5px;top:22px;font-size:11px}
-#toast{position:fixed;left:50%;top:max(112px,calc(env(safe-area-inset-top) + 104px));transform:translateX(-50%);display:flex;flex-direction:column;gap:5px;align-items:center;pointer-events:none;width:min(92vw,520px)}
+#toast{position:fixed;left:50%;top:var(--toast-top,max(112px,calc(env(safe-area-inset-top) + 104px)));transform:translateX(-50%);display:flex;flex-direction:column;gap:5px;align-items:center;pointer-events:none;width:min(92vw,520px)}
 .t{padding:6px 12px;border-radius:10px;background:rgba(10,14,26,.9);border:1px solid rgba(255,255,255,.12);font-size:15px;font-weight:600;text-align:center;animation:ti .25s ease,to .5s ease 3.6s forwards}
 .t.w{border-color:var(--or);color:#ffd9c7}.t.g{border-color:#58d68d}.t.r{border-color:#ff5d5d;color:#ffd0d0}
 @keyframes ti{from{opacity:0;transform:translateY(-6px)}}@keyframes to{to{opacity:0}}

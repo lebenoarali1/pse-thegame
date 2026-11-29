@@ -1,13 +1,13 @@
 /** Fichier : Textes du jeu : dialogues, bandeaux de la vidéo, répliques des personnages et des ennemis */
 import { ST } from './store';
-import type { DlgStep, Point } from './types';
+import type { DlgStep } from './types';
 /* Textes du jeu : humour, dialogues, bavardages. Modifiable sans toucher aux règles */
 export const BRK_SAY = [
   'Une clope ? Allez, cinq minutes. Mon burn-out attendra.',
   'Chut, le DG ne doit pas savoir que je prends ma pause légale.',
   'Ça fait du bien, un plan social, ça vide les bureaux.',
   'Tu crois que je suis sur la liste ? Moi aussi, je suis un coût.',
-  'Sur mon contrat, il est écrit \"vigilance\". Pas \"loyauté\".'
+  'Sur mon contrat, il est écrit "vigilance". Pas "loyauté".'
 ];
 
 export const BAR = [
@@ -66,7 +66,7 @@ export const CHAT_NOIR = [
 export const CHAT: Record<string, string[]> = {
   vigile: [
     'Rien à signaler. Comme toujours.',
-    'On m\'a dit \"sécurité renforcée\". Pas \"effectifs\".',
+    'On m\'a dit "sécurité renforcée". Pas "effectifs".',
     'Mon badge fonctionne encore. Pour combien de temps ?',
     "Si j'entends un bruit, je vais voir. Si j'en entends deux, je vais voir un peu plus vite."
   ],

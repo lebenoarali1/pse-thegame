@@ -4,7 +4,6 @@ import { CMAP, H, PARTY, W, wcell } from './utils';
 import { buildLevel } from './customLevel';
 import { CARPET_COL } from './maps';
 import { PARTY_ZONES, buildPartyMap } from './party/layout';
-import type { Character } from './types';
 /* Données de niveau : zones, passages, fumoirs */
 /** Niveau tiré de la carte de l'éditeur que l'on joue (sinon rien) */
 export const CL = CMAP ? buildLevel(CMAP) : null;
