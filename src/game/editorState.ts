@@ -48,6 +48,16 @@ export const E = {
   pickFrom: null as string | null,
   /** Objets copiés avec la sélection, en coordonnées relatives */
   clipObjs: [] as MapObject[],
+  /** PNJ copiés avec la sélection (départ et ronde en coordonnées relatives) */
+  clipNpcs: [] as MapNpc[],
+  /** PNJ choisi (identifiant), ronde en cours de tracé, point de ronde choisi (-1 : aucun) et type de PNJ à poser */
+  npcSel: null as string | null,
+  npcRoute: false,
+  rpSel: -1,
+  npcKind: 'employe',
+  /** Aperçu animé des rondes : en marche, et vitesse de lecture */
+  preview: false,
+  previewSpeed: 1,
   /** Caméra : case située en haut à gauche de l'écran et nombre de pixels par case */
   view: { x: 0, y: 0, z: 20 },
   selA: null as [number, number] | null,
@@ -92,6 +102,7 @@ export function restore(s: Snap) {
 export const UNDO_MAX = 1000;
 /** Mémorise l'état avant une modification (annuler sans limite pratique : 1000 pas) */
 export function remember(s: Snap = snap()) {
+  E.preview = false;
   E.undo.push(s);
   if (E.undo.length > UNDO_MAX) E.undo.shift();
   E.redo = [];

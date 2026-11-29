@@ -2,7 +2,8 @@
 import { E } from './editorState';
 import { flipH, flipV, rotCW, shapeCells, type Cell } from './gridOps';
 import { TYPE_BY, makeObject, moveObjectsIn } from './mapObjects';
-import type { MapObject } from './maps';
+import { freeName, moveNpcsIn, newNpcId } from './mapNpcs';
+import type { MapNpc, MapObject } from './maps';
 
 /** La case est-elle dans la carte ? */
 export const inMap = (x: number, y: number) => x >= 0 && y >= 0 && x < E.cur.w && y < E.cur.h;
@@ -71,6 +72,19 @@ export function copySel(): number {
       delete props.to;
       return { ...o, x: o.x - r[0], y: o.y - r[1], props };
     });
+  /* les PNJ dont le départ est dans la zone suivent aussi, avec leur ronde */
+  E.clipNpcs = E.cur.npcs
+    .filter(n => n.f === E.floor && n.x >= r[0] && n.x < r[2] + 1 && n.y >= r[1] && n.y < r[3] + 1)
+    .map(n => {
+      const c = JSON.parse(JSON.stringify(n)) as MapNpc;
+      c.x -= r[0];
+      c.y -= r[1];
+      c.route.forEach(p => {
+        p.x -= r[0];
+        p.y -= r[1];
+      });
+      return c;
+    });
   return E.clip.length * E.clip[0].length;
 }
 /** Efface le rectangle sélectionné (sol) ; renvoie le nombre de cases changées */
@@ -85,7 +99,11 @@ export function clearSel(): number {
     o =>
       !(o.f === E.floor && o.x >= r[0] && o.x <= r[2] && o.y >= r[1] && o.y <= r[3] && TYPE_BY[o.type]?.pure)
   );
-  return n + before - E.cur.objects.length;
+  const nb = E.cur.npcs.length;
+  E.cur.npcs = E.cur.npcs.filter(
+    q => !(q.f === E.floor && q.x >= r[0] && q.x < r[2] + 1 && q.y >= r[1] && q.y < r[3] + 1)
+  );
+  return n + before - E.cur.objects.length + nb - E.cur.npcs.length;
 }
 /** Colle le presse-papiers (cases et objets), coin haut gauche en (x, y) ; renvoie le nombre de cases et d'objets changés */
 export function pasteAt(x: number, y: number): number {
@@ -101,6 +119,20 @@ export function pasteAt(x: number, y: number): number {
     const c: MapObject = makeObject(E.cur, o.type, E.floor, nx, ny, o.props || {});
     if (o.r !== undefined) c.r = o.r;
     E.cur.objects.push(c);
+    n++;
+  }
+  for (const q of E.clipNpcs) {
+    if (!inMap(Math.floor(x + q.x), Math.floor(y + q.y))) continue;
+    const c = JSON.parse(JSON.stringify(q)) as MapNpc;
+    c.id = newNpcId(E.cur);
+    c.f = E.floor;
+    c.x = x + q.x;
+    c.y = y + q.y;
+    if (E.cur.npcs.some(e => e.name === c.name)) c.name = freeName(E.cur);
+    c.route = c.route
+      .map(p => ({ ...p, x: x + p.x, y: y + p.y }))
+      .filter(p => inMap(Math.floor(p.x), Math.floor(p.y)));
+    E.cur.npcs.push(c);
     n++;
   }
   return n;
@@ -125,7 +157,7 @@ export function selTransform(op: 'flipH' | 'flipV' | 'rot'): number {
   ny = Math.max(0, Math.min(E.cur.h - oh, ny));
   const rw = r[2] - r[0] + 1,
     rh = r[3] - r[1] + 1;
-  moveObjectsIn(E.cur, E.floor, r, (x, y) => {
+  const place = (x: number, y: number): [number, number] => {
     const lx = x - r[0],
       ly = y - r[1];
     return op === 'flipH'
@@ -133,7 +165,9 @@ export function selTransform(op: 'flipH' | 'flipV' | 'rot'): number {
       : op === 'flipV'
         ? [x, r[1] + rh - 1 - ly]
         : [nx + rh - 1 - ly, ny + lx];
-  });
+  };
+  moveObjectsIn(E.cur, E.floor, r, place);
+  moveNpcsIn(E.cur, E.floor, r, place);
   for (let y = r[1]; y <= r[3]; y++) plot2(y, r[0], r[2], '.');
   for (let dy = 0; dy < oh; dy++) for (let dx = 0; dx < ow; dx++) plot(nx + dx, ny + dy, out[dy][dx]);
   E.selA = [Math.max(0, nx), Math.max(0, ny)];
@@ -164,6 +198,21 @@ export function clipTransform(op: 'flipH' | 'flipV' | 'rot') {
     x: op === 'flipH' ? w - 1 - o.x : op === 'flipV' ? o.x : h - 1 - o.y,
     y: op === 'flipH' ? o.y : op === 'flipV' ? h - 1 - o.y : o.x
   }));
+  /* PNJ : coordonnées décimales (le centre d'une case vaut x + 0,5) */
+  const tx = (x: number, y: number): [number, number] =>
+    op === 'flipH' ? [w - x, y] : op === 'flipV' ? [x, h - y] : [h - y, x];
+  E.clipNpcs = E.clipNpcs.map(q => {
+    const [nx, ny] = tx(q.x, q.y);
+    return {
+      ...q,
+      x: nx,
+      y: ny,
+      route: q.route.map(p => {
+        const [px, py] = tx(p.x, p.y);
+        return { ...p, x: px, y: py };
+      })
+    };
+  });
 }
 
 /** Ajoute une zone de matière de sol (rectangle entre deux cases) sur l'étage affiché ; elle recouvre les zones précédentes */

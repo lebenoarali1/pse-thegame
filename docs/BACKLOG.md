@@ -1,6 +1,6 @@
 # Backlog
 
-Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalités attendues. La version courante est la 1.35.
+Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalités attendues. La version courante est la 1.36.
 
 ## 1. Bilan : ce qui est en place
 
@@ -38,7 +38,8 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Mobile : portrait et paysage, boutons de 44 px, boutons secondaires regroupés sous le bouton chapeau ⚙
 - Musique d'ambiance adaptative (calme, tension, poursuite), volumes musique et effets
 
-### Fait récemment (1.18 à 1.35)
+### Fait récemment (1.18 à 1.36)
+- Éditeur de cartes, jalon 4 : PNJ et rondes (pose, réglages, ronde point par point, durée du tour, alerte point inaccessible, cônes de vision, aperçu animé, démo livrée avec ses PNJ)
 - Éditeur de cartes, jalon 3 : objets et propriétés (interrupteurs, caméras, lieux, départs, ordinateurs, coffre, portes, mobilier orienté, escaliers et gaines reliés), liaison sur la carte, démo livrée avec ses objets
 - Éditeur de cartes, jalon 2 : ligne, rectangles, matières de sol par zone, miroir et rotation, tout sélectionner, aperçu isométrique, annulation sur 1000 pas
 - Éditeur de cartes, jalon 1 : bibliothèque locale (créer, copier un modèle, renommer, dupliquer, supprimer, import et export JSON, commit GitHub), taille de 8 à 100 cases, 1 à 5 étages, zoom et pincement, annuler sur 200 pas, copier, couper, coller
@@ -129,7 +130,6 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Revue des dialogues : relecture à voix haute des textes des niveaux à venir au fur et à mesure de leur écriture ; réactions de Sam à chaque acte de l'étage 14
 - Le mode god pourrait lever aussi la condition « corps assommé » du déguisement et du chariot (non fait : à décider)
 - Niveaux : créer les 20 niveaux (4 sous-sols, RDC, 15 étages) et les débloquer un par un ; aujourd'hui seule la démo est jouable
-- Éditeur de cartes, jalon 4 (1.36) : PNJ et rondes (type, vision, vitesse, trajet point par point avec attentes, boucle ou aller-retour, cônes et durée du cycle, pauses café et clope, départ différé)
 - Éditeur de cartes, jalon 5 (1.37) : contrôles de validité (départs, sortie, escaliers appariés, accessibilité, PNJ dans un mur), « Jouer cette carte » en un clic avec grille dynamique, vérification du chemin départ vers sortie, historique des versions
 - Navigation complète au clavier et libellés pour lecteur d'écran
 - Employés qui réagissent aux cris et objets qui tombent

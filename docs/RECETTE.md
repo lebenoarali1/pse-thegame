@@ -1,4 +1,4 @@
-# Recette 2 (version 1.35)
+# Recette 2 (version 1.36)
 
 Pour chaque ligne, touchez le bouton de la colonne Résultat : — (non testé), puis Oui, puis Non. Ajoutez un commentaire si besoin. Tout est mémorisé dans ce navigateur. Les boutons « Copier » en bas donnent un texte à me coller. Les résultats de la recette 1 sont conservés dans la page [Résultats recette](recette-resultats.html).
 
@@ -261,6 +261,24 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 22.11 | Porte : « Niveau d'accès » change le type (bleue, rouge, direction, digicode, vitrée, verrouillée, déverrouillée) ; mobilier : orientation Aucune, Nord, Est, Sud, Ouest, avec une flèche sur la case |
 | 22.12 | Miroir, quart de tour, copier, couper, coller et effacer emportent les objets de la zone ; un collage ne duplique pas un lien |
 | 22.13 | Plus de cases protégées : tout se peint partout (les escaliers, PC, coffre et sortie ne sont plus verrouillés) |
+
+## 23. Éditeur de cartes : PNJ et rondes
+
+| N° | À vérifier |
+|---|---|
+| 23.1 | Le modèle « Démo : le parking » arrive avec ses PNJ (vigiles, managers, employés, DRH, assistante, direction) et leurs rondes ; les caméras restent des objets |
+| 23.2 | Outil 🧍 PNJ : toucher un PNJ le choisit (cercle jaune, nom), le glisser le déplace (une seule étape d'annulation), toucher à côté le désélectionne |
+| 23.3 | « PNJ à poser » : employé, vigile, manager, sécurité, DRH, assistante, direction ; toucher la carte pose un PNJ du type avec ses valeurs de vision et de vitesse, un prénom libre ; un second toucher sur la même case le choisit sans doublon |
+| 23.4 | Barre du PNJ : résumé (nombre de points, durée d'un tour), ⚙ Régler, ✏️ Ronde, ▶ Aperçu, 🗑 |
+| 23.5 | ✏️ Ronde : chaque toucher sur la carte ajoute un point (numéro, tronçons dessinés en suivant les murs, flèches) ; toucher un point le choisit, le glisser le déplace ; − et + règlent son attente par demi-seconde, + Insérer ajoute un point au milieu, 🗑 Point le retire, ↩ Dernier point, Vider |
+| 23.6 | Cône de vision de chaque PNJ arrêté par les murs et les portes fermées ; plus marqué pour le PNJ choisi ; PNJ sans ronde : extrémités du balayage en pointillés |
+| 23.7 | Durée d'un tour : circuit (retour au premier point), aller-retour (les points du milieu sont attendus deux fois) ou une seule fois (durée du parcours) ; le départ différé s'ajoute à la durée du parcours |
+| 23.8 | ⚠ Un départ ou un point dans un mur, ou sans chemin à pied depuis le point précédent, est tracé en rouge pointillé et signalé dans la barre et dans le panneau ; l'alerte disparaît quand on corrige ou annule |
+| 23.9 | ⚙ Réglages : nom, type (reprend vision et vitesse), champ de vision, portée, vitesse, parcours, départ différé, pauses café et cigarette, attente de chaque point ; sans ronde : direction du regard, balayage, durée ; valeurs hors limites ramenées |
+| 23.10 | ▶ Aperçu : tous les PNJ de l'étage parcourent leur ronde (attentes, retours, départs différés) avec leur cône ; × 1, 2, 4, 8 règle la vitesse ; ⏹ Stop ; toute modification arrête l'aperçu ; la carte n'est pas modifiée |
+| 23.11 | Copier, couper, coller, miroir, quart de tour et effacer emportent les PNJ dont le départ est dans la zone, avec leur ronde ; un PNJ collé reçoit un nouvel identifiant et un nom libre |
+| 23.12 | Dupliquer un PNJ, le supprimer (bouton ou touche Suppr), annuler et rétablir ; un PNJ d'un autre étage n'est plus choisi quand on change d'étage |
+| 23.13 | Les PNJ sont enregistrés dans la bibliothèque, exportés et importés (valeurs bornées) ; redimensionner décale les PNJ et abandonne ceux qui sortent de la carte |
 
 ## 8. Dialogues
 

@@ -40,7 +40,7 @@ export function currentSel(): Sel | null {
   return ty === 'door' || ty === 'furniture' ? { f, x, y, type: ty, ch } : null;
 }
 /** Une modification d'objet en une étape d'annulation */
-function step(fn: () => boolean | void): boolean {
+export function step(fn: () => boolean | void): boolean {
   beginEdit();
   const s = snap();
   if (fn() === false) return false;

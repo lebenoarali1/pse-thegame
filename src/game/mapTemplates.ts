@@ -4,7 +4,8 @@ import { DEMO_CAFE, DEMO_SMK, DEMO_STAIRS, DEMO_VENTS, DEMO_ZONES } from './leve
 import { makeEnemies } from './castData';
 import { PC_ACTIONS, link, makeObject, objectsAt, syncObjects } from './mapObjects';
 import { buildPartyMap, PARTY_ZONES } from './party/layout';
-import { checkMap, floorName, type MapDef, type Zone } from './maps';
+import { checkMap, floorName, type MapDef, type MapNpc, type Zone } from './maps';
+import { kindOf } from './mapNpcs';
 
 /** Cartes ajoutées au dépôt par l'éditeur (commit GitHub) : tous les fichiers de src/maps */
 const FILES = import.meta.glob('../maps/*.json', { eager: true, import: 'default' }) as Record<
@@ -88,6 +89,51 @@ function demoObjects(m: MapDef) {
     if (oa && ob) link(m, oa, ob);
   }
 }
+/** PNJ de la démo : type, nom, position, vision, vitesse, ronde (les caméras sont des objets, pas des PNJ) */
+function demoNpcs(m: MapDef) {
+  makeEnemies((id, name, type, f, x, y, o) => ({ id, name, type, f, x, y, ...o }) as never).forEach(e => {
+    const en = e as unknown as {
+      id: string;
+      name: string;
+      type: string;
+      f: number;
+      x: number;
+      y: number;
+      fov?: number;
+      range?: number;
+      sp?: number;
+      face?: number;
+      calm?: boolean;
+      tech?: boolean;
+      route?: { x: number; y: number; wait?: number }[];
+      scan?: { base: number; amp: number; period: number };
+    };
+    if (en.type === 'camera') return;
+    const k = kindOf(en.type),
+      deg = (r: number) => Math.round((r * 180) / Math.PI);
+    const n: MapNpc = {
+      id: en.id,
+      name: en.name,
+      kind: k.key,
+      f: en.f,
+      x: en.x,
+      y: en.y,
+      fov: en.fov ?? 80,
+      range: en.range ?? 8,
+      speed: en.sp ?? 1.2,
+      route: (en.route || []).map(p => ({ x: p.x, y: p.y, wait: p.wait || 0 })),
+      loop: true
+    };
+    if (en.scan) {
+      n.face = deg(en.scan.base);
+      n.sweep = deg(en.scan.amp);
+      n.period = Math.round(en.scan.period);
+    } else if (en.face !== undefined) n.face = deg(en.face);
+    if (en.calm) n.calm = true;
+    if (en.tech) n.tech = true;
+    m.npcs.push(n);
+  });
+}
 /** La démo (parking, 3 étages de 24 x 14) convertie au format v2 */
 export function demoMap(): MapDef {
   const m: MapDef = {
@@ -107,6 +153,7 @@ export function demoMap(): MapDef {
     builtin: true
   };
   demoObjects(m);
+  demoNpcs(m);
   return m;
 }
 /** Le pot de départ de Sam (étage 14, 60 x 40, un seul étage) converti au format v2 */

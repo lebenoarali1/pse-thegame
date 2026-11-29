@@ -9,11 +9,29 @@ import {
   resizeCv,
   selAction,
   selectEverything,
+  startPreview,
+  stopPreview,
   transformStep,
   zoomAt
 } from './editorView';
 import { buildIso } from './editorIso';
 import { selRect } from './editorTools';
+import {
+  clearRoute,
+  curNpc,
+  deleteNpc,
+  deletePoint,
+  duplicateNpc,
+  popPoint,
+  setKind,
+  setNpcFlag,
+  setNpcMode,
+  setNpcName,
+  setNpcNum,
+  setPointWait,
+  splitAfter
+} from './editorNpcs';
+import { NPC_KINDS, NPC_MODES, analyzeRoute, dur, kindOf, modeOf } from './mapNpcs';
 import {
   autoLinkSel,
   currentSel,
@@ -61,7 +79,8 @@ import {
   saveMap,
   setLastMap,
   type Anchor,
-  type MapDef
+  type MapDef,
+  type MapNpc
 } from './maps';
 import { templates } from './mapTemplates';
 import { DEMO_ZONES } from './levelData';
@@ -146,6 +165,16 @@ let floorsKey = '',
 /** Met à jour les textes et les boutons d'après l'état (appelé très souvent : ne reconstruit que si nécessaire) */
 function refresh() {
   const m = E.cur;
+  /* un PNJ supprimé (annulation) ou d'un autre étage n'est plus choisi */
+  if (E.npcSel) {
+    const q = m.npcs.find(n => n.id === E.npcSel);
+    if (!q || q.f !== E.floor) {
+      E.npcSel = null;
+      E.npcRoute = false;
+      E.rpSel = -1;
+      E.preview = false;
+    }
+  }
   $('edInfo').textContent =
     meta(m.w, m.h, m.floors.length) + ' · zoom ' + Math.round((E.view.z / 20) * 100) + ' %';
   const h = E.hover;
@@ -175,7 +204,7 @@ function refresh() {
     floorsKey = fk;
     buildFloors();
   }
-  const pk = E.tool + '|' + E.tile;
+  const pk = E.tool + '|' + E.tile + '|' + E.npcKind;
   if (pk !== palKey) {
     palKey = pk;
     buildPal();
@@ -194,7 +223,15 @@ function refresh() {
       '|' +
       (E.selCell ? E.selCell.join(',') + '#' + E.selIdx : '') +
       '|' +
-      putKey();
+      putKey() +
+      '|' +
+      E.npcKind +
+      '|' +
+      npcKey() +
+      '|' +
+      E.undo.length +
+      '/' +
+      E.redo.length;
   if (ak !== actKey) {
     actKey = ak;
     buildAct();
@@ -245,6 +282,7 @@ const TOOLS: [string, string, string][] = [
   ['pick', '💧', 'Pipette'],
   ['sel', '⬚', 'Sélection'],
   ['obj', '👆', 'Objet'],
+  ['npc', '🧍', 'PNJ'],
   ['paste', '📋', 'Coller']
 ];
 function buildPal() {
@@ -273,6 +311,20 @@ function buildPal() {
       E.tool = 'put';
       E.putType = { type: p[1], props: { ...p[2] } };
       msg('Touchez la carte pour poser : ' + n);
+      refresh();
+      redraw();
+    };
+    box.append(b);
+  }
+  box.append(el('h4', '', 'PNJ à poser'));
+  for (const k of NPC_KINDS) {
+    const on = E.tool === 'npcput' && E.npcKind === k.key,
+      b = el('button', 'edt tool' + (on ? ' on' : ''), k.icon + ' ' + k.label);
+    b.dataset.npc = k.key;
+    b.onclick = () => {
+      E.tool = 'npcput';
+      E.npcKind = k.key;
+      msg('Touchez la carte pour poser : ' + k.label);
       refresh();
       redraw();
     };
@@ -309,7 +361,9 @@ function buildAct() {
     (E.tool === 'paste' && E.clip.length > 0) ||
     E.tool === 'zone' ||
     E.tool === 'obj' ||
-    E.tool === 'put';
+    E.tool === 'put' ||
+    E.tool === 'npc' ||
+    E.tool === 'npcput';
   act.classList.toggle('show', on);
   if (!on) return;
   const tr = (op: 'flipH' | 'flipV' | 'rot', t: string, id: string, hint: string) => {
@@ -325,6 +379,15 @@ function buildAct() {
     b.title = hint;
     return b;
   };
+  if (E.tool === 'npcput') {
+    const k = kindOf(E.npcKind);
+    act.append(el('span', 'edhint', 'Touchez la carte pour poser : ' + k.icon + ' ' + k.label));
+    return;
+  }
+  if (E.tool === 'npc') {
+    buildNpcAct(act);
+    return;
+  }
   if (E.tool === 'obj' || E.tool === 'put') {
     const sl = currentSel();
     if (E.tool === 'put') act.append(el('span', 'edhint', 'Touchez la carte pour poser.'));
@@ -425,6 +488,250 @@ function buildAct() {
     tr('flipV', '⇅', 'edFlipV', 'Miroir haut bas'),
     tr('rot', '↻', 'edRot', 'Quart de tour')
   );
+}
+/** Empreinte du PNJ choisi : change quand son réglage, sa ronde ou le point choisi changent */
+const npcKey = () => {
+  const n = curNpc();
+  return n ? JSON.stringify(n) + '#' + E.rpSel + E.npcRoute + E.preview + E.previewSpeed : '';
+};
+/** Phrase de bilan de la ronde du PNJ choisi : points, durée d'un tour */
+function routeSummary(n: MapNpc): string {
+  if (!n.route.length) return 'sans ronde';
+  const info = analyzeRoute(E.cur, n),
+    k = n.route.length;
+  return (
+    k + (k > 1 ? ' points' : ' point') + (info.cycle ? ' · tour ' + dur(info.cycle) : ' · ' + dur(info.total))
+  );
+}
+/** Barre d'actions de l'outil PNJ : PNJ choisi, ronde, aperçu */
+function buildNpcAct(act: HTMLElement) {
+  const n = curNpc();
+  if (!n) {
+    act.append(
+      el('span', 'edhint', 'Touchez un PNJ pour le régler ou le glisser. Posez-en depuis « PNJ à poser ».')
+    );
+    return;
+  }
+  const k = kindOf(n.kind),
+    info = analyzeRoute(E.cur, n);
+  act.append(
+    el('span', 'edhint', k.icon + ' ' + n.name + ' · ' + routeSummary(n)),
+    btn('⚙ Régler', showNpc, 'edNpcProps'),
+    btn(
+      E.npcRoute ? '✔ Ronde' : '✏️ Ronde',
+      () => {
+        E.npcRoute = !E.npcRoute;
+        E.rpSel = -1;
+        msg(E.npcRoute ? 'Touchez la carte pour ajouter des points, un point pour le régler.' : '');
+        refresh();
+        redraw();
+      },
+      'edNpcRoute',
+      'edb' + (E.npcRoute ? ' on' : '')
+    ),
+    btn(
+      E.preview ? '⏹ Stop' : '▶ Aperçu',
+      () => {
+        if (E.preview) stopPreview();
+        else startPreview();
+        refresh();
+      },
+      'edNpcPlay',
+      'edb' + (E.preview ? ' on' : '')
+    )
+  );
+  if (E.preview)
+    act.append(
+      btn(
+        '× ' + E.previewSpeed,
+        () => {
+          E.previewSpeed = E.previewSpeed >= 8 ? 1 : E.previewSpeed * 2;
+          startPreview();
+          refresh();
+        },
+        'edNpcSpeed'
+      )
+    );
+  act.append(
+    btn(
+      '🗑',
+      () => {
+        if (deleteNpc()) msg('PNJ supprimé.');
+        refresh();
+      },
+      'edNpcDel',
+      'edb danger'
+    )
+  );
+  const warn: string[] = [];
+  if (info.badStart) warn.push('départ dans un mur');
+  for (const i of info.bad) warn.push('point ' + (i + 1) + ' inaccessible');
+  if (warn.length) act.append(el('span', 'edhint warn', '⚠ ' + warn.join(', ')));
+  if (!E.npcRoute) return;
+  const i = E.rpSel,
+    p = n.route[i];
+  if (p) {
+    act.append(
+      el('span', 'edhint', 'Point ' + (i + 1) + ' · attente ' + (p.wait || 0) + ' s'),
+      btn('−', () => setPointWait(i, (p.wait || 0) - 0.5) && refresh(), 'edPtWaitLess'),
+      btn('+', () => setPointWait(i, (p.wait || 0) + 0.5) && refresh(), 'edPtWaitMore'),
+      btn('+ Insérer', () => splitAfter(i) && refresh(), 'edPtSplit'),
+      btn('🗑 Point', () => deletePoint(i) && refresh(), 'edPtDel', 'edb danger')
+    );
+  } else act.append(el('span', 'edhint', 'Touchez la carte : un point de plus.'));
+  if (n.route.length)
+    act.append(
+      btn('↩ Dernier point', () => popPoint() && refresh(), 'edRouteUndo'),
+      btn('Vider', () => clearRoute() && refresh(), 'edRouteClear')
+    );
+}
+/** Panneau de réglage du PNJ choisi : identité, vision, vitesse, ronde, pauses, points */
+function showNpc() {
+  const n = curNpc();
+  if (!n) return;
+  const k = kindOf(n.kind);
+  panel(k.icon + ' ' + n.name, b => {
+    const info = analyzeRoute(E.cur, n),
+      again = () => showNpc(),
+      num = (
+        label: string,
+        id: string,
+        v: number,
+        a: number,
+        c: number,
+        key: 'fov' | 'range' | 'speed' | 'delay' | 'face' | 'sweep' | 'period',
+        step = 1
+      ) => {
+        const i = input('number', v, id, a, c);
+        i.step = String(step);
+        i.onchange = () => {
+          setNpcNum(key, Number(i.value), a, c);
+          again();
+        };
+        return labelled(label, i);
+      },
+      chk = (label: string, id: string, on: boolean, key: 'cafe' | 'smoke') => {
+        const c = input('checkbox', '', id);
+        c.checked = on;
+        c.onchange = () => setNpcFlag(key, c.checked);
+        const l = el('label', '', '');
+        l.style.flexDirection = 'row';
+        l.style.alignItems = 'center';
+        l.append(c, document.createTextNode(' ' + label));
+        return l;
+      };
+    b.append(
+      el('p', 'edhint', E.cur.floors[n.f].name + ' · départ ' + Math.floor(n.x) + ', ' + Math.floor(n.y))
+    );
+    const nm = input('text', n.name, 'edN-name');
+    nm.maxLength = 30;
+    nm.onchange = () => {
+      setNpcName(nm.value);
+      again();
+    };
+    b.append(labelled('Nom', nm));
+    const kind = el('select');
+    kind.id = 'edN-kind';
+    for (const q of NPC_KINDS) {
+      const o = el('option', '', q.icon + ' ' + q.label);
+      o.value = q.key;
+      kind.append(o);
+    }
+    kind.value = n.kind;
+    kind.onchange = () => {
+      setKind(kind.value);
+      again();
+    };
+    b.append(
+      labelled('Type (change aussi la vision et la vitesse)', kind),
+      num('Ouverture du champ de vision (°)', 'edN-fov', n.fov, 20, 180, 'fov', 5),
+      num('Portée de la vue (cases)', 'edN-range', n.range, 1, 20, 'range'),
+      num('Vitesse de marche (cases par seconde)', 'edN-speed', n.speed, 0.3, 3, 'speed', 0.1)
+    );
+    b.append(el('h3', '', 'Ronde'));
+    const mode = el('select');
+    mode.id = 'edN-mode';
+    for (const [key, name] of NPC_MODES) {
+      const o = el('option', '', name);
+      o.value = key;
+      mode.append(o);
+    }
+    mode.value = modeOf(n);
+    mode.onchange = () => {
+      setNpcMode(mode.value);
+      again();
+    };
+    b.append(
+      labelled('Parcours', mode),
+      num('Départ différé (secondes)', 'edN-delay', n.delay || 0, 0, 300, 'delay'),
+      chk('Pause café à la cafétéria', 'edN-cafe', !!n.cafe, 'cafe'),
+      chk('Pause cigarette au fumoir', 'edN-smoke', !!n.smoke, 'smoke')
+    );
+    b.append(
+      el('p', 'edhint', routeSummary(n) + (n.route.length ? ' · parcours complet ' + dur(info.total) : ''))
+    );
+    if (info.badStart) b.append(el('p', 'edhint warn', '⚠ Le départ est dans un mur.'));
+    for (const i of info.bad)
+      b.append(
+        el('p', 'edhint warn', '⚠ Le point ' + (i + 1) + ' est inaccessible : aucun chemin à pied n’y mène.')
+      );
+    if (!n.route.length)
+      b.append(
+        el(
+          'p',
+          'edhint',
+          'Sans ronde, le PNJ reste en place et regarde dans une direction (0 = vers la droite, 90 = vers le bas).'
+        ),
+        num('Direction du regard (°)', 'edN-face', Math.round(n.face ?? 0), -360, 360, 'face', 15),
+        num('Balayage de part et d’autre (°)', 'edN-sweep', n.sweep || 0, 0, 180, 'sweep', 5),
+        num('Durée d’un balayage (secondes)', 'edN-period', n.period || 8, 3, 60, 'period')
+      );
+    n.route.forEach((p, i) => {
+      const w = input('number', p.wait || 0, 'edN-wait' + i, 0, 60);
+      w.step = '0.5';
+      w.onchange = () => {
+        setPointWait(i, Number(w.value));
+        again();
+      };
+      b.append(
+        labelled('Point ' + (i + 1) + ' (' + Math.floor(p.x) + ', ' + Math.floor(p.y) + ') · attente (s)', w)
+      );
+    });
+    b.append(
+      btn(
+        '✏️ Tracer la ronde sur la carte',
+        () => {
+          E.npcRoute = true;
+          E.rpSel = -1;
+          closePanel();
+          refresh();
+          redraw();
+        },
+        'edNpcDraw',
+        'edb edwide'
+      ),
+      btn(
+        'Dupliquer ce PNJ',
+        () => {
+          duplicateNpc();
+          closePanel();
+          refresh();
+        },
+        'edNpcDup',
+        'edb edwide'
+      ),
+      btn(
+        '🗑 Supprimer',
+        () => {
+          deleteNpc();
+          closePanel();
+          refresh();
+        },
+        'edNpcDel2',
+        'edb edwide danger'
+      )
+    );
+  });
 }
 /** Libellé des matières de sol */
 const MAT_NAME: Record<string, string> = Object.fromEntries(MATERIALS);
@@ -720,6 +1027,10 @@ function openMap(m: MapDef) {
   E.selCell = null;
   E.selIdx = 0;
   E.pickFrom = null;
+  E.npcSel = null;
+  E.npcRoute = false;
+  E.rpSel = -1;
+  E.preview = false;
   E.cur = m;
   E.floor = 0;
   E.undo = [];
@@ -1222,6 +1533,7 @@ export function openEditor() {
 /** Ferme l'éditeur (enregistre ce qui est en attente) */
 export function closeEditor() {
   flush();
+  E.preview = false;
   $('edBox').classList.remove('show');
 }
 
@@ -1282,6 +1594,10 @@ window.addEventListener(
       e.stopPropagation();
     } else if (!typing && e.key === 'Delete' && E.tool === 'obj') {
       if (deleteSel()) msg('Objet supprimé.');
+      refresh();
+    } else if (!typing && e.key === 'Delete' && E.tool === 'npc') {
+      if (E.npcRoute && E.rpSel >= 0) deletePoint(E.rpSel);
+      else if (deleteNpc()) msg('PNJ supprimé.');
       refresh();
     } else if (!typing && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
       e.shiftKey ? redoStep() : undoStep();

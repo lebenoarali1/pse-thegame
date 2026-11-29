@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.36
+- Éditeur de cartes (jalon 4 sur 5) : PNJ et rondes ; outil 🧍 PNJ, sept types de PNJ à poser, déplacement par glissement, panneau de réglage (nom, type, vision, portée, vitesse, parcours, départ différé, pauses café et cigarette, regard et balayage des PNJ sans ronde)
+- Ronde tracée point par point (attentes, insertion, suppression, dernier point), tronçons calculés en suivant les murs, circuit, aller-retour ou parcours unique, durée d'un tour
+- Alerte rouge quand un départ ou un point est dans un mur ou inaccessible, cônes de vision arrêtés par les murs, aperçu animé de toutes les rondes (vitesse × 1 à × 8)
+- La démo livre ses PNJ et leurs rondes ; copier, coller, miroir, rotation et effacement emportent les PNJ avec leur ronde
+
 ## 1.35
 - Éditeur de cartes (jalon 3 sur 5) : objets posés sur la carte avec leurs propriétés ; outil 👆 Objet (choisir, déplacer, régler, supprimer) et outil de pose pour interrupteur, caméra, lieux (cafétéria, fumoir, imprimante, salle de réunion) et départ
 - Escaliers et gaines : objets créés avec la case, reliés deux à deux (choix sur la carte, liaison automatique, aller à l'autre extrémité, délier), point vert ou rouge selon l'état

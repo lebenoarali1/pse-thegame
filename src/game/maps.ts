@@ -47,7 +47,22 @@ export interface MapNpc {
   range: number;
   speed: number;
   route: RoutePoint[];
+  /** Ronde en circuit (retour au premier point) ; faux : le parcours s'arrête au dernier point */
   loop: boolean;
+  /** Avec loop : aller-retour sur les mêmes points au lieu d'un circuit */
+  back?: boolean;
+  /** Secondes avant le premier déplacement */
+  delay?: number;
+  /** Fait des pauses à la cafétéria, au coin fumeur */
+  cafe?: boolean;
+  smoke?: boolean;
+  /** Sans ronde : direction du regard (degrés, 0 vers la droite), balayage de part et d'autre et durée d'un balayage */
+  face?: number;
+  sweep?: number;
+  period?: number;
+  /** Ne donne pas l'alerte ; technicien */
+  calm?: boolean;
+  tech?: boolean;
 }
 
 /** Une carte complète */
@@ -310,17 +325,19 @@ export function checkMap(d: unknown): MapDef | string {
       Number.isFinite(o.x) &&
       Number.isFinite(o.y)
   );
-  const npcs = (Array.isArray(m.npcs) ? m.npcs : []).filter(
-    n =>
-      n &&
-      typeof n.id === 'string' &&
-      Number.isInteger(n.f) &&
-      n.f >= 0 &&
-      n.f < nf &&
-      Number.isFinite(n.x) &&
-      Number.isFinite(n.y) &&
-      Array.isArray(n.route)
-  );
+  const npcs = (Array.isArray(m.npcs) ? m.npcs : [])
+    .filter(
+      n =>
+        n &&
+        typeof n.id === 'string' &&
+        Number.isInteger(n.f) &&
+        n.f >= 0 &&
+        n.f < nf &&
+        Number.isFinite(n.x) &&
+        Number.isFinite(n.y) &&
+        Array.isArray(n.route)
+    )
+    .map(n => cleanNpc(n, w, h));
   return {
     v: 2,
     id: typeof m.id === 'string' && m.id ? m.id : newMapId(),
@@ -332,6 +349,36 @@ export function checkMap(d: unknown): MapDef | string {
     npcs,
     updated: Number(m.updated) || Date.now()
   };
+}
+
+/** Ramène un PNJ importé dans des limites sûres (nom, vision, vitesse, points de ronde dans la carte) */
+export function cleanNpc(n: MapNpc, w: number, h: number): MapNpc {
+  const num = (v: unknown, d: number, a: number, b: number) =>
+    Math.max(a, Math.min(b, Number.isFinite(Number(v)) ? Number(v) : d));
+  const out: MapNpc = {
+    ...n,
+    name: String(n.name ?? '').slice(0, 30),
+    kind: typeof n.kind === 'string' && n.kind ? n.kind : 'employe',
+    x: num(n.x, 0, 0, w - 0.01),
+    y: num(n.y, 0, 0, h - 0.01),
+    fov: num(n.fov, 80, 20, 180),
+    range: num(n.range, 6, 1, 20),
+    speed: Math.round(num(n.speed, 1.2, 0.3, 3) * 10) / 10,
+    loop: n.loop !== false,
+    route: n.route
+      .filter(p => p && Number.isFinite(p.x) && Number.isFinite(p.y))
+      .slice(0, 60)
+      .map(p => ({
+        x: num(p.x, 0, 0, w - 0.01),
+        y: num(p.y, 0, 0, h - 0.01),
+        wait: num(p.wait, 0, 0, 60)
+      }))
+  };
+  if (n.delay !== undefined) out.delay = num(n.delay, 0, 0, 300);
+  if (n.face !== undefined) out.face = num(n.face, 0, -360, 360);
+  if (n.sweep !== undefined) out.sweep = num(n.sweep, 0, 0, 180);
+  if (n.period !== undefined) out.period = num(n.period, 8, 3, 60);
+  return out;
 }
 
 /** Carte au format JSON (compacte pour les rangées : une ligne par rangée) */

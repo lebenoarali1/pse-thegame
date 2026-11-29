@@ -19,6 +19,19 @@ import {
 import { shapeCells } from './gridOps';
 import { currentSel, moveFree, placeObject, selectAt } from './editorObjects';
 import { TYPE_BY, iconOf, objectById, partnerOf } from './mapObjects';
+import { addPoint, curNpc, placeNpc, selectNpc } from './editorNpcs';
+import {
+  analyzeRoute,
+  baseFace,
+  conePoly,
+  faceAt,
+  kindOf,
+  npcAt,
+  pointAt,
+  posAt,
+  timeline,
+  type Timeline
+} from './mapNpcs';
 import type { MapObject } from './maps';
 import { TILES, type Tile } from './maps';
 
@@ -212,6 +225,7 @@ export function draw() {
     ctx.setLineDash([]);
   }
   drawObjects(px, py, x0, y0, x1, y1);
+  drawNpcs(x0, y0, x1, y1);
   /* forme en cours de tracé */
   if (mode === 'shape' && shapeA && shapeB) {
     if (E.tool === 'zone') {
@@ -264,11 +278,12 @@ export function draw() {
 
 /* Gestes : un doigt dessine (ou déplace avec l'outil Main), deux doigts pincent et déplacent, molette zoome, clic droit ou milieu déplace */
 const ptrs = new Map<number, { x: number; y: number }>();
-type Mode = 'none' | 'paint' | 'pan' | 'pinch' | 'sel' | 'shape' | 'objmove';
+type Mode = 'none' | 'paint' | 'pan' | 'pinch' | 'sel' | 'shape' | 'objmove' | 'npcdrag';
 /** Outils qui se tracent en glissant d'un coin à l'autre */
 const SHAPE_TOOLS = ['line', 'rect', 'rectf', 'zone'];
 let mode: Mode = 'none',
   moveObj: MapObject | null = null,
+  npcDrag: { id: string; i: number } | null = null,
   moveStart: Snap | null = null,
   moveDirty = false,
   shapeA: [number, number] | null = null,
@@ -377,6 +392,14 @@ cv.addEventListener('pointerdown', e => {
     if (inMap(x, y)) placeObject(x, y);
     return;
   }
+  if (E.tool === 'npcput') {
+    if (inMap(x, y)) placeNpc(x, y);
+    return;
+  }
+  if (E.tool === 'npc') {
+    npcDown(x, y);
+    return;
+  }
   if (E.tool === 'sel') {
     mode = 'sel';
     E.selA = [Math.max(0, Math.min(E.cur.w - 1, x)), Math.max(0, Math.min(E.cur.h - 1, y))];
@@ -458,6 +481,24 @@ cv.addEventListener('pointermove', e => {
       hooks.changed();
       redraw();
     }
+  } else if (mode === 'npcdrag' && npcDrag) {
+    const nx = Math.max(0, Math.min(E.cur.w - 1, c[0])),
+      ny = Math.max(0, Math.min(E.cur.h - 1, c[1])),
+      cur = E.cur.npcs.find(q => q.id === npcDrag!.id),
+      pt = cur && (npcDrag.i < 0 ? cur : cur.route[npcDrag.i]);
+    if (pt && (Math.floor(pt.x) !== nx || Math.floor(pt.y) !== ny)) {
+      if (!moveDirty) {
+        beginEdit();
+        moveStart = snap();
+        moveDirty = true;
+      }
+      const n2 = E.cur.npcs.find(q => q.id === npcDrag!.id)!,
+        t2 = npcDrag.i < 0 ? n2 : n2.route[npcDrag.i];
+      t2.x = nx + 0.5;
+      t2.y = ny + 0.5;
+      hooks.changed();
+      redraw();
+    }
   } else if (mode === 'shape' && shapeA) {
     shapeB = [Math.max(0, Math.min(E.cur.w - 1, c[0])), Math.max(0, Math.min(E.cur.h - 1, c[1]))];
     redraw();
@@ -476,6 +517,16 @@ const up = (e: PointerEvent) => {
       touch();
     }
     moveObj = null;
+    moveStart = null;
+    moveDirty = false;
+    hooks.changed();
+  }
+  if (mode === 'npcdrag') {
+    if (moveDirty && moveStart) {
+      remember(moveStart);
+      touch();
+    }
+    npcDrag = null;
     moveStart = null;
     moveDirty = false;
     hooks.changed();
@@ -512,6 +563,218 @@ window.addEventListener('keyup', e => {
   if (e.code === 'Space') space = false;
 });
 if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resizeCv).observe($('edView'));
+
+/** Geste de l'outil PNJ : choisir et déplacer un PNJ ou, en mode ronde, ajouter, choisir et déplacer des points */
+function npcDown(x: number, y: number) {
+  const n = curNpc();
+  if (E.npcRoute && n && n.f === E.floor) {
+    const i = pointAt(n, x, y);
+    if (i >= 0) {
+      E.rpSel = i;
+      mode = 'npcdrag';
+      npcDrag = { id: n.id, i };
+      moveStart = null;
+      moveDirty = false;
+      hooks.changed();
+      redraw();
+    } else if (Math.floor(n.x) === x && Math.floor(n.y) === y) {
+      mode = 'npcdrag';
+      npcDrag = { id: n.id, i: -1 };
+      moveStart = null;
+      moveDirty = false;
+    } else if (inMap(x, y)) addPoint(x, y);
+    return;
+  }
+  const hit = inMap(x, y) ? npcAt(E.cur, E.floor, x, y) : undefined;
+  if (!hit) {
+    selectNpc(null);
+    return;
+  }
+  selectNpc(hit.id);
+  mode = 'npcdrag';
+  npcDrag = { id: hit.id, i: -1 };
+  moveStart = null;
+  moveDirty = false;
+}
+
+/* Aperçu animé : chaque PNJ de l'étage parcourt sa ronde (départ différé, attentes, retour) */
+let tls = new Map<string, Timeline>(),
+  pvStart = 0,
+  pvRaf = 0;
+/** Lance l'aperçu des rondes */
+export function startPreview() {
+  tls = new Map(E.cur.npcs.filter(n => n.f === E.floor).map(n => [n.id, timeline(E.cur, n)]));
+  pvStart = performance.now();
+  E.preview = true;
+  const tick = () => {
+    if (!E.preview) {
+      pvRaf = 0;
+      redraw();
+      return;
+    }
+    redraw();
+    pvRaf = requestAnimationFrame(tick);
+  };
+  if (!pvRaf) pvRaf = requestAnimationFrame(tick);
+}
+/** Arrête l'aperçu */
+export function stopPreview() {
+  E.preview = false;
+  redraw();
+}
+/** Temps écoulé de l'aperçu (secondes) */
+export const previewTime = () => ((performance.now() - pvStart) / 1000) * E.previewSpeed;
+
+/** Dessine les PNJ de l'étage : cônes de vision, rondes (chemins, points, attentes), repères, aperçu animé */
+function drawNpcs(x0: number, y0: number, x1: number, y1: number) {
+  const m = E.cur,
+    z = E.view.z,
+    v = E.view,
+    X = (x: number) => (x - v.x) * z,
+    Y = (y: number) => (y - v.y) * z,
+    list = m.npcs.filter(n => n.f === E.floor),
+    sel = curNpc(),
+    t = E.preview ? previewTime() : 0;
+  /* position et regard de chaque PNJ (au repos ou à l'instant de l'aperçu) */
+  const at = list.map(n => {
+    const tl = E.preview ? tls.get(n.id) : undefined;
+    const [x, y] = tl ? posAt(tl, t) : [n.x, n.y],
+      face = tl ? faceAt(n, tl, t) : baseFace(m, n);
+    return { n, x, y, face };
+  });
+  if (z >= 6)
+    for (const a of at) {
+      const n = a.n,
+        on = n === sel;
+      if (a.x < x0 - 20 || a.x > x1 + 20 || a.y < y0 - 20 || a.y > y1 + 20) continue;
+      const k = kindOf(n.kind),
+        pts = conePoly(m, n.f, a.x, a.y, a.face, n.fov, n.range);
+      ctx.beginPath();
+      pts.forEach((p, i) => (i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))));
+      ctx.closePath();
+      ctx.fillStyle = on ? 'rgba(255,209,102,.34)' : 'rgba(255,209,102,.14)';
+      ctx.fill();
+      if (on) {
+        ctx.strokeStyle = k.col;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+      /* PNJ sans ronde : extrémités du balayage du regard */
+      if (on && !n.route.length && (n.sweep || 0) > 0) {
+        const base = ((n.face ?? 0) * Math.PI) / 180,
+          sw = ((n.sweep || 0) * Math.PI) / 180;
+        ctx.strokeStyle = 'rgba(255,200,80,.9)';
+        ctx.setLineDash([4, 3]);
+        for (const b of [base - sw, base + sw]) {
+          ctx.beginPath();
+          ctx.moveTo(X(n.x), Y(n.y));
+          ctx.lineTo(X(n.x) + Math.cos(b) * n.range * z, Y(n.y) + Math.sin(b) * n.range * z);
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+      }
+    }
+  /* rondes : tronçons, flèches, points numérotés et attentes */
+  if (z >= 5)
+    for (const n of list) {
+      if (!n.route.length) continue;
+      const on = n === sel;
+      if (!on && z < 8) continue;
+      const info = analyzeRoute(m, n),
+        legs = info.legs.concat(info.back);
+      ctx.lineWidth = on ? 2.5 : 1.5;
+      for (const [li, l] of legs.entries()) {
+        const closing = li >= info.legs.length,
+          bad = !l.ok;
+        ctx.strokeStyle = bad ? '#ef4444' : kindOf(n.kind).col;
+        ctx.globalAlpha = on ? 0.95 : 0.4;
+        ctx.setLineDash(bad ? [4, 4] : closing ? [7, 5] : []);
+        ctx.beginPath();
+        l.pts.forEach((p, i) => (i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))));
+        ctx.stroke();
+        ctx.setLineDash([]);
+        /* flèche au milieu du tronçon */
+        if (on && l.pts.length > 1 && z >= 10) {
+          const mid = Math.floor((l.pts.length - 1) / 2),
+            a = l.pts[mid],
+            b = l.pts[mid + 1] || l.pts[mid],
+            ang = Math.atan2(b[1] - a[1], b[0] - a[0]),
+            cx = X((a[0] + b[0]) / 2),
+            cy = Y((a[1] + b[1]) / 2),
+            r = Math.max(4, z * 0.3);
+          ctx.fillStyle = bad ? '#ef4444' : '#fff';
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r);
+          ctx.lineTo(cx + Math.cos(ang + 2.5) * r, cy + Math.sin(ang + 2.5) * r);
+          ctx.lineTo(cx + Math.cos(ang - 2.5) * r, cy + Math.sin(ang - 2.5) * r);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+      if (z < 8) continue;
+      n.route.forEach((p, i) => {
+        const bad = info.bad.includes(i),
+          cur = on && E.rpSel === i,
+          r = Math.max(5, z * 0.34);
+        ctx.fillStyle = bad ? '#ef4444' : on ? '#fff' : '#9aa7bd';
+        ctx.beginPath();
+        ctx.arc(X(p.x), Y(p.y), r + (cur ? 2 : 0), 0, Math.PI * 2);
+        ctx.fill();
+        if (cur) {
+          ctx.strokeStyle = '#ffd166';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+        if (z >= 12 && on) {
+          ctx.fillStyle = bad ? '#fff' : '#111';
+          ctx.font = 'bold ' + Math.floor(r * 1.15) + 'px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(i + 1), X(p.x), Y(p.y) + 1);
+          if ((p.wait || 0) > 0) {
+            ctx.font = 'bold 11px sans-serif';
+            ctx.fillStyle = '#ffd166';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText((p.wait || 0) + ' s', X(p.x), Y(p.y) - r - 1);
+          }
+        }
+      });
+    }
+  /* repères des PNJ */
+  for (const a of at) {
+    const n = a.n,
+      k = kindOf(n.kind),
+      cx = X(a.x),
+      cy = Y(a.y);
+    if (a.x < x0 - 1 || a.x > x1 + 2 || a.y < y0 - 1 || a.y > y1 + 2) continue;
+    const r = Math.max(3, z * 0.42);
+    ctx.fillStyle = k.col;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = n === sel ? '#ffd166' : '#fff';
+    ctx.lineWidth = n === sel ? 3 : 1.5;
+    ctx.stroke();
+    if (z >= 14) {
+      ctx.font = Math.floor(z * 0.55) + 'px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#fff';
+      ctx.fillText(k.icon, cx, cy + 1);
+    }
+    if (z >= 14 || n === sel) {
+      ctx.font = 'bold 11px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#fff';
+      ctx.strokeStyle = 'rgba(0,0,0,.7)';
+      ctx.lineWidth = 3;
+      ctx.strokeText(n.name, cx, cy + r + 2);
+      ctx.fillText(n.name, cx, cy + r + 2);
+    }
+  }
+}
 
 /** Copie, coupe ou efface la sélection (renvoie le nombre de cases concernées) */
 export function selAction(a: 'copy' | 'cut' | 'clear'): number {
