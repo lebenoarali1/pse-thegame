@@ -60,6 +60,13 @@ export const DOOR_KINDS: [string, string][] = [
   ['E', 'Porte déverrouillée']
 ];
 export const DIRS = ['Nord', 'Est', 'Sud', 'Ouest'];
+/** Les quatre héros : clé du moteur et prénom affiché */
+export const HEROES: [string, string][] = [
+  ['kevin', 'Kévin'],
+  ['nadege', 'Nadia'],
+  ['marc', 'Djibril'],
+  ['jordan', 'Max']
+];
 
 export const OBJ_TYPES: ObjType[] = [
   {
@@ -146,7 +153,16 @@ export const OBJ_TYPES: ObjType[] = [
     icon: '🚩',
     group: 'Lieux',
     pure: true,
-    props: [{ key: 'name', label: 'Nom', kind: 'text', def: '' }]
+    props: [
+      { key: 'name', label: 'Nom', kind: 'text', def: '' },
+      {
+        key: 'hero',
+        label: 'Héros qui part d’ici',
+        kind: 'choice',
+        def: '',
+        choices: [['', 'Au choix du jeu'], ...HEROES]
+      }
+    ]
   },
   {
     key: 'stairs',
@@ -385,12 +401,10 @@ export function describe(m: MapDef, o: MapObject): string {
     (kind || t?.label || o.type) + nm + ' · ' + (m.floors[o.f]?.name ?? '?') + ' (' + o.x + ', ' + o.y + ')'
   );
 }
-/** Remarques sur les objets d'une carte (escaliers et gaines sans lien, sorties en double) */
+/** Escaliers et gaines qui ne sont reliés à rien */
+export const unlinked = (m: MapDef): MapObject[] =>
+  m.objects.filter(o => (o.type === 'stairs' || o.type === 'vent') && !partnerOf(m, o));
+/** Remarques sur les objets d'une carte (escaliers et gaines sans lien) */
 export function checkObjects(m: MapDef): string[] {
-  const out: string[] = [];
-  for (const o of m.objects) {
-    if ((o.type === 'stairs' || o.type === 'vent') && !partnerOf(m, o))
-      out.push(describe(m, o) + ' n’est relié à rien');
-  }
-  return out;
+  return unlinked(m).map(o => describe(m, o) + ' n’est relié à rien');
 }

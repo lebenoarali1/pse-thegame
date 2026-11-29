@@ -163,6 +163,15 @@ body.calm #alertfx.on{box-shadow:inset 0 0 90px 14px rgba(255,40,40,.55)}
 .edt.tool{padding:0 12px}
 #edStatus{display:flex;gap:12px;flex-wrap:wrap;padding:3px 10px;font-size:12px;color:var(--mu);background:#0d111d}
 #edMsg{color:var(--cy);margin-left:auto}
+#edCheck{background:none;border:1px solid currentColor;border-radius:10px;padding:1px 9px;font-size:12px;cursor:pointer;color:var(--mu)}
+#edCheck:empty{display:none}
+#edCheck.good{color:#34d399}
+#edCheck.warn{color:#ffb454}
+#edCheck.bad{color:#ff6b6b}
+.edhint.ok{color:#34d399}
+.edver{align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:6px 8px}
+.edver small{display:block;color:var(--mu)}
+.edissue{text-align:left;justify-content:flex-start}
 .edsmall{height:30px;min-width:0;font-size:13px;margin-left:8px}
 .edsw{display:inline-block;width:16px;height:16px;border-radius:4px;border:1px solid rgba(255,255,255,.35);margin-right:6px;vertical-align:middle;flex:none}
 .edisoWrap{position:relative;height:calc(100dvh - 200px);min-height:240px;background:#070a12;border-radius:10px;overflow:hidden;margin-top:8px}

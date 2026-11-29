@@ -32,6 +32,8 @@ import {
   splitAfter
 } from './editorNpcs';
 import { NPC_KINDS, NPC_MODES, analyzeRoute, dur, kindOf, modeOf } from './mapNpcs';
+import { checkAll, playable, summary, type Issue, type Report } from './mapCheck';
+import { addVersion, clearVersions, deleteVersion, getVersion, listVersions } from './mapHistory';
 import {
   autoLinkSel,
   currentSel,
@@ -158,6 +160,177 @@ function mutate(fn: (m: MapDef) => MapDef | null, ok: string): boolean {
   return true;
 }
 
+/* Contrôle de la carte : pastille de l'état, remarques, chemin du départ à la sortie */
+let chKey = '',
+  chTimer = 0;
+/** Recalcule le contrôle un instant après la dernière modification (pas à chaque survol) */
+function queueCheck(now = false) {
+  const k =
+    E.cur.id + '|' + E.cur.updated + '|' + E.undo.length + '|' + E.redo.length + '|' + E.cur.floors.length;
+  if (k === chKey && !now) return;
+  chKey = k;
+  if (now) {
+    runCheck();
+    return;
+  }
+  if (chTimer) return;
+  chTimer = window.setTimeout(() => {
+    chTimer = 0;
+    runCheck();
+  }, 300);
+}
+let report: Report | null = null;
+function runCheck(): Report {
+  report = checkAll(E.cur);
+  E.path = report.path;
+  const b = $('edCheck'),
+    e = report.issues.filter(i => i.level === 'error').length,
+    w = report.issues.length - e;
+  b.textContent = !e && !w ? '✔ Jouable' : (e ? '❌ ' + e : '') + (e && w ? ' · ' : '') + (w ? '⚠ ' + w : '');
+  b.className = e ? 'bad' : w ? 'warn' : 'good';
+  redraw();
+  return report;
+}
+/** Montre une case : change d'étage, la centre et pose un repère rouge */
+function goTo(at: [number, number, number]) {
+  closePanel();
+  E.floor = Math.min(at[0], E.cur.floors.length - 1);
+  E.mark = at;
+  const cv = $('edCv');
+  E.view.x = at[1] + 0.5 - cv.clientWidth / E.view.z / 2;
+  E.view.y = at[2] + 0.5 - cv.clientHeight / E.view.z / 2;
+  actKey = floorsKey = '';
+  refresh();
+  redraw();
+}
+/** Panneau du contrôle : bilan, remarques (chacune mène à son endroit), chemin du départ à la sortie */
+function showCheck() {
+  const r = runCheck();
+  panel('🔍 Contrôle de la carte', b => {
+    b.append(el('p', playable(r) && !r.issues.length ? 'edhint ok' : 'edhint', summary(r)));
+    const floors = new Set(r.path.map(c => c[0])).size;
+    b.append(
+      el(
+        'p',
+        'edhint',
+        'Départs : ' +
+          r.starts +
+          ' · Sorties : ' +
+          r.exits +
+          (r.path.length
+            ? ' · chemin de ' + r.path.length + ' cases' + (floors > 1 ? ' sur ' + floors + ' étages' : '')
+            : '')
+      )
+    );
+    r.issues.forEach((i: Issue, n) => {
+      const row = btn(
+        (i.level === 'error' ? '❌ ' : '⚠ ') + i.text,
+        () => i.at && goTo(i.at),
+        'edIssue' + n,
+        'edb edwide edissue'
+      );
+      b.append(row);
+    });
+    if (r.path.length)
+      b.append(
+        btn(
+          E.showPath ? 'Masquer le chemin du départ à la sortie' : 'Montrer le chemin du départ à la sortie',
+          () => {
+            E.showPath = !E.showPath;
+            closePanel();
+            redraw();
+            msg(E.showPath ? 'Chemin en vert : départ en vert, sortie en jaune.' : '');
+          },
+          'edPathToggle',
+          'edb edwide'
+        )
+      );
+    b.append(btn('↻ Revérifier', showCheck, 'edCheckAgain', 'edb edwide'));
+  });
+}
+/** Date courte d'une version */
+const when = (t: number) =>
+  new Date(t).toLocaleString('fr-FR', {
+    day: '2-digit',
+    month: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+/** Panneau des versions : enregistrer, restaurer, supprimer */
+function showVersions() {
+  panel('🕘 Versions de la carte', b => {
+    if (E.cur.builtin) {
+      b.append(el('p', 'edhint', 'Modèle livré : modifiez-le d’abord, votre copie aura son historique.'));
+      return;
+    }
+    b.append(
+      el(
+        'p',
+        'edhint',
+        'Une version automatique est gardée toutes les 10 minutes de travail, huit versions au plus : les automatiques les plus anciennes partent d’abord.'
+      )
+    );
+    const lab = input('text', '', 'edVerLabel');
+    lab.maxLength = 40;
+    lab.placeholder = 'Nom (facultatif)';
+    b.append(
+      labelled('Nom de la version', lab),
+      btn(
+        '💾 Enregistrer la version actuelle',
+        () => {
+          flush();
+          const v = addVersion(E.cur, lab.value.trim(), false);
+          msg(v ? 'Version enregistrée.' : 'Identique à la dernière version.');
+          showVersions();
+        },
+        'edVerSave',
+        'edb edwide'
+      )
+    );
+    const list = listVersions(E.cur.id);
+    if (!list.length) b.append(el('p', 'edhint', 'Aucune version pour l’instant.'));
+    list.forEach((v, i) => {
+      const row = el('div', 'edrow edver'),
+        txt = el('div', '', v.label || (v.auto ? 'Sauvegarde automatique' : 'Version')),
+        sm = el(
+          'small',
+          '',
+          when(v.t) + ' · ' + meta(v.map.w, v.map.h, v.map.floors.length) + ' · ' + v.map.npcs.length + ' PNJ'
+        );
+      txt.append(sm);
+      row.append(
+        txt,
+        btn('Restaurer', () => restoreVersion(v.id), 'edVerRestore' + i),
+        btn(
+          '🗑',
+          () => {
+            deleteVersion(E.cur.id, v.id);
+            showVersions();
+          },
+          'edVerDel' + i,
+          'edb danger'
+        )
+      );
+      b.append(row);
+    });
+  });
+}
+/** Remplace la carte par une version (l'état actuel est gardé comme version, et l'annulation reste possible) */
+function restoreVersion(vid: string) {
+  const v = getVersion(E.cur.id, vid);
+  if (!v) return;
+  flush();
+  addVersion(E.cur, 'Avant la restauration', false);
+  const same = v.map.w === E.cur.w && v.map.h === E.cur.h;
+  mutate(
+    m => ({ ...cloneMap(v.map), id: m.id, name: m.name, builtin: false, updated: Date.now() }),
+    'Version restaurée.'
+  );
+  closePanel();
+  if (!same) fitView();
+  queueCheck(true);
+}
+
 /* Barre d'état, étages, palette */
 let floorsKey = '',
   palKey = '',
@@ -199,6 +372,7 @@ function refresh() {
     bn.dataset.k = 'tpl';
     bn.textContent = m.builtin ? 'Modèle livré : toute modification crée votre copie.' : '';
   }
+  queueCheck();
   const fk = m.floors.map(f => f.name).join('|') + '#' + E.floor;
   if (fk !== floorsKey) {
     floorsKey = fk;
@@ -1039,8 +1213,14 @@ function openMap(m: MapDef) {
   floorsKey = palKey = actKey = '';
   if (!m.builtin) setLastMap(m.id);
   else setLastMap('');
+  E.mark = null;
+  E.showPath = false;
+  /* version d'ouverture : l'état d'avant le travail de la séance */
+  E.lastAuto = Date.now();
+  if (!m.builtin) addVersion(m, 'À l’ouverture', true, Date.now(), false);
   resizeCv();
   fitView();
+  queueCheck(true);
   refresh();
   msg('');
 }
@@ -1490,6 +1670,8 @@ function showMore() {
     const act = (t: string, fn: () => void, id: string, cls = 'edb edwide') => b.append(btn(t, fn, id, cls));
     act('➕ Nouvelle carte', showNew, 'edMoreNew');
     act('📐 Taille de la carte', showSize, 'edMoreSize');
+    act('🔍 Contrôler la carte', showCheck, 'edMoreCheck');
+    act('🕘 Versions', showVersions, 'edMoreHist');
     act('🏢 Étages', showFloors, 'edMoreFloors');
     act('🎨 Matières de sol', showMaterials, 'edMoreMat');
     act('👁 Aperçu isométrique', showIso, 'edMoreIso');
@@ -1507,6 +1689,7 @@ function showMore() {
           d.textContent = 'Confirmer la suppression';
           return;
         }
+        clearVersions(E.cur.id);
         deleteMap(E.cur.id);
         closePanel();
         openMap(startMap());
@@ -1562,6 +1745,7 @@ hooks.detached = () => {
 $('bEditor').onclick = openEditor;
 $('edClose').onclick = closeEditor;
 $('edLibBtn').onclick = showLibrary;
+$('edCheck').onclick = showCheck;
 $('edMoreBtn').onclick = showMore;
 $('edUndo').onclick = () => {
   undoStep();

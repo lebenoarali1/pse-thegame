@@ -15,6 +15,8 @@ Le jeu est écrit en TypeScript, en vrais modules ES (`src/game/*.ts`), construi
 | levels | niveaux du jeu (src/levels/*.json : 3 étages et interrupteurs) ; la carte en données (`#` mur, `.` sol, `1 2 3` portes niveaux 1 à 3, `U N` escaliers, `V` gaine, `X` ascenseur, `S` coffre, `T` terminal, `c r d p m b x` mobilier) |
 | maps | modèle pur des cartes de l'éditeur (format v2 : taille 8 à 100, 1 à 5 étages, objets, PNJ), validation, redimensionnement, étages, JSON, bibliothèque locale (localStorage `plansocial.maps.*`) |
 | mapTemplates | modèles livrés (démo, pot de départ, fichiers src/maps/*.json) |
+| mapCheck | contrôle d'une carte : départs, sortie, atteignabilité sur tous les étages (escaliers et gaines reliés), objets inaccessibles, remarques sur les PNJ, chemin du départ à la sortie |
+| mapHistory | historique des versions d'une carte dans le navigateur (huit au plus, automatiques espacées de 10 minutes) |
 | mapNpcs | PNJ des cartes de l'éditeur : types, chemins à pied (Dijkstra), analyse d'une ronde (durée du tour, points inaccessibles), trajectoire horodatée pour l'aperçu, cônes de vision, déplacement avec une sélection |
 | mapObjects | objets des cartes de l'éditeur : types et propriétés, synchronisation avec les cases (`syncObjects`), liens entre escaliers et gaines, contrôles |
 | gridOps | opérations pures sur des grilles de caractères (miroir, rotation, ligne, rectangle) |

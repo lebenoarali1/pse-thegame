@@ -399,17 +399,17 @@ export function dur(s: number): string {
   const t = Math.round(s);
   return t >= 60 ? Math.floor(t / 60) + ' min ' + String(t % 60).padStart(2, '0') + ' s' : t + ' s';
 }
-/** Remarques sur les PNJ d'une carte : départ ou point dans un mur, point inaccessible */
-export function checkNpcs(m: MapDef): string[] {
-  const out: string[] = [];
-  for (const n of m.npcs) {
-    const where = ' (' + (m.floors[n.f]?.name ?? '?') + ')';
-    if (!walkable(m, n.f, Math.floor(n.x), Math.floor(n.y))) out.push(n.name + ' est dans un mur' + where);
-    const info = analyzeRoute(m, n);
-    for (const i of info.bad) out.push(n.name + ' : le point ' + (i + 1) + ' est inaccessible' + where);
-  }
+/** Remarques sur un PNJ : départ ou point dans un mur, point inaccessible */
+export function npcIssues(m: MapDef, n: MapNpc): string[] {
+  const out: string[] = [],
+    where = ' (' + (m.floors[n.f]?.name ?? '?') + ')';
+  if (!walkable(m, n.f, Math.floor(n.x), Math.floor(n.y))) out.push(n.name + ' est dans un mur' + where);
+  for (const i of analyzeRoute(m, n).bad)
+    out.push(n.name + ' : le point ' + (i + 1) + ' est inaccessible' + where);
   return out;
 }
+/** Remarques sur les PNJ d'une carte */
+export const checkNpcs = (m: MapDef): string[] => m.npcs.flatMap(n => npcIssues(m, n));
 
 /** Déplace les PNJ dont le départ est dans un rectangle (x0, y0, x1, y1 inclus) de l'étage f, et les points de leur ronde situés dans ce rectangle */
 export function moveNpcsIn(

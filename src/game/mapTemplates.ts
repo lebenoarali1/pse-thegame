@@ -1,7 +1,7 @@
 /** Fichier : Cartes livrées avec le jeu (démo, pot de départ de Sam, cartes du dossier src/maps) : modèles en lecture seule de la bibliothèque */
 import demo from '../levels/demo.json';
 import { DEMO_CAFE, DEMO_SMK, DEMO_STAIRS, DEMO_VENTS, DEMO_ZONES } from './levelData';
-import { makeEnemies } from './castData';
+import { makeChars, makeEnemies } from './castData';
 import { PC_ACTIONS, link, makeObject, objectsAt, syncObjects } from './mapObjects';
 import { buildPartyMap, PARTY_ZONES } from './party/layout';
 import { checkMap, floorName, type MapDef, type MapNpc, type Zone } from './maps';
@@ -50,6 +50,13 @@ function demoObjects(m: MapDef) {
       }),
       id: en.id
     });
+  });
+  /* départs : la position de chaque héros au début de la démo */
+  makeChars((id, name, x, y, _sp, o) => ({ id, name, x, y, f: 0, ...o }) as never).forEach(c => {
+    const h = c as unknown as { id: string; name: string; x: number; y: number; f: number };
+    m.objects.push(
+      makeObject(m, 'spawn', h.f, Math.floor(h.x), Math.floor(h.y), { name: h.name, hero: h.id })
+    );
   });
   DEMO_SMK.forEach(
     (p, f) =>

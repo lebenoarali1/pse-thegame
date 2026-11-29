@@ -1,5 +1,6 @@
 /** Fichier : Éditeur de cartes : état partagé (carte ouverte, outil, caméra, sélection), annuler et rétablir, enregistrement automatique */
 import { syncObjects, type PropValue } from './mapObjects';
+import { AUTO_EVERY, addVersion } from './mapHistory';
 import {
   blankMap,
   cloneMap,
@@ -55,6 +56,13 @@ export const E = {
   npcRoute: false,
   rpSel: -1,
   npcKind: 'employe',
+  /** Repère rouge posé sur une case (étage, colonne, ligne) pour montrer une remarque du contrôle */
+  mark: null as [number, number, number] | null,
+  /** Chemin du départ à la sortie affiché sur la carte, et chemin trouvé par le dernier contrôle */
+  showPath: false,
+  path: [] as [number, number, number][],
+  /** Instant de la dernière version automatique de la carte ouverte */
+  lastAuto: 0,
   /** Aperçu animé des rondes : en marche, et vitesse de lecture */
   preview: false,
   previewSpeed: 1,
@@ -151,4 +159,9 @@ export function flush() {
   E.saveOk = saveMap(E.cur);
   if (!E.saveOk)
     hooks.msg('Enregistrement impossible : stockage plein. Exportez la carte pour ne rien perdre.');
+  else if (Date.now() - E.lastAuto >= AUTO_EVERY) {
+    /* historique : une version automatique au plus toutes les dix minutes de travail */
+    E.lastAuto = Date.now();
+    addVersion(E.cur, '', true);
+  }
 }

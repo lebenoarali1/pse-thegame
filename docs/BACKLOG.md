@@ -1,6 +1,6 @@
 # Backlog
 
-Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalités attendues. La version courante est la 1.36.
+Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalités attendues. La version courante est la 1.37.
 
 ## 1. Bilan : ce qui est en place
 
@@ -38,7 +38,8 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Mobile : portrait et paysage, boutons de 44 px, boutons secondaires regroupés sous le bouton chapeau ⚙
 - Musique d'ambiance adaptative (calme, tension, poursuite), volumes musique et effets
 
-### Fait récemment (1.18 à 1.36)
+### Fait récemment (1.18 à 1.37)
+- Éditeur de cartes, jalon 5 (première partie) : contrôle de la carte (départs, sortie, passages, PNJ, chemin du départ à la sortie) et historique des versions
 - Éditeur de cartes, jalon 4 : PNJ et rondes (pose, réglages, ronde point par point, durée du tour, alerte point inaccessible, cônes de vision, aperçu animé, démo livrée avec ses PNJ)
 - Éditeur de cartes, jalon 3 : objets et propriétés (interrupteurs, caméras, lieux, départs, ordinateurs, coffre, portes, mobilier orienté, escaliers et gaines reliés), liaison sur la carte, démo livrée avec ses objets
 - Éditeur de cartes, jalon 2 : ligne, rectangles, matières de sol par zone, miroir et rotation, tout sélectionner, aperçu isométrique, annulation sur 1000 pas
@@ -118,7 +119,7 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Réglage de difficulté du pot (seuil d'ivresse des managers, adresse au beer pong, durée de la mise à pied)
 - Sauvegarde automatique à chaque acte
 - Code d'accès : contrôle côté navigateur seulement (à déplacer côté serveur si le niveau doit rester secret)
-- Les cartes de l'éditeur ne se jouent pas encore : le moteur a une grille fixe (24 x 14 ou 60 x 40), à rendre dynamique au jalon 5
+- Les cartes de l'éditeur ne se jouent pas encore : le moteur a une grille fixe (24 x 14 ou 60 x 40), à rendre dynamique à la v1.38
 
 ### Pouvoirs inutiles (un par personnage)
 - Djibril : message misérable, les employés éclatent de rire et en discutent 25 s (en place, bouton 📨)
@@ -130,7 +131,7 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Revue des dialogues : relecture à voix haute des textes des niveaux à venir au fur et à mesure de leur écriture ; réactions de Sam à chaque acte de l'étage 14
 - Le mode god pourrait lever aussi la condition « corps assommé » du déguisement et du chariot (non fait : à décider)
 - Niveaux : créer les 20 niveaux (4 sous-sols, RDC, 15 étages) et les débloquer un par un ; aujourd'hui seule la démo est jouable
-- Éditeur de cartes, jalon 5 (1.37) : contrôles de validité (départs, sortie, escaliers appariés, accessibilité, PNJ dans un mur), « Jouer cette carte » en un clic avec grille dynamique, vérification du chemin départ vers sortie, historique des versions
+- Éditeur de cartes, jalon 5 deuxième partie (1.38) : « Jouer cette carte » en un clic (grille dynamique, héros aux départs, PNJ et rondes lus par le moteur, victoire à la sortie)
 - Navigation complète au clavier et libellés pour lecteur d'écran
 - Employés qui réagissent aux cris et objets qui tombent
 - Sprites et animations plus soignés

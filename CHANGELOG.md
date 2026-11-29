@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.37
+- Éditeur de cartes (jalon 5, première partie) : contrôle de la carte ; pastille d'état (jouable, erreurs, avertissements), remarques qui mènent à l'endroit concerné avec un repère rouge
+- Contrôles : départ et sortie présents, départ dans un mur, sortie inaccessible (escaliers et gaines reliés pris en compte, portes verrouillées signalées), escaliers sans lien, ordinateurs, coffres et lieux inaccessibles, PNJ dans un mur ou point de ronde inaccessible
+- Chemin du départ à la sortie affichable en vert sur tous les étages
+- Historique des versions : version à l'ouverture, version automatique toutes les 10 minutes de travail, enregistrement nommé, restauration annulable, huit versions par carte
+- Les départs 🚩 portent un héros (Kévin, Nadia, Djibril, Max) ; la démo livre ses quatre départs
+
 ## 1.36
 - Éditeur de cartes (jalon 4 sur 5) : PNJ et rondes ; outil 🧍 PNJ, sept types de PNJ à poser, déplacement par glissement, panneau de réglage (nom, type, vision, portée, vitesse, parcours, départ différé, pauses café et cigarette, regard et balayage des PNJ sans ronde)
 - Ronde tracée point par point (attentes, insertion, suppression, dernier point), tronçons calculés en suivant les murs, circuit, aller-retour ou parcours unique, durée d'un tour

@@ -226,6 +226,7 @@ export function draw() {
   }
   drawObjects(px, py, x0, y0, x1, y1);
   drawNpcs(x0, y0, x1, y1);
+  drawChecks();
   /* forme en cours de tracé */
   if (mode === 'shape' && shapeA && shapeB) {
     if (E.tool === 'zone') {
@@ -352,6 +353,10 @@ function commitShape() {
 cv.addEventListener('contextmenu', e => e.preventDefault());
 cv.addEventListener('pointerdown', e => {
   cv.setPointerCapture(e.pointerId);
+  if (E.mark) {
+    E.mark = null;
+    redraw();
+  }
   ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (ptrs.size === 2) {
     /* un second doigt : on annule le trait commencé, on passe en pincement */
@@ -773,6 +778,64 @@ function drawNpcs(x0: number, y0: number, x1: number, y1: number) {
       ctx.strokeText(n.name, cx, cy + r + 2);
       ctx.fillText(n.name, cx, cy + r + 2);
     }
+  }
+}
+
+/** Chemin du départ à la sortie et repère d'une remarque du contrôle */
+function drawChecks() {
+  const v = E.view,
+    z = v.z,
+    X = (x: number) => (x + 0.5 - v.x) * z,
+    Y = (y: number) => (y + 0.5 - v.y) * z;
+  if (E.showPath && E.path.length > 1) {
+    ctx.strokeStyle = '#34d399';
+    ctx.lineWidth = Math.max(2, z * 0.18);
+    ctx.setLineDash([8, 5]);
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    let on = false;
+    for (const [f, x, y] of E.path) {
+      if (f !== E.floor) {
+        on = false;
+        continue;
+      }
+      if (on) ctx.lineTo(X(x), Y(y));
+      else ctx.moveTo(X(x), Y(y));
+      on = true;
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+    const a = E.path[0],
+      b = E.path[E.path.length - 1];
+    for (const [c, col] of [
+      [a, '#34d399'],
+      [b, '#ffd166']
+    ] as const)
+      if (c[0] === E.floor) {
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(X(c[1]), Y(c[2]), Math.max(4, z * 0.3), 0, Math.PI * 2);
+        ctx.fill();
+      }
+  }
+  if (E.mark && E.mark[0] === E.floor) {
+    const [, x, y] = E.mark,
+      r = Math.max(10, z * 0.9);
+    ctx.strokeStyle = '#ff4d4d';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(X(x), Y(y), r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(X(x) - r - 6, Y(y));
+    ctx.lineTo(X(x) - r + 6, Y(y));
+    ctx.moveTo(X(x) + r - 6, Y(y));
+    ctx.lineTo(X(x) + r + 6, Y(y));
+    ctx.moveTo(X(x), Y(y) - r - 6);
+    ctx.lineTo(X(x), Y(y) - r + 6);
+    ctx.moveTo(X(x), Y(y) + r - 6);
+    ctx.lineTo(X(x), Y(y) + r + 6);
+    ctx.stroke();
   }
 }
 

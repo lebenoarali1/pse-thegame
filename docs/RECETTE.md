@@ -1,4 +1,4 @@
-# Recette 2 (version 1.36)
+# Recette 2 (version 1.37)
 
 Pour chaque ligne, touchez le bouton de la colonne Résultat : — (non testé), puis Oui, puis Non. Ajoutez un commentaire si besoin. Tout est mémorisé dans ce navigateur. Les boutons « Copier » en bas donnent un texte à me coller. Les résultats de la recette 1 sont conservés dans la page [Résultats recette](recette-resultats.html).
 
@@ -279,6 +279,22 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 23.11 | Copier, couper, coller, miroir, quart de tour et effacer emportent les PNJ dont le départ est dans la zone, avec leur ronde ; un PNJ collé reçoit un nouvel identifiant et un nom libre |
 | 23.12 | Dupliquer un PNJ, le supprimer (bouton ou touche Suppr), annuler et rétablir ; un PNJ d'un autre étage n'est plus choisi quand on change d'étage |
 | 23.13 | Les PNJ sont enregistrés dans la bibliothèque, exportés et importés (valeurs bornées) ; redimensionner décale les PNJ et abandonne ceux qui sortent de la carte |
+
+## 24. Éditeur de cartes : contrôle et versions
+
+| N° | À vérifier |
+|---|---|
+| 24.1 | Pastille dans la barre d'état : « ✔ Jouable », ou le nombre d'erreurs (❌) et d'avertissements (⚠) ; elle se met à jour un instant après chaque modification, annulation comprise |
+| 24.2 | Les départs sont les repères 🚩 (le moteur placera un héros à chacun) : sans départ, ou avec un départ dans un mur, la carte n'est pas jouable ; sans case ⬆ Sortie non plus |
+| 24.3 | Toucher la pastille ouvre le contrôle : bilan, nombre de départs et de sorties, longueur du chemin et nombre d'étages traversés, une ligne par remarque |
+| 24.4 | Toucher une remarque change d'étage, centre la carte et pose un repère rouge sur la case concernée ; le repère disparaît au prochain toucher |
+| 24.5 | Sortie inaccessible (murée, ou sans escalier relié) : erreur ; chemin qui passe par une porte verrouillée : avertissement ; les portes bleue, rouge, direction, digicode, vitrée et déverrouillée se franchissent |
+| 24.6 | Avertissements : escalier ou gaine sans lien, ordinateur, coffre ou lieu inaccessible depuis le départ, PNJ dans un mur, point de ronde inaccessible |
+| 24.7 | « Montrer le chemin » : trait vert pointillé du départ (rond vert) à la sortie (rond jaune), sur chaque étage traversé, escaliers et gaines compris |
+| 24.8 | La démo livrée n'a aucune erreur ; ses quatre départs portent le nom du héros qui en part |
+| 24.9 | ⋯ Actions, 🕘 Versions : un modèle livré n'a pas d'historique ; une carte à vous garde une version « À l'ouverture » et une version automatique toutes les 10 minutes de travail, huit au plus (les automatiques partent d'abord) |
+| 24.10 | 💾 Enregistrer la version actuelle, avec un nom facultatif ; une carte identique à la dernière version n'est pas enregistrée deux fois |
+| 24.11 | Restaurer remplace la carte (le nom actuel est gardé), garde l'état d'avant dans une version « Avant la restauration » et reste annulable ; 🗑 supprime une version ; supprimer la carte supprime son historique |
 
 ## 8. Dialogues
 
