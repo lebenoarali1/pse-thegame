@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.39
+- Dix cartes de bureaux livrées, inspirées de plans d'étages : cinq plans (petit plateau avec terrasse, plateau parquet en trapèze, grand plateau ouvert avec atrium, rez-de-chaussée du siège, siège sur deux étages avec escalier et gaine), chacun sans puis avec PNJ (vigiles, manager, DRH, assistante, employés, caméras)
+- Menu « Choix du niveau » : « Cartes de bureaux (10 plans) » protégé par le code 1234 ; une fois le code saisi, les dix cartes se jouent d'un toucher et apparaissent aussi dans la bibliothèque de l'éditeur (modèles livrés, à dupliquer pour les modifier)
+- Moquette en neuf couleurs au choix (bleue, grise, rouge, verte, orange, violette, beige, turquoise, jaune) ; la terrasse et la pelouse existaient déjà dans les matières
+- Six nouveaux éléments de case : cloison vitrée (solide, on voit à travers), table de réunion (les cases voisines se raccordent), fontaine à eau, armoire, canapé, pouf
+- Cartes jouées : étiquette « SORTIE ⬆ » sur la sortie, défaite de Kévin sans la fin de la démo (l'équipe continue sans lui)
+- Générateur des cartes livrées (scripts/gen-maps.ts) avec contrôle automatique : jouable, rondes sans point inaccessible, aucun PNJ ni caméra ne voit un départ
 ## 1.38
 - Éditeur de cartes (jalon 5, deuxième partie) : bouton ▶ « Jouer cette carte » (barre du haut et menu ⋯) ; la carte est contrôlée (erreurs : le contrôle s'ouvre, avertissements : on peut jouer quand même), copiée à part puis le jeu se recharge dessus
 - Moteur à grille dynamique : taille et nombre d'étages de la carte, héros posés sur les départs 🚩 (ceux qui portent un héros d'abord), PNJ avec leur ronde, leur regard, leur départ différé, caméras, escaliers et gaines reliés, interrupteur, lieux, ordinateurs et leurs actions de menu

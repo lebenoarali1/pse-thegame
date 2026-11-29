@@ -2,6 +2,7 @@
 import { H, NF, OFFY, PARTY, W, isoV, offx, vdim, wcell } from './utils';
 import { STY, ch, vch, zoneOf } from './levelData';
 import { poly } from './renderShapes';
+import { isCarpet } from './maps';
 /* rendu : floors pré-rendus */
 export const FLOORC: HTMLCanvasElement[] = [];
 /** Dessine une case de sol en losange */
@@ -79,7 +80,7 @@ function edgeShade(g: CanvasRenderingContext2D, p1: number[], p2: number[], c: n
 /** Détails de matière d'une case de sol selon la zone (fibres, joints, veines, mouchetures) */
 function groundDetail(g: CanvasRenderingContext2D, z: string, x: number, y: number, sx: number, sy: number) {
   const r1 = hash(x, y, 1);
-  if (z === 'carpet' || z === 'corridor') {
+  if (isCarpet(z) || z === 'corridor') {
     for (let k = 0; k < 6; k++) {
       g.fillStyle = k % 2 ? 'rgba(255,255,255,.045)' : 'rgba(0,0,0,.06)';
       g.fillRect(sx + (hash(x, y, k + 3) - 0.5) * 44, sy + 16 + (hash(x, y, k + 9) - 0.5) * 20, 2.5, 1);
@@ -164,7 +165,7 @@ export function buildFloor(f: number) {
       if (c === ' ' || c === '#') continue;
       const [wx, wy] = wcell(x, y);
       const z = zoneOf(f, wx, wy),
-        col = STY[z][(x + y) & 1];
+        col = (STY[z] || STY.carpet)[(x + y) & 1];
       diamond(g, x, y, col);
       const h = ((x * 73 + y * 151) % 11) / 11;
       g.globalAlpha = 0.05 + h * 0.05;

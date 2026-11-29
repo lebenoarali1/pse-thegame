@@ -38,7 +38,8 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Mobile : portrait et paysage, boutons de 44 px, boutons secondaires regroupés sous le bouton chapeau ⚙
 - Musique d'ambiance adaptative (calme, tension, poursuite), volumes musique et effets
 
-### Fait récemment (1.18 à 1.38)
+### Fait récemment (1.18 à 1.39)
+- Dix cartes de bureaux livrées (cinq plans, avec et sans PNJ) derrière le code 1234, moquettes de neuf couleurs, six nouveaux éléments de décor (cloison vitrée, table de réunion, fontaine à eau, armoire, canapé, pouf)
 - Éditeur de cartes, jalon 5 (deuxième partie) : « Jouer cette carte » en un clic (moteur à grille dynamique, héros aux départs, PNJ et rondes, caméras, escaliers, PC, victoire à la sortie, limite de taille de jeu)
 - Éditeur de cartes, jalon 5 (première partie) : contrôle de la carte (départs, sortie, passages, PNJ, chemin du départ à la sortie) et historique des versions
 - Éditeur de cartes, jalon 4 : PNJ et rondes (pose, réglages, ronde point par point, durée du tour, alerte point inaccessible, cônes de vision, aperçu animé, démo livrée avec ses PNJ)

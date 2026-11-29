@@ -98,7 +98,7 @@ export const pointAt = (n: MapNpc, x: number, y: number): number =>
   n.route.findIndex(p => Math.floor(p.x) === x && Math.floor(p.y) === y);
 
 /** Cases infranchissables (mêmes que le moteur) */
-const SOLID = new Set('# crdpmbTSxBPoWke'.split(''));
+const SOLID = new Set('# crdpmbTSxBPoWkeGMwaFu'.split(''));
 /** Cases qui arrêtent le regard (les portes fermées aussi) */
 const BLOCK = new Set('# cr1234'.split(''));
 /** La case est-elle franchissable à pied ? */

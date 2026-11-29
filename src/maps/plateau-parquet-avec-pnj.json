@@ -1,0 +1,789 @@
+{
+ "v": 2,
+ "id": "livre-plateau-parquet-avec",
+ "name": "Plateau parquet · avec PNJ",
+ "w": 62,
+ "h": 38,
+ "floors": [
+  {
+   "name": "Plateau",
+   "rows": [
+    "                                                              ",
+    " ############################################################ ",
+    " #...........#....#....#.........#.........#.....#...S.#....# ",
+    " #.p.......p.#Td..#WWWW#rrrrrrrr.#xmwxx...p#.....#.....#.T..# ",
+    " #....MMM....#....#....#.........#.........#.MMM.#.dT..#ddd.# ",
+    " #....MMM....#....#....#.........#.........#.....#.....#....# ",
+    " #....MMM....#dd..#....#.........#.uMMMu...#.....#.....#....# ",
+    " #....MMM....#....#....#.........#.........#F...p#.....#....# ",
+    " #....MMM....#....#x..x#a...T..a.#..u.u....#.....#a...p#...p# ",
+    " #....MMM....#....#....#.........#.........#.....#.....#....# ",
+    " #....MMM....###g####g######1#########g#######1#####3####g### ",
+    " #....MMM....g..............................................X ",
+    " #....MMM....G..............................................X ",
+    " #....MMM....G....#####1######.########.GGgGGG..............# ",
+    " #....MMM....G....#..........#.#WW.WW.#.G....G..............# ",
+    " #.p.......aaG....#rrrr...aa.#.#......#.GuMM.G.......Td..dd.# ",
+    " #...........G....#..........#.#.....x#.G.MMuG.......dd..dd.# ",
+    " #############....#.......T..#.###g####.G....G..............# ",
+    " #................#..........#..........GGGGGG.......MMMMMM.# ",
+    " #.p........a.....#..........#..p.....p.G....G.....GGGGGGGGG# ",
+    " #..Td...dd...FF..#.....w....1...kkkkk..G.MM.g.FFF.G........# ",
+    " #..dd...dd.......#..........#...kkkkk..G....G.....Gp.......# ",
+    " #............u.u.#..........#..p.....p.GGGGGGu.u..g.Td..dd.# ",
+    " #................#xxx.....a.#....................uG.dd..dd.# ",
+    " #..dd..ddd.......#..........#.....................G........# ",
+    " #................##GGGGGGGGG#.....................G........# ",
+    " #######...........G.p..w..p.G.GGGGGGGgGGGGGG......G###g##### ",
+    "       #######.....g.....u...G.#............####g####......## ",
+    "             #######...u..F..G.#..MMMMMMMM..##.....##..T...## ",
+    "                   #######GGGG.#..MMMMMMMM..##..T..##.dddd.## ",
+    "                         #######............##.ddd.##......## ",
+    "                              #######.......##.....##......## ",
+    "                               #p   #######.##.....##......## ",
+    "                               ##################.p##a.....## ",
+    "                                             ##########....## ",
+    "                                                    # ####### ",
+    "                                                    ######### ",
+    "                                                              "
+   ],
+   "zones": [
+    [
+     1,
+     1,
+     60,
+     36,
+     "wood"
+    ],
+    [
+     2,
+     2,
+     12,
+     16,
+     "carpet_grey"
+    ],
+    [
+     14,
+     2,
+     17,
+     9,
+     "carpet_orange"
+    ],
+    [
+     19,
+     2,
+     22,
+     9,
+     "tile"
+    ],
+    [
+     24,
+     2,
+     32,
+     9,
+     "server"
+    ],
+    [
+     34,
+     2,
+     42,
+     9,
+     "lino"
+    ],
+    [
+     44,
+     2,
+     48,
+     9,
+     "wood"
+    ],
+    [
+     50,
+     2,
+     54,
+     9,
+     "wood"
+    ],
+    [
+     56,
+     2,
+     59,
+     9,
+     "carpet_beige"
+    ],
+    [
+     19,
+     14,
+     28,
+     24,
+     "concrete"
+    ],
+    [
+     32,
+     14,
+     37,
+     16,
+     "tile"
+    ],
+    [
+     41,
+     14,
+     44,
+     17,
+     "carpet_green"
+    ],
+    [
+     41,
+     19,
+     44,
+     21,
+     "carpet_green"
+    ],
+    [
+     46,
+     19,
+     50,
+     23,
+     "carpet_yellow"
+    ],
+    [
+     13,
+     19,
+     17,
+     23,
+     "carpet_yellow"
+    ],
+    [
+     52,
+     20,
+     59,
+     25,
+     "carpet_teal"
+    ],
+    [
+     20,
+     26,
+     28,
+     28,
+     "grass"
+    ],
+    [
+     32,
+     27,
+     43,
+     32,
+     "carpet_grey"
+    ],
+    [
+     46,
+     28,
+     50,
+     33,
+     "carpet_purple"
+    ],
+    [
+     53,
+     27,
+     58,
+     35,
+     "carpet_orange"
+    ]
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "id": "olng4n",
+   "type": "spawn",
+   "f": 0,
+   "x": 3,
+   "y": 23,
+   "props": {
+    "name": "Départ",
+    "hero": "kevin"
+   }
+  },
+  {
+   "id": "obru4n",
+   "type": "spawn",
+   "f": 0,
+   "x": 4,
+   "y": 23,
+   "props": {
+    "name": "Départ",
+    "hero": "nadege"
+   }
+  },
+  {
+   "id": "oby0sp",
+   "type": "spawn",
+   "f": 0,
+   "x": 3,
+   "y": 25,
+   "props": {
+    "name": "Départ",
+    "hero": "marc"
+   }
+  },
+  {
+   "id": "o3ovqn",
+   "type": "spawn",
+   "f": 0,
+   "x": 5,
+   "y": 23,
+   "props": {
+    "name": "Départ",
+    "hero": "jordan"
+   }
+  },
+  {
+   "id": "obg0p3",
+   "type": "poi",
+   "f": 0,
+   "x": 36,
+   "y": 7,
+   "props": {
+    "kind": "cafe",
+    "name": "Cafétéria"
+   }
+  },
+  {
+   "id": "oxh4dh",
+   "type": "poi",
+   "f": 0,
+   "x": 24,
+   "y": 28,
+   "props": {
+    "kind": "smoke",
+    "name": "Terrasse fumeur"
+   }
+  },
+  {
+   "id": "orj4sv",
+   "type": "poi",
+   "f": 0,
+   "x": 20,
+   "y": 22,
+   "props": {
+    "kind": "print",
+    "name": "Imprimante"
+   }
+  },
+  {
+   "id": "ophn4g",
+   "type": "poi",
+   "f": 0,
+   "x": 7,
+   "y": 16,
+   "props": {
+    "kind": "meeting",
+    "name": "Grande salle"
+   }
+  },
+  {
+   "id": "o3a9lr",
+   "type": "switch",
+   "f": 0,
+   "x": 15,
+   "y": 12,
+   "props": {
+    "x0": -1,
+    "y0": -1,
+    "x1": -1,
+    "y1": -1
+   }
+  },
+  {
+   "id": "ouwzue",
+   "type": "safe",
+   "f": 0,
+   "x": 53,
+   "y": 2,
+   "props": {
+    "code": ""
+   }
+  },
+  {
+   "id": "ozkbrb",
+   "type": "pc",
+   "f": 0,
+   "x": 14,
+   "y": 3,
+   "props": {
+    "name": "accueil",
+    "a_door": true,
+    "a_notif": true,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": false,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": true
+   }
+  },
+  {
+   "id": "o62w36",
+   "type": "pc",
+   "f": 0,
+   "x": 57,
+   "y": 3,
+   "props": {
+    "name": "",
+    "a_door": true,
+    "a_notif": true,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": false,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": false
+   }
+  },
+  {
+   "id": "odqyvu",
+   "type": "pc",
+   "f": 0,
+   "x": 52,
+   "y": 4,
+   "props": {
+    "name": "direction",
+    "a_door": true,
+    "a_notif": false,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": false,
+    "a_print": false,
+    "a_eval": true,
+    "a_copies": true,
+    "a_disco": false,
+    "a_lights": false
+   }
+  },
+  {
+   "id": "o0u8kg",
+   "type": "pc",
+   "f": 0,
+   "x": 28,
+   "y": 8,
+   "props": {
+    "name": "serveur",
+    "a_door": true,
+    "a_notif": false,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": true,
+    "a_print": true,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": true,
+    "a_lights": false
+   }
+  },
+  {
+   "id": "o5il7x",
+   "type": "exit",
+   "f": 0,
+   "x": 60,
+   "y": 11,
+   "props": {}
+  },
+  {
+   "id": "of7dve",
+   "type": "exit",
+   "f": 0,
+   "x": 60,
+   "y": 12,
+   "props": {}
+  },
+  {
+   "id": "ohcbf7",
+   "type": "pc",
+   "f": 0,
+   "x": 53,
+   "y": 15,
+   "props": {
+    "name": "",
+    "a_door": true,
+    "a_notif": true,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": false,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": false
+   }
+  },
+  {
+   "id": "oa4x6w",
+   "type": "pc",
+   "f": 0,
+   "x": 26,
+   "y": 17,
+   "props": {
+    "name": "technique",
+    "a_door": true,
+    "a_notif": false,
+    "a_cafe": true,
+    "a_reu": true,
+    "a_cam": false,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": false
+   }
+  },
+  {
+   "id": "o2ny5h",
+   "type": "pc",
+   "f": 0,
+   "x": 4,
+   "y": 20,
+   "props": {
+    "name": "",
+    "a_door": true,
+    "a_notif": true,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": false,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": false
+   }
+  },
+  {
+   "id": "ogj4ky",
+   "type": "pc",
+   "f": 0,
+   "x": 53,
+   "y": 22,
+   "props": {
+    "name": "",
+    "a_door": true,
+    "a_notif": true,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": false,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": false
+   }
+  },
+  {
+   "id": "odu4bp",
+   "type": "pc",
+   "f": 0,
+   "x": 55,
+   "y": 28,
+   "props": {
+    "name": "",
+    "a_door": true,
+    "a_notif": true,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": false,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": false
+   }
+  },
+  {
+   "id": "omeqn5",
+   "type": "pc",
+   "f": 0,
+   "x": 48,
+   "y": 29,
+   "props": {
+    "name": "",
+    "a_door": true,
+    "a_notif": true,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": false,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": false
+   }
+  },
+  {
+   "id": "opybgd",
+   "type": "camera",
+   "f": 0,
+   "x": 14,
+   "y": 12,
+   "props": {
+    "angle": 0,
+    "sweep": 40,
+    "period": 10,
+    "fov": 60,
+    "range": 9
+   }
+  },
+  {
+   "id": "o8vg4k",
+   "type": "camera",
+   "f": 0,
+   "x": 59,
+   "y": 12,
+   "props": {
+    "angle": 180,
+    "sweep": 40,
+    "period": 10,
+    "fov": 60,
+    "range": 9
+   }
+  },
+  {
+   "id": "ob3rah",
+   "type": "camera",
+   "f": 0,
+   "x": 31,
+   "y": 25,
+   "props": {
+    "angle": 270,
+    "sweep": 40,
+    "period": 10,
+    "fov": 60,
+    "range": 9
+   }
+  }
+ ],
+ "npcs": [
+  {
+   "id": "nnewi2",
+   "name": "Roger",
+   "kind": "vigile",
+   "f": 0,
+   "x": 16.5,
+   "y": 12.5,
+   "fov": 84,
+   "range": 8,
+   "speed": 1,
+   "route": [
+    {
+     "x": 16.5,
+     "y": 12.5,
+     "wait": 1
+    },
+    {
+     "x": 45.5,
+     "y": 12.5,
+     "wait": 1
+    },
+    {
+     "x": 46.5,
+     "y": 24.5,
+     "wait": 1
+    },
+    {
+     "x": 31.5,
+     "y": 24.5,
+     "wait": 1
+    },
+    {
+     "x": 30.5,
+     "y": 15.5,
+     "wait": 1
+    }
+   ],
+   "loop": true,
+   "face": 0
+  },
+  {
+   "id": "nvxsuw",
+   "name": "Gilbert",
+   "kind": "vigile",
+   "f": 0,
+   "x": 16.5,
+   "y": 18.5,
+   "fov": 84,
+   "range": 8,
+   "speed": 1,
+   "route": [
+    {
+     "x": 16.5,
+     "y": 18.5,
+     "wait": 1
+    },
+    {
+     "x": 16.5,
+     "y": 12.5,
+     "wait": 1
+    },
+    {
+     "x": 16.5,
+     "y": 24.5,
+     "wait": 1
+    }
+   ],
+   "loop": true,
+   "face": 0,
+   "back": true
+  },
+  {
+   "id": "nhm2gh",
+   "name": "Vasseur",
+   "kind": "manager",
+   "f": 0,
+   "x": 55.5,
+   "y": 14.5,
+   "fov": 80,
+   "range": 8,
+   "speed": 1.2,
+   "route": [
+    {
+     "x": 55.5,
+     "y": 14.5,
+     "wait": 2
+    },
+    {
+     "x": 47.5,
+     "y": 24.5,
+     "wait": 3
+    }
+   ],
+   "loop": true,
+   "face": 0,
+   "back": true
+  },
+  {
+   "id": "nq1h1k",
+   "name": "Corinne",
+   "kind": "drh",
+   "f": 0,
+   "x": 58.5,
+   "y": 6.5,
+   "fov": 72,
+   "range": 8,
+   "speed": 1.1,
+   "route": [],
+   "loop": true,
+   "face": 90,
+   "sweep": 25,
+   "period": 8
+  },
+  {
+   "id": "nulmtf",
+   "name": "Nadine",
+   "kind": "assistante",
+   "f": 0,
+   "x": 16.5,
+   "y": 7.5,
+   "fov": 90,
+   "range": 7,
+   "speed": 1,
+   "route": [],
+   "loop": true,
+   "face": 0,
+   "sweep": 40,
+   "period": 8
+  },
+  {
+   "id": "nc3p3w",
+   "name": "Brigitte",
+   "kind": "employe",
+   "f": 0,
+   "x": 36.5,
+   "y": 7.5,
+   "fov": 70,
+   "range": 5,
+   "speed": 1,
+   "route": [
+    {
+     "x": 36.5,
+     "y": 7.5,
+     "wait": 6
+    },
+    {
+     "x": 38.5,
+     "y": 9.5,
+     "wait": 4
+    }
+   ],
+   "loop": true,
+   "face": 0,
+   "back": true,
+   "cafe": true
+  },
+  {
+   "id": "nwqvx3",
+   "name": "Patrick",
+   "kind": "employe",
+   "f": 0,
+   "x": 12.5,
+   "y": 21.5,
+   "fov": 70,
+   "range": 5,
+   "speed": 1,
+   "route": [],
+   "loop": true,
+   "face": 90,
+   "sweep": 30,
+   "period": 8
+  },
+  {
+   "id": "nu9qrs",
+   "name": "Sophie",
+   "kind": "employe",
+   "f": 0,
+   "x": 55.5,
+   "y": 17.5,
+   "fov": 70,
+   "range": 5,
+   "speed": 1,
+   "route": [],
+   "loop": true,
+   "face": 180,
+   "sweep": 30,
+   "period": 8
+  },
+  {
+   "id": "ngqeyf",
+   "name": "Thierry",
+   "kind": "employe",
+   "f": 0,
+   "x": 55.5,
+   "y": 24.5,
+   "fov": 70,
+   "range": 5,
+   "speed": 1,
+   "route": [],
+   "loop": true,
+   "face": 90,
+   "sweep": 30,
+   "period": 8,
+   "smoke": true
+  },
+  {
+   "id": "np1gdh",
+   "name": "Karim",
+   "kind": "employe",
+   "f": 0,
+   "x": 48.5,
+   "y": 32.5,
+   "fov": 70,
+   "range": 5,
+   "speed": 1,
+   "route": [],
+   "loop": true,
+   "face": 270,
+   "sweep": 30,
+   "period": 8
+  }
+ ],
+ "updated": 0
+}

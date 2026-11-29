@@ -180,12 +180,40 @@ export function partyMap(): MapDef {
   syncObjects(m);
   return m;
 }
-/** Tous les modèles livrés : démo, pot de départ, puis les cartes du dépôt */
-export function templates(): MapDef[] {
-  const shipped: MapDef[] = [];
+/** Les dix cartes de bureaux livrées (identifiants « livre-... ») sont derrière un code : le menu « Choix du niveau » les débloque pour la session */
+export const CARTES_KEY = 'plansocial.unlock.cartes';
+export const CARTES_CODE = '1234';
+export const cartesUnlocked = (): boolean => {
+  try {
+    return sessionStorage.getItem(CARTES_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
+/** Les plans, du plus petit au plus grand ; pour chacun la version sans PNJ puis avec PNJ */
+const PLAN_ORDER = [
+  'Petit plateau avec terrasse',
+  'Plateau parquet',
+  'Grand plateau ouvert',
+  'Rez-de-chaussée du siège',
+  'Siège sur deux étages'
+];
+/** Cartes du dossier src/maps, en lecture seule ; les cartes de bureaux livrées ne sortent que si `all` ou si le code a été saisi */
+export function shippedMaps(all = false): MapDef[] {
+  const out: MapDef[] = [];
   for (const d of Object.values(FILES)) {
     const m = checkMap(d);
-    if (typeof m !== 'string') shipped.push({ ...m, id: 'file-' + m.id, builtin: true });
+    if (typeof m !== 'string') out.push({ ...m, id: 'file-' + m.id, builtin: true });
   }
-  return [demoMap(), partyMap(), ...shipped];
+  const rank = (m: MapDef) => {
+    const i = PLAN_ORDER.indexOf(m.name.split(' · ')[0]);
+    return (i < 0 ? 99 : i) * 2 + (m.npcs.length ? 1 : 0);
+  };
+  return out
+    .filter(m => all || cartesUnlocked() || !m.id.startsWith('file-livre-'))
+    .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
+}
+/** Tous les modèles livrés : démo, pot de départ, puis les cartes du dépôt */
+export function templates(): MapDef[] {
+  return [demoMap(), partyMap(), ...shippedMaps()];
 }

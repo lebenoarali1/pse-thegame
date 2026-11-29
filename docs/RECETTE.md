@@ -1,4 +1,4 @@
-# Recette 2 (version 1.38)
+# Recette 2 (version 1.39)
 
 Pour chaque ligne, touchez le bouton de la colonne Résultat : — (non testé), puis Oui, puis Non. Ajoutez un commentaire si besoin. Tout est mémorisé dans ce navigateur. Les boutons « Copier » en bas donnent un texte à me coller. Les résultats de la recette 1 sont conservés dans la page [Résultats recette](recette-resultats.html).
 
@@ -222,7 +222,7 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 20.6 | Onglets d'étages (RDC, R+1 ...) : un toucher change d'étage ; 🏢 Étages permet de renommer, monter ▲, descendre ▼, dupliquer ⧉ et supprimer 🗑 (jamais le dernier ; 5 au maximum) |
 | 20.7 | ⋯ puis 📐 Taille de la carte : nouvelle largeur et hauteur, ancrage 3 x 3 (le contenu reste collé à un coin ou au centre), pourtour refait en option, prévisualisation du nombre d'objets qui sortiront de la carte ; Annuler revient à la taille précédente |
 | 20.8 | Zoom : boutons + et − (⤢ ajuste la carte à l'écran), molette, pincement à deux doigts ; le pincement ne peint rien ; un doigt peint, l'outil ✋ (ou clic droit, ou barre d'espace) déplace la vue |
-| 20.9 | Palette : crayon, remplir, pipette (reprend le type de la case touchée), sélection, coller, puis 27 types de cases groupés (structure, mobilier, passages, spécial) avec leur couleur |
+| 20.9 | Palette : crayon, remplir, pipette (reprend le type de la case touchée), sélection, coller, puis 34 types de cases groupés (structure, mobilier, passages, spécial) avec leur couleur |
 | 20.10 | Le nom de la carte se change en haut ; la barre du bas affiche la taille, le nombre d'étages, le zoom et les coordonnées de la case survolée |
 | 20.11 | ⋯ puis 📤 : export JSON (copier ou télécharger), import (coller le texte ou choisir un fichier) qui crée une nouvelle carte ; un JSON invalide est refusé avec un message |
 | 20.12 | ⋯ puis 🗑 Supprimer cette carte : demande une confirmation par un second appui ; impossible sur un modèle livré |
@@ -236,7 +236,7 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 21.1 | Outils ╱ Ligne, ▭ Rectangle (contour) et ▮ Rect. plein : on glisse d'un coin à l'autre, un aperçu coloré suit le doigt, la forme se pose au relâchement en une seule étape d'annulation ; un second doigt (pincement) annule la forme en cours |
 | 21.2 | Une forme tracée vers le haut ou la gauche donne les mêmes cases ; ce qui dépasse de la carte est ignoré |
 | 21.3 | Outil 🎨 Matière : la barre sous la carte affiche la matière courante ; glisser un rectangle pose une zone de sol (le sol vide prend la couleur de la matière), les zones existantes s'entourent de pointillés |
-| 21.4 | Le bouton de la matière (ou ⋯ puis 🎨 Matières de sol) ouvre la liste des 12 matières et les zones de l'étage : la plus haute recouvre les autres, ▲ ▼ changent l'ordre, 🗑 supprime ; tout est annulable |
+| 21.4 | Le bouton de la matière (ou ⋯ puis 🎨 Matières de sol) ouvre la liste des 20 matières (dont neuf moquettes de couleurs différentes) et les zones de l'étage : la plus haute recouvre les autres, ▲ ▼ changent l'ordre, 🗑 supprime ; tout est annulable |
 | 21.5 | Sélection : « Tout » sélectionne l'étage entier ; ⇆ (miroir gauche droite), ⇅ (miroir haut bas) et ↻ (quart de tour, centré sur la zone) transforment le contenu sélectionné en une étape d'annulation |
 | 21.6 | Après Copier, la barre propose les mêmes ⇆ ⇅ ↻ pour retourner ou tourner le motif avant de le coller (taille affichée) |
 | 21.7 | La barre d'actions est dans le bandeau d'outils du bas (elle ne recouvre pas la carte et ne la décale pas) |
@@ -310,6 +310,20 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 25.8 | Victoire quand tous les héros encore en jeu sont près d'une sortie ⬆ : écran « Sortie atteinte » avec le score ; pas de bouton de reprise |
 | 25.9 | « Quitter cette carte » dans l'écran de départ ramène à la démo ; la démo livrée et le pot de départ se jouent aussi comme cartes |
 | 25.10 | Limites connues : noms des ordinateurs sans effet, histoire de la démo absente, « Évaluation » et « Copies » ont besoin d'un PNJ DRH ou assistante |
+
+## 26. Cartes de bureaux livrées
+
+| N° | À vérifier |
+|---|---|
+| 26.1 | Choix du niveau : « 🔑 Cartes de bureaux (10 plans) » demande un code à 4 chiffres ; un mauvais code est refusé, 1234 ouvre la liste des dix cartes (le code n'est plus redemandé dans la session) |
+| 26.2 | La liste donne cinq plans du plus petit au plus grand, chacun sans PNJ puis avec PNJ, avec la taille et le nombre d'étages ; un toucher lance la carte, ← revient à la liste des niveaux |
+| 26.3 | Sans PNJ : aucun garde ni caméra, on peut explorer à son rythme jusqu'à la sortie ⬆ ; avec PNJ : vigiles en ronde, manager, employés à leur poste, DRH et assistante, caméras |
+| 26.4 | Aucun PNJ ne voit les héros à l'instant du départ (quelques secondes pour s'organiser) ; les pauses café et cigarette envoient certains employés à la cafétéria ou au coin fumeur |
+| 26.5 | « Siège sur deux étages » : départ à l'étage sur la terrasse, escalier central, gaine entre la salle de réunion et le bureau du DG, sortie au rez-de-chaussée dans l'accueil |
+| 26.6 | Une fois le code saisi, les cartes apparaissent aussi dans l'éditeur (📚 Cartes, modèles livrés) ; elles se dupliquent pour être modifiées ; sans le code elles n'y sont pas |
+| 26.7 | Matières de sol : neuf moquettes de couleurs (bleue, grise, rouge, verte, orange, violette, beige, turquoise, jaune), terrasse et pelouse ; une pastille de couleur accompagne chaque matière |
+| 26.8 | Nouveaux éléments de la palette : cloison vitrée (on voit à travers, on ne passe pas), table de réunion (des cases voisines forment une longue table), fontaine à eau, armoire, canapé, pouf ; ils s'affichent dans l'éditeur, l'aperçu isométrique et le jeu |
+| 26.9 | Kévin repéré sur une carte livrée : il est écarté mais la partie continue avec les autres héros (pas de message sur le coffre du DG) |
 
 ## 8. Dialogues
 

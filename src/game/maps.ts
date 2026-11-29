@@ -95,6 +95,7 @@ export const TILES: Tile[] = [
   { c: 'c', n: 'Cloison', col: '#7a8a99', g: '', group: 'Structure' },
   { c: ' ', n: 'Vide', col: '#000', g: '', group: 'Structure' },
   { c: 'k', n: 'Garde-corps', col: '#8aa0b8', g: '┃', group: 'Structure' },
+  { c: 'G', n: 'Cloison vitrée', col: '#9fd3e6', g: '▥', group: 'Structure' },
   { c: 'd', n: 'Bureau', col: '#c9a46a', g: '🖥', group: 'Mobilier' },
   { c: 'p', n: 'Plante', col: '#2f9e57', g: '🌿', group: 'Mobilier' },
   { c: 'm', n: 'Machine à café', col: '#d9dde4', g: '☕', group: 'Mobilier' },
@@ -105,6 +106,11 @@ export const TILES: Tile[] = [
   { c: 'P', n: 'Table de beer pong', col: '#3f8f9f', g: '🏓', group: 'Mobilier' },
   { c: 'o', n: 'Table haute', col: '#b08d57', g: '', group: 'Mobilier' },
   { c: 'W', n: 'Cabine de WC', col: '#9bb0c7', g: '🚽', group: 'Mobilier' },
+  { c: 'M', n: 'Table de réunion', col: '#c9a06a', g: '▭', group: 'Mobilier' },
+  { c: 'w', n: 'Fontaine à eau', col: '#8fd3f0', g: '💧', group: 'Mobilier' },
+  { c: 'a', n: 'Armoire, casiers', col: '#8a95a3', g: '🗄', group: 'Mobilier' },
+  { c: 'F', n: 'Canapé', col: '#5f7fa6', g: '🛋', group: 'Mobilier' },
+  { c: 'u', n: 'Pouf', col: '#f08a3c', g: '●', group: 'Mobilier' },
   { c: '1', n: 'Porte bleue', col: '#3b82f6', g: '🚪', group: 'Passages' },
   { c: '2', n: 'Porte rouge', col: '#ef4444', g: '🚪', group: 'Passages' },
   { c: '3', n: 'Porte DG', col: '#9aa3b0', g: '🚪', group: 'Passages' },
@@ -122,9 +128,32 @@ export const TILES: Tile[] = [
 /** Caractères reconnus dans une carte */
 export const TILE_CHARS = new Set(TILES.map(t => t.c));
 
+/** Couleurs des moquettes (deux tons pour voir la trame) : la moquette se choisit dans la couleur voulue */
+export const CARPET_COL: Record<string, [string, string]> = {
+  carpet: ['#4b6086', '#455a7f'],
+  carpet_grey: ['#6d7480', '#666d79'],
+  carpet_red: ['#8c3f46', '#84393f'],
+  carpet_green: ['#3f7358', '#396a51'],
+  carpet_orange: ['#b8703a', '#ae6834'],
+  carpet_purple: ['#62508c', '#5a4983'],
+  carpet_beige: ['#bfae8c', '#b5a584'],
+  carpet_teal: ['#3b838a', '#357b81'],
+  carpet_yellow: ['#c4a83f', '#bb9f39']
+};
+/** Cette matière est-elle une moquette (quelle que soit sa couleur) ? */
+export const isCarpet = (z: string) => z === 'carpet' || z.startsWith('carpet_');
+
 /** Matières de sol connues (clé du moteur) et libellé */
 export const MATERIALS: [string, string][] = [
-  ['carpet', 'Moquette'],
+  ['carpet', 'Moquette bleue'],
+  ['carpet_grey', 'Moquette grise'],
+  ['carpet_red', 'Moquette rouge'],
+  ['carpet_green', 'Moquette verte'],
+  ['carpet_orange', 'Moquette orange'],
+  ['carpet_purple', 'Moquette violette'],
+  ['carpet_beige', 'Moquette beige'],
+  ['carpet_teal', 'Moquette turquoise'],
+  ['carpet_yellow', 'Moquette jaune'],
   ['marble', 'Marbre'],
   ['wood', 'Parquet'],
   ['lino', 'Lino'],

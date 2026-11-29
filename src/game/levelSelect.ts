@@ -1,5 +1,8 @@
 /** Fichier : Choix du niveau : liste des niveaux (démo et 20 niveaux à venir), puis écran de paramètres (difficulté, fond de carte) avant de commencer */
 import { $, PARTY } from './utils';
+import { CARTES_KEY, shippedMaps } from './mapTemplates';
+import { PLAY_ID, savePlayCopy } from './maps';
+import { tooBig } from './customLevel';
 import { STAGES, applyLevel, mapsFor, selectStage, selectedLevelId, selectedStageId } from './levels';
 import { curDiff, nextDiff } from './settings';
 
@@ -32,14 +35,14 @@ function launchCoded(id: string) {
   location.reload();
 }
 /** Niveau protégé : pavé numérique, puis lancement si le code est bon */
-function enterCoded(id: string, code: string) {
+function enterCoded(id: string, code: string, then?: () => void) {
   if (PARTY && id === 'e14') {
     $('lvBox').classList.remove('show');
     $('bStart').click();
     return;
   }
   if (unlocked(id)) {
-    launchCoded(id);
+    (then || (() => launchCoded(id)))();
     return;
   }
   let typed = '';
@@ -56,7 +59,7 @@ function enterCoded(id: string, code: string) {
     if (typed.length === code.length) {
       if (typed === code) {
         done();
-        launchCoded(id);
+        (then || (() => launchCoded(id)))();
       } else {
         typed = '';
         $('cdP').textContent = 'Code incorrect';
@@ -85,6 +88,46 @@ function enterCoded(id: string, code: string) {
   show();
   $('codeBox').classList.add('show');
 }
+/** Lance une carte de bureaux livrée : copie de jeu, puis la page se recharge directement sur la carte */
+function playShipped(id: string) {
+  const m = shippedMaps().find(x => x.id === id);
+  if (!m) return;
+  const big = tooBig(m);
+  if (big) {
+    $('lvT').textContent = big;
+    return;
+  }
+  if (!savePlayCopy(m)) return;
+  try {
+    sessionStorage.setItem('plansocial.custom', PLAY_ID);
+  } catch {
+    return;
+  }
+  location.hash = '#novid';
+  location.reload();
+}
+/** Écran des cartes de bureaux (après le code) : cinq plans, chacun sans puis avec PNJ */
+function showMaps() {
+  try {
+    sessionStorage.setItem(UNLOCK + 'cartes', '1');
+    sessionStorage.setItem(CARTES_KEY, '1');
+  } catch {
+    /* stockage indisponible */
+  }
+  $('lvT').textContent = 'Cartes de bureaux';
+  $('lvSet').style.display = 'none';
+  $('lvList').style.display = '';
+  $('lvList').innerHTML = '';
+  for (const m of shippedMaps().filter(x => x.id.startsWith('file-livre-'))) {
+    const b = document.createElement('button');
+    b.className = 'btn s';
+    b.textContent =
+      m.name + ' · ' + m.w + ' × ' + m.h + (m.floors.length > 1 ? ' · ' + m.floors.length + ' étages' : '');
+    b.dataset.map = m.id;
+    b.onclick = () => playShipped(m.id);
+    $('lvList').appendChild(b);
+  }
+}
 /** Écran 1 : tous les niveaux, seuls les jouables sont actifs */
 function showList() {
   $('lvT').textContent = 'Choix du niveau';
@@ -98,7 +141,12 @@ function showList() {
     b.textContent = (s.playable ? (s.code && !unlocked(s.id) ? '🔑 ' : '') : '🔒 ') + s.name;
     b.title = s.playable ? s.name : 'Bientôt disponible';
     b.dataset.stage = s.id;
-    b.onclick = () => (s.code ? enterCoded(s.id, s.code) : showSettings(s.id));
+    b.onclick = () =>
+      s.id === 'cartes'
+        ? enterCoded(s.id, s.code as string, showMaps)
+        : s.code
+          ? enterCoded(s.id, s.code)
+          : showSettings(s.id);
     $('lvList').appendChild(b);
   }
 }
@@ -133,7 +181,8 @@ $('lvDiff').onclick = () => {
   $('bDiff').textContent = 'Difficulté : ' + curDiff().n;
 };
 $('lvBack').onclick = () => {
-  if ($('lvSet').style.display === 'none') $('lvBox').classList.remove('show');
+  if ($('lvT').textContent === 'Cartes de bureaux') showList();
+  else if ($('lvSet').style.display === 'none') $('lvBox').classList.remove('show');
   else showList();
 };
 $('lvGo').onclick = () => {

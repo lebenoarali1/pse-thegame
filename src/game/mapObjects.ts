@@ -229,7 +229,7 @@ export const OBJ_TYPES: ObjType[] = [
     icon: '🪑',
     group: 'Mobilier',
     pure: false,
-    chars: 'dpmbxrBPokW',
+    chars: 'dpmbxrBPokWMwaFu',
     props: []
   }
 ];

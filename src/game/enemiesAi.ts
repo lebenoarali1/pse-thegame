@@ -1,6 +1,7 @@
 /** Fichier : Intelligence des ennemis : patrouille, détection par cône de vision, pause, poursuite, caméras, danse, appel des gardes */
 import { ST } from './store';
 import { findPath, los } from './pathing';
+import { CL } from './levelData';
 import { angDiff } from './utils';
 import { snd } from './sound';
 import { caption, fail, say, toast, where } from './messages';
@@ -52,7 +53,7 @@ export function eliminate(c: Character, e: Enemy, why: string) {
     if (o.det > 0) o.det = 0;
   }
   const act = ST.S.chars.filter(q => q.joined && !q.out);
-  if (c.id === 'kevin' && !ST.S.team.key) {
+  if (c.id === 'kevin' && !ST.S.team.key && !CL) {
     fail(
       'Sans Kévin, pas de coffre',
       why +

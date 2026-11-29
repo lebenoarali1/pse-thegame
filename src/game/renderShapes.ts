@@ -516,5 +516,91 @@ function drawParty(g: CanvasRenderingContext2D, f: number, i: number, j: number,
     g.font = 'bold 10px sans-serif';
     g.textAlign = 'center';
     g.fillText('ÉTAGE 15', p[0], p[1] - 8);
+  } else decor(g, f, i, j, c);
+}
+
+/** Une case de la carte est-elle un mur ou une cloison (pour prolonger une cloison vitrée) ? */
+const wallish = (f: number, i: number, j: number) => '#cG '.includes(vch(f, i, j));
+/** Éléments de décor des cartes de l'éditeur : cloison vitrée, table de réunion, fontaine à eau, armoire, canapé, pouf */
+function decor(g: CanvasRenderingContext2D, f: number, i: number, j: number, c: string) {
+  if (c === 'G') {
+    const h = wallish(f, i - 1, j) || wallish(f, i + 1, j),
+      v = wallish(f, i, j - 1) || wallish(f, i, j + 1),
+      col = ['rgba(190,230,245,.55)', 'rgba(140,195,220,.5)', 'rgba(110,165,190,.5)'],
+      fr = ['#d4dde6', '#aab6c2', '#8795a3'];
+    const piece = (x0: number, y0: number, x1: number, y1: number) => {
+      cube(g, x0, y0, x1, y1, 0, 3, fr[0], fr[1], fr[2]);
+      cube(g, x0, y0, x1, y1, 3, 38, col[0], col[1], col[2]);
+      cube(g, x0, y0, x1, y1, 38, 40, fr[0], fr[1], fr[2]);
+    };
+    if (h || !v) piece(i, j + 0.42, i + 1, j + 0.58);
+    if (v) piece(i + 0.42, j, i + 0.58, j + 1);
+  } else if (c === 'M') {
+    const l = vch(f, i - 1, j) === 'M',
+      r = vch(f, i + 1, j) === 'M',
+      u = vch(f, i, j - 1) === 'M',
+      d = vch(f, i, j + 1) === 'M',
+      x0 = l ? i : i + 0.06,
+      x1 = r ? i + 1 : i + 0.94,
+      y0 = u ? j : j + 0.06,
+      y1 = d ? j + 1 : j + 0.94;
+    shadowBox(g, x0, y0, x1, y1);
+    cube(g, x0, y0, x1, y1, 0, 13, '#d9b27a', '#a27d4d', '#7f6038');
+    g.strokeStyle = 'rgba(255,255,255,.28)';
+    g.lineWidth = 1;
+    const a = isoV(x0, y1, 13),
+      b = isoV(x1, y1, 13),
+      e = isoV(x1, y0, 13);
+    g.beginPath();
+    g.moveTo(a[0], a[1]);
+    g.lineTo(b[0], b[1]);
+    g.lineTo(e[0], e[1]);
+    g.stroke();
+  } else if (c === 'w') {
+    shadowBox(g, i + 0.22, j + 0.22, i + 0.78, j + 0.78);
+    cube(g, i + 0.22, j + 0.22, i + 0.78, j + 0.78, 0, 20, '#eef2f6', '#bcc6d1', '#98a3b0');
+    cube(g, i + 0.3, j + 0.3, i + 0.7, j + 0.7, 20, 34, '#9bdcf5', '#6cb6d6', '#4f94b3');
+    cube(g, i + 0.42, j + 0.74, i + 0.58, j + 0.8, 12, 15, '#3b82f6', '#2a64c4', '#1d4a94');
+  } else if (c === 'a') {
+    shadowBox(g, i + 0.08, j + 0.12, i + 0.92, j + 0.88);
+    cube(g, i + 0.08, j + 0.12, i + 0.92, j + 0.88, 0, 36, '#a5afbc', '#7b8695', '#5f6977');
+    const p = isoV(i + 0.5, j + 0.88, 0),
+      q = isoV(i + 0.5, j + 0.88, 36);
+    g.strokeStyle = 'rgba(20,30,40,.45)';
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(p[0], p[1]);
+    g.lineTo(q[0], q[1]);
+    g.stroke();
+    for (const x of [0.38, 0.62]) {
+      const k = isoV(i + x, j + 0.88, 18);
+      g.fillStyle = '#2b3440';
+      g.fillRect(k[0] - 1, k[1] - 1.5, 2, 3);
+    }
+  } else if (c === 'F') {
+    shadowBox(g, i + 0.08, j + 0.1, i + 0.92, j + 0.9);
+    cube(g, i + 0.08, j + 0.1, i + 0.92, j + 0.9, 0, 9, '#5f7fa6', '#486283', '#384c68');
+    cube(g, i + 0.08, j + 0.1, i + 0.92, j + 0.3, 9, 21, '#7192bb', '#566f93', '#42566f');
+    cube(g, i + 0.08, j + 0.3, i + 0.2, j + 0.9, 9, 15, '#7192bb', '#566f93', '#42566f');
+    cube(g, i + 0.8, j + 0.3, i + 0.92, j + 0.9, 9, 15, '#7192bb', '#566f93', '#42566f');
+  } else if (c === 'u') {
+    const [cx, cy] = isoV(i + 0.5, j + 0.5);
+    g.fillStyle = 'rgba(0,0,0,.26)';
+    g.beginPath();
+    g.ellipse(cx, cy + 1, 13, 6.5, 0, 0, 7);
+    g.fill();
+    g.fillStyle = '#c96a24';
+    g.fillRect(cx - 11, cy - 11, 22, 11);
+    g.beginPath();
+    g.ellipse(cx, cy, 11, 5.5, 0, 0, 7);
+    g.fill();
+    g.fillStyle = '#f08a3c';
+    g.beginPath();
+    g.ellipse(cx, cy - 11, 11, 5.5, 0, 0, 7);
+    g.fill();
+    g.fillStyle = 'rgba(255,255,255,.28)';
+    g.beginPath();
+    g.ellipse(cx - 3, cy - 12, 4, 1.8, 0, 0, 7);
+    g.fill();
   }
 }

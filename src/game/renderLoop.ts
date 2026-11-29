@@ -6,7 +6,7 @@ import { SET } from './settings';
 import { TERMS, cam, selC } from './state';
 import { FLOORC, LIGHTS, lightSpr } from './renderFloors';
 import { enemyVisible } from './visibility';
-import { CAFE, SMK, VENTS, vch } from './levelData';
+import { CAFE, CL, SMK, VENTS, vch } from './levelData';
 import { WH, WA, drawTile, isOuter, tallH } from './renderShapes';
 import { ACT, CCOL, ROLE } from './castData';
 import { conePoly } from './pathing';
@@ -552,7 +552,26 @@ export function render(dt: number) {
       ctx.ellipse(fx, fy, 20, 10, 0, 0, 7);
       ctx.fill();
     }
-  if (!PARTY && ST.view === 0) {
+  if (CL)
+    for (const [ef, ex, ey] of CL.exits)
+      if (ef === ST.view) {
+        const [fx, fy] = iso(ex + 0.5, ey + 0.5, 0);
+        ctx.fillStyle = 'rgba(255,209,102,' + (0.22 + 0.14 * Math.sin(ST.S.t * 4)) + ')';
+        ctx.beginPath();
+        ctx.ellipse(fx, fy, 24, 12, 0, 0, 7);
+        ctx.fill();
+        if (
+          !CL.exits.some(
+            ([g, x, y]) => g === ef && ((x === ex - 1 && y === ey) || (x === ex && y === ey - 1))
+          )
+        ) {
+          ctx.fillStyle = 'rgba(255,209,102,.95)';
+          ctx.font = '700 13px "Barlow Condensed",sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('SORTIE ⬆', fx, fy - 14);
+        }
+      }
+  if (!PARTY && !CL && ST.view === 0) {
     const [fx, fy] = iso(21.5, 12.5, 0);
     ctx.fillStyle = 'rgba(255,209,102,.9)';
     ctx.font = '700 13px "Barlow Condensed",sans-serif';

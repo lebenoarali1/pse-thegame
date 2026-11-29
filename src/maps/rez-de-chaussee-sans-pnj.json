@@ -1,0 +1,527 @@
+{
+ "v": 2,
+ "id": "livre-rez-de-chaussee-sans",
+ "name": "Rez-de-chaussée du siège · sans PNJ",
+ "w": 66,
+ "h": 40,
+ "floors": [
+  {
+   "name": "RDC",
+   "rows": [
+    "                                                                  ",
+    " ################################################################ ",
+    " #.........#...#xxxmw...#......G................................# ",
+    " #.rrrrrrr.#...#.....xxx#......G..Td......dd......dd......dd..a.# ",
+    " #.........#...#........#......G..dd......dd......dd......dd..a.# ",
+    " #.........#...#........#uMMMu.G................................# ",
+    " #.........g...#.uMMMMu.#......g................................# ",
+    " #.........#...#........#......G................................# ",
+    " #......T..#...#........#......G..dd......dd......Td......dd....# ",
+    " #.a.....a.#...#p.......#FF...pG..dd......dd......dd......dd....# ",
+    " #.........#...#........#......Gp..............................p# ",
+    " ###########...####g#######g####................................# ",
+    " #.........#....................................................# ",
+    " #.aaaaaaa.#....................................................# ",
+    " #.........#....####g#####GGGGGGG#####1#####..GGGgGGG#####3###### ",
+    " #.........#....#........#G.....G#.........#..G.....G#p.......S## ",
+    " #...MM....g....#........#GuMMMuG#rrr......#..G.MMM.G#....T....## ",
+    " #.........#....#WW.WW.WW#G.....G#.........#..G.MMM.G#...ddd...## ",
+    " #.........#....#........#G.....G#.......T.#..G.....G#.........## ",
+    " #.aaaaaaa.#....#........#G.....G#.........#..GGGGGGG#.FF......## ",
+    " #.........#....#........#GuMMMuG#.........#..p......############ ",
+    " #.........#....#........#G.....G#.........#....u....#....T....## ",
+    " ###########....#.x...x..#G.....G#aa......x#...u.MM.u#..ddddd..## ",
+    " #.........#....#........#G.....G#.........#.......u.#.........## ",
+    " #.aaaaaaa.#....##########GGGgGGG#####1#####.........#a.......p## ",
+    " #.........#.........................................#####g###### ",
+    " #.........#....................................................# ",
+    " #.........g....................................................# ",
+    " #...x.x...#...#GGGGGGGGGgGGGGGGGGG#........###1#####g######g#### ",
+    " #.........#...#...................#p......p#.....#......#......# ",
+    " #.........#...#p.................p#........#.....#..T...#..T...# ",
+    " ###########...#...................#..dTdd..#.rrr.#.dddd.#.dddd.# ",
+    " #.........#...#..MMMMMMMMMMMMMMM..#........#.....#......#......# ",
+    " #.aaaaaaa.#...#..MMMMMMMMMMMMMMM..#........#.....#......#......# ",
+    " #.........#...#...................#........#.....#......#......# ",
+    " #.........g...#...................#.FF..FF.#.T...#.p..F.#....p.# ",
+    " #.......p.#...#aa.................#....w...#....a#......#......# ",
+    " #.........#...#...................#........#.....#......#......# ",
+    " ######################################XX######################## ",
+    "                                                                  "
+   ],
+   "zones": [
+    [
+     1,
+     1,
+     64,
+     38,
+     "carpet_grey"
+    ],
+    [
+     2,
+     2,
+     10,
+     10,
+     "server"
+    ],
+    [
+     2,
+     12,
+     10,
+     21,
+     "concrete"
+    ],
+    [
+     2,
+     23,
+     10,
+     30,
+     "concrete"
+    ],
+    [
+     2,
+     32,
+     10,
+     37,
+     "concrete"
+    ],
+    [
+     16,
+     2,
+     23,
+     10,
+     "lino"
+    ],
+    [
+     25,
+     2,
+     30,
+     10,
+     "carpet_green"
+    ],
+    [
+     32,
+     2,
+     63,
+     13,
+     "carpet_teal"
+    ],
+    [
+     17,
+     15,
+     24,
+     23,
+     "tile"
+    ],
+    [
+     27,
+     15,
+     31,
+     23,
+     "carpet_orange"
+    ],
+    [
+     34,
+     15,
+     42,
+     23,
+     "concrete"
+    ],
+    [
+     47,
+     15,
+     51,
+     18,
+     "carpet_grey"
+    ],
+    [
+     46,
+     20,
+     52,
+     24,
+     "carpet_green"
+    ],
+    [
+     54,
+     15,
+     62,
+     19,
+     "wood"
+    ],
+    [
+     54,
+     21,
+     62,
+     24,
+     "carpet_beige"
+    ],
+    [
+     16,
+     29,
+     34,
+     37,
+     "carpet_purple"
+    ],
+    [
+     36,
+     28,
+     43,
+     37,
+     "marble"
+    ],
+    [
+     45,
+     29,
+     49,
+     37,
+     "server"
+    ],
+    [
+     51,
+     29,
+     56,
+     37,
+     "carpet_purple"
+    ],
+    [
+     58,
+     29,
+     63,
+     37,
+     "carpet_beige"
+    ]
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "id": "oy2sra",
+   "type": "spawn",
+   "f": 0,
+   "x": 3,
+   "y": 5,
+   "props": {
+    "name": "Départ",
+    "hero": "kevin"
+   }
+  },
+  {
+   "id": "oa5zgb",
+   "type": "spawn",
+   "f": 0,
+   "x": 4,
+   "y": 5,
+   "props": {
+    "name": "Départ",
+    "hero": "nadege"
+   }
+  },
+  {
+   "id": "ofg66j",
+   "type": "spawn",
+   "f": 0,
+   "x": 3,
+   "y": 6,
+   "props": {
+    "name": "Départ",
+    "hero": "marc"
+   }
+  },
+  {
+   "id": "omxhc4",
+   "type": "spawn",
+   "f": 0,
+   "x": 4,
+   "y": 6,
+   "props": {
+    "name": "Départ",
+    "hero": "jordan"
+   }
+  },
+  {
+   "id": "oyfysj",
+   "type": "poi",
+   "f": 0,
+   "x": 19,
+   "y": 8,
+   "props": {
+    "kind": "cafe",
+    "name": "Cuisine"
+   }
+  },
+  {
+   "id": "opb44s",
+   "type": "poi",
+   "f": 0,
+   "x": 63,
+   "y": 26,
+   "props": {
+    "kind": "smoke",
+    "name": "Coin fumeur"
+   }
+  },
+  {
+   "id": "oswicg",
+   "type": "poi",
+   "f": 0,
+   "x": 45,
+   "y": 12,
+   "props": {
+    "kind": "print",
+    "name": "Imprimante"
+   }
+  },
+  {
+   "id": "oa3vdi",
+   "type": "poi",
+   "f": 0,
+   "x": 25,
+   "y": 34,
+   "props": {
+    "kind": "meeting",
+    "name": "Grande salle"
+   }
+  },
+  {
+   "id": "o0lhz4",
+   "type": "switch",
+   "f": 0,
+   "x": 13,
+   "y": 13,
+   "props": {
+    "x0": -1,
+    "y0": -1,
+    "x1": -1,
+    "y1": -1
+   }
+  },
+  {
+   "id": "ojtgh8",
+   "type": "pc",
+   "f": 0,
+   "x": 34,
+   "y": 3,
+   "props": {
+    "name": "plateau",
+    "a_door": true,
+    "a_notif": false,
+    "a_cafe": true,
+    "a_reu": true,
+    "a_cam": false,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": false
+   }
+  },
+  {
+   "id": "o437qw",
+   "type": "pc",
+   "f": 0,
+   "x": 8,
+   "y": 8,
+   "props": {
+    "name": "serveur",
+    "a_door": true,
+    "a_notif": false,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": true,
+    "a_print": true,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": true,
+    "a_lights": false
+   }
+  },
+  {
+   "id": "oxif7r",
+   "type": "pc",
+   "f": 0,
+   "x": 50,
+   "y": 8,
+   "props": {
+    "name": "",
+    "a_door": true,
+    "a_notif": true,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": false,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": false
+   }
+  },
+  {
+   "id": "o41jrq",
+   "type": "safe",
+   "f": 0,
+   "x": 62,
+   "y": 15,
+   "props": {
+    "code": ""
+   }
+  },
+  {
+   "id": "oiwnzn",
+   "type": "pc",
+   "f": 0,
+   "x": 58,
+   "y": 16,
+   "props": {
+    "name": "direction",
+    "a_door": true,
+    "a_notif": false,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": false,
+    "a_print": false,
+    "a_eval": true,
+    "a_copies": true,
+    "a_disco": false,
+    "a_lights": false
+   }
+  },
+  {
+   "id": "o1mbw6",
+   "type": "pc",
+   "f": 0,
+   "x": 41,
+   "y": 18,
+   "props": {
+    "name": "",
+    "a_door": true,
+    "a_notif": true,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": false,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": false
+   }
+  },
+  {
+   "id": "oz259l",
+   "type": "pc",
+   "f": 0,
+   "x": 58,
+   "y": 21,
+   "props": {
+    "name": "",
+    "a_door": true,
+    "a_notif": true,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": false,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": false
+   }
+  },
+  {
+   "id": "oh76ik",
+   "type": "pc",
+   "f": 0,
+   "x": 53,
+   "y": 30,
+   "props": {
+    "name": "",
+    "a_door": true,
+    "a_notif": true,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": false,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": false
+   }
+  },
+  {
+   "id": "odb66z",
+   "type": "pc",
+   "f": 0,
+   "x": 60,
+   "y": 30,
+   "props": {
+    "name": "",
+    "a_door": true,
+    "a_notif": true,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": false,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": false
+   }
+  },
+  {
+   "id": "os5m8m",
+   "type": "pc",
+   "f": 0,
+   "x": 39,
+   "y": 31,
+   "props": {
+    "name": "accueil",
+    "a_door": true,
+    "a_notif": true,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": false,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": true
+   }
+  },
+  {
+   "id": "oujc3s",
+   "type": "pc",
+   "f": 0,
+   "x": 46,
+   "y": 35,
+   "props": {
+    "name": "",
+    "a_door": true,
+    "a_notif": true,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": false,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": false
+   }
+  },
+  {
+   "id": "o9xv8r",
+   "type": "exit",
+   "f": 0,
+   "x": 39,
+   "y": 38,
+   "props": {}
+  },
+  {
+   "id": "o9pacj",
+   "type": "exit",
+   "f": 0,
+   "x": 40,
+   "y": 38,
+   "props": {}
+  }
+ ],
+ "npcs": [],
+ "updated": 0
+}

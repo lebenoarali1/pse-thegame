@@ -2,6 +2,7 @@
 import demo from '../levels/demo.json';
 import { CMAP, H, PARTY, W, wcell } from './utils';
 import { buildLevel } from './customLevel';
+import { CARPET_COL } from './maps';
 import { PARTY_ZONES, buildPartyMap } from './party/layout';
 import type { Character } from './types';
 /* Données de niveau : zones, passages, fumoirs */
@@ -31,7 +32,13 @@ export const SOLID = new Set([
   'o',
   'W',
   'k',
-  'e'
+  'e',
+  'G',
+  'M',
+  'w',
+  'a',
+  'F',
+  'u'
 ]);
 export const TALL = new Set(['#', 'c', 'r']);
 export const ch = (f: number, x: number, y: number) =>
@@ -74,7 +81,7 @@ export const ZN: [number, number, number, number, string][][] = CL
     ? [PARTY_ZONES, [], []]
     : DEMO_ZONES;
 export const STY: Record<string, string[]> = {
-  carpet: ['#4b6086', '#455a7f'],
+  ...CARPET_COL,
   dance: ['#3b2a5a', '#35264f'],
   pongfloor: ['#6a4a3a', '#634434'],
   tile: ['#bcd3da', '#b3cbd3'],
@@ -89,7 +96,7 @@ export const STY: Record<string, string[]> = {
 };
 /** Renvoie le type de zone (moquette, bois, serveur) d'une case */
 export function zoneOf(f: number, x: number, y: number) {
-  let z: string = f === 0 ? 'marble' : 'carpet';
+  let z: string = CL ? 'carpet' : f === 0 ? 'marble' : 'carpet';
   for (const r of ZN[f]) if (x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]) z = r[4];
   return z;
 }

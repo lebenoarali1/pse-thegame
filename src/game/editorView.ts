@@ -33,11 +33,11 @@ import {
   type Timeline
 } from './mapNpcs';
 import type { MapObject } from './maps';
-import { TILES, type Tile } from './maps';
+import { CARPET_COL, TILES, type Tile } from './maps';
 
 /** Couleur de sol par matière (légèrement plus sombre sur les cases impaires pour voir la trame) */
 export const MAT_COL: Record<string, [string, string]> = {
-  carpet: ['#4b6086', '#455a7f'],
+  ...CARPET_COL,
   dance: ['#3b2a5a', '#35264f'],
   pongfloor: ['#6a4a3a', '#634434'],
   tile: ['#bcd3da', '#b3cbd3'],

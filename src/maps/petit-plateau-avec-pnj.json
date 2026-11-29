@@ -1,0 +1,430 @@
+{
+ "v": 2,
+ "id": "livre-petit-plateau-avec",
+ "name": "Petit plateau avec terrasse · avec PNJ",
+ "w": 38,
+ "h": 24,
+ "floors": [
+  {
+   "name": "Plateau",
+   "rows": [
+    "                                      ",
+    " #################################### ",
+    " #.Td...........ddd.#.G...p.........# ",
+    " #..................#..G..........p.# ",
+    " #...uMMMMMMMMMu....#...G...........# ",
+    " #...uMMMMMMMMMu....#....G.....u.u..# ",
+    " #..................#.....g.........# ",
+    " #..................g......G....u...# ",
+    " #................a.#.......G.....p.# ",
+    " #.p..............a.#........G......# ",
+    " #..................#.........G.....# ",
+    " ####################..........G....# ",
+    " #.............#......############### ",
+    " #.............#......#.............# ",
+    " #.FFF...FFF...#......#...........a.# ",
+    " #.............#......#..Td...dd..a.# ",
+    " #.............#......g..dd...dd....# ",
+    " #.....uu......g......#.............X ",
+    " #.............#......#.............X ",
+    " #....p.....w..#......#..dd.........# ",
+    " #.............#......#..dd.......p.# ",
+    " #.............#......#.............# ",
+    " #################################### ",
+    "                                      "
+   ],
+   "zones": [
+    [
+     1,
+     1,
+     36,
+     22,
+     "carpet_beige"
+    ],
+    [
+     2,
+     2,
+     19,
+     10,
+     "wood"
+    ],
+    [
+     23,
+     2,
+     35,
+     2,
+     "grass"
+    ],
+    [
+     24,
+     3,
+     35,
+     3,
+     "grass"
+    ],
+    [
+     25,
+     4,
+     35,
+     4,
+     "grass"
+    ],
+    [
+     26,
+     5,
+     35,
+     5,
+     "grass"
+    ],
+    [
+     27,
+     6,
+     35,
+     6,
+     "grass"
+    ],
+    [
+     28,
+     7,
+     35,
+     7,
+     "grass"
+    ],
+    [
+     29,
+     8,
+     35,
+     8,
+     "grass"
+    ],
+    [
+     30,
+     9,
+     35,
+     9,
+     "grass"
+    ],
+    [
+     31,
+     10,
+     35,
+     10,
+     "grass"
+    ],
+    [
+     32,
+     11,
+     35,
+     11,
+     "grass"
+    ],
+    [
+     2,
+     12,
+     14,
+     21,
+     "carpet_orange"
+    ],
+    [
+     23,
+     13,
+     35,
+     21,
+     "carpet_grey"
+    ]
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "id": "ojzxvo",
+   "type": "spawn",
+   "f": 0,
+   "x": 30,
+   "y": 4,
+   "props": {
+    "name": "Départ",
+    "hero": "kevin"
+   }
+  },
+  {
+   "id": "osroeu",
+   "type": "spawn",
+   "f": 0,
+   "x": 31,
+   "y": 4,
+   "props": {
+    "name": "Départ",
+    "hero": "nadege"
+   }
+  },
+  {
+   "id": "oenyuz",
+   "type": "spawn",
+   "f": 0,
+   "x": 32,
+   "y": 4,
+   "props": {
+    "name": "Départ",
+    "hero": "marc"
+   }
+  },
+  {
+   "id": "ov4fe9",
+   "type": "spawn",
+   "f": 0,
+   "x": 33,
+   "y": 4,
+   "props": {
+    "name": "Départ",
+    "hero": "jordan"
+   }
+  },
+  {
+   "id": "on69u3",
+   "type": "poi",
+   "f": 0,
+   "x": 12,
+   "y": 18,
+   "props": {
+    "kind": "cafe",
+    "name": "Coin café"
+   }
+  },
+  {
+   "id": "oh2io2",
+   "type": "poi",
+   "f": 0,
+   "x": 34,
+   "y": 4,
+   "props": {
+    "kind": "smoke",
+    "name": "Terrasse"
+   }
+  },
+  {
+   "id": "o2nvz4",
+   "type": "poi",
+   "f": 0,
+   "x": 18,
+   "y": 9,
+   "props": {
+    "kind": "print",
+    "name": "Imprimante"
+   }
+  },
+  {
+   "id": "oe8srs",
+   "type": "poi",
+   "f": 0,
+   "x": 10,
+   "y": 6,
+   "props": {
+    "kind": "meeting",
+    "name": "Salle de réunion"
+   }
+  },
+  {
+   "id": "ovhemn",
+   "type": "switch",
+   "f": 0,
+   "x": 17,
+   "y": 13,
+   "props": {
+    "x0": -1,
+    "y0": -1,
+    "x1": -1,
+    "y1": -1
+   }
+  },
+  {
+   "id": "o9fjhi",
+   "type": "pc",
+   "f": 0,
+   "x": 3,
+   "y": 2,
+   "props": {
+    "name": "accueil",
+    "a_door": true,
+    "a_notif": true,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": false,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": true
+   }
+  },
+  {
+   "id": "oruftd",
+   "type": "pc",
+   "f": 0,
+   "x": 25,
+   "y": 15,
+   "props": {
+    "name": "bureau",
+    "a_door": true,
+    "a_notif": false,
+    "a_cafe": true,
+    "a_reu": true,
+    "a_cam": false,
+    "a_print": true,
+    "a_eval": true,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": false
+   }
+  },
+  {
+   "id": "of8rgx",
+   "type": "exit",
+   "f": 0,
+   "x": 36,
+   "y": 17,
+   "props": {}
+  },
+  {
+   "id": "oylowx",
+   "type": "exit",
+   "f": 0,
+   "x": 36,
+   "y": 18,
+   "props": {}
+  },
+  {
+   "id": "ovw5ue",
+   "type": "camera",
+   "f": 0,
+   "x": 17,
+   "y": 13,
+   "props": {
+    "angle": 90,
+    "sweep": 35,
+    "period": 10,
+    "fov": 60,
+    "range": 8
+   }
+  }
+ ],
+ "npcs": [
+  {
+   "id": "n9xgg6",
+   "name": "Roger",
+   "kind": "vigile",
+   "f": 0,
+   "x": 17.5,
+   "y": 14.5,
+   "fov": 84,
+   "range": 8,
+   "speed": 1,
+   "route": [
+    {
+     "x": 17.5,
+     "y": 14.5,
+     "wait": 1
+    },
+    {
+     "x": 21.5,
+     "y": 13.5,
+     "wait": 1
+    },
+    {
+     "x": 19.5,
+     "y": 21.5,
+     "wait": 1
+    }
+   ],
+   "loop": true,
+   "face": 0
+  },
+  {
+   "id": "nzd0go",
+   "name": "Vasseur",
+   "kind": "manager",
+   "f": 0,
+   "x": 10.5,
+   "y": 8.5,
+   "fov": 80,
+   "range": 8,
+   "speed": 1.2,
+   "route": [
+    {
+     "x": 10.5,
+     "y": 8.5,
+     "wait": 3
+    },
+    {
+     "x": 4.5,
+     "y": 20.5,
+     "wait": 3
+    }
+   ],
+   "loop": true,
+   "face": 0,
+   "back": true
+  },
+  {
+   "id": "nwtn1p",
+   "name": "Corinne",
+   "kind": "drh",
+   "f": 0,
+   "x": 31.5,
+   "y": 19.5,
+   "fov": 72,
+   "range": 8,
+   "speed": 1.1,
+   "route": [],
+   "loop": true,
+   "face": 180,
+   "sweep": 25,
+   "period": 8
+  },
+  {
+   "id": "npmmxk",
+   "name": "Brigitte",
+   "kind": "employe",
+   "f": 0,
+   "x": 12.5,
+   "y": 17.5,
+   "fov": 70,
+   "range": 5,
+   "speed": 1,
+   "route": [
+    {
+     "x": 12.5,
+     "y": 17.5,
+     "wait": 6
+    },
+    {
+     "x": 13.5,
+     "y": 18.5,
+     "wait": 4
+    }
+   ],
+   "loop": true,
+   "face": 0,
+   "back": true,
+   "cafe": true
+  },
+  {
+   "id": "nix08m",
+   "name": "Patrick",
+   "kind": "employe",
+   "f": 0,
+   "x": 27.5,
+   "y": 17.5,
+   "fov": 70,
+   "range": 5,
+   "speed": 1,
+   "route": [],
+   "loop": true,
+   "face": 270,
+   "sweep": 30,
+   "period": 8,
+   "smoke": true
+  }
+ ],
+ "updated": 0
+}
