@@ -23,7 +23,8 @@ async def main():
         await g.ev(f"(()=>{{const e=__G.getE('{first}');e.state='patrol';e.cof=null;e.path=[];e.pri=0}})()"); await g.run(4)
         assert await g.ev("__G.S.team.lightsWho[1]")==first, 'le même employé'
         assert await g.ev(f"__G.getE('{first}').state")=='coffee', 'il repart rallumer'
-        # disco de Nadia : tout l'étage danse dans les 10 s
+        # disco de Nadia : tout l'étage danse dans les 10 s (mode god : un passant à moins de 2 cases ne doit pas la cueillir pendant le piratage)
+        await g.ev("document.getElementById('bGod').click()")
         await g.ev("__G.pcOpen(__G.getC('nadege'),{f:1,x:12,y:5},'x')")
         assert await g.pg.is_visible('#pcm .pa:has-text("Disco")'), 'le disco est une option du menu PC'
         await g.ev("__G.S.flags.pc_disco=0;__G.pcChoose('disco')"); await g.run(8)
