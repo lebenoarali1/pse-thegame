@@ -365,7 +365,8 @@ export const HINTS: Record<string, string> = {
   disco:
     "Disco : tout l'étage danse 10 secondes, les danseurs ne patrouillent plus. Option du menu PC de Nadia.",
   photo: "Photo de groupe : tout l'étage pose 3 secondes et ne vous surveille plus.",
-  misery: 'Message misérable : les employés éclatent de rire 8 secondes. Les vigiles, eux, ne rient pas.',
+  misery:
+    "Message misérable : les employés éclatent de rire et en discutent un long moment. Les vigiles ne rient pas, le DG s'agace.",
   cone: "Le cône coloré est le champ de vision d'un garde. Restez hors du cône, ou derrière un mur : le jaune devient orange puis rouge quand il vous remarque.",
   jauge:
     "La jauge au-dessus d'un garde monte quand il vous voit. Reculez ou mettez un obstacle entre vous avant qu'elle soit pleine.",
@@ -383,6 +384,44 @@ export const HINTS: Record<string, string> = {
   vent: "Kévin : la gaine d'aération est à l'étage 2. Lui seul peut s'y glisser.",
   throw: 'Kévin : touchez un point. Le gobelet fait du bruit, les gardes vont voir. Stock limité.'
 };
+
+/** Message misérable de Djibril : l'objet du mail, que tout l'étage lit (affiché à l'écran) */
+export const MISERY_MAIL =
+  "📨 À tous : « Objet : Le chat est mort. Corps : Il pleut dans l'open space. Cordialement, Djibril »";
+/**
+ * Discussion des employés après le message misérable : [voix, délai en s, réplique].
+ * {0} à {3} sont les prénoms des voix ; avec moins de voix, elles se répètent (voix % nombre d'employés).
+ */
+export const MISERY_TALK: Record<string, [number, number, string][]> = {
+  etage1: [
+    [0, 0, "Vous avez lu le mail de Djibril ? « Il pleut dans l'open space. »"],
+    [1, 3, 'Et il est parti à toute la société, DG compris. Haha !'],
+    [2, 6, 'Le plafond fuit depuis mars. Premier texte honnête de la boîte.'],
+    [3, 9, "{2}, arrête, j'ai mal aux côtes. Et le chat, en plus !"],
+    [1, 12, "Six mois qu'on n'avait pas ri à cet étage. Merci, qui que tu sois."],
+    [0, 15, 'Il est qui, ce Djibril ? Celui qui pleure en salle de réunion ?'],
+    [2, 18, "Lui-même. Si c'est lui, l'évolution des effectifs de 18h, je signe."],
+    [3, 21, 'Rions encore une minute. Après, on retourne avoir peur.']
+  ],
+  etage2: [
+    [0, 0, "« Il pleut dans l'open space. » Vous avez reçu le message de Djibril ?"],
+    [1, 3, 'Oui. Je devrais sévir, mail à toute la société. Mais je me tiens les côtes.'],
+    [0, 6, "Le chat est mort, et il l'a mis dans l'objet !"],
+    [1, 9, "J'ai vu son CV : « disrupteur de verticales ». Je comprends mieux."],
+    [0, 12, "Vous croyez que c'est lui, l'évolution des effectifs de 18h ?"],
+    [1, 15, "Si c'est lui, la soirée sera longue. Et la première drôle depuis des mois."]
+  ],
+  solo: [
+    [0, 0, "Le chat est mort ? « Il pleut dans l'open space » ? Haha !"],
+    [0, 3.4, 'Je transfère à toute ma famille.'],
+    [0, 6.8, "Six mois que je n'avais pas ri au bureau."]
+  ]
+};
+/** Le DG, lui, ne rit pas : il s'agace (réplique, délai) */
+export const MISERY_DG: [number, string][] = [
+  [5, "Quelqu'un peut me dire qui est ce Djibril ?"],
+  [13, 'Et pourquoi tout le monde rit ?']
+];
 
 /** Baratin adapté à la catégorie du PNJ (Djibril) */
 export const BAR_CAT: Record<string, string[]> = {

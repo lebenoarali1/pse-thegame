@@ -8,7 +8,7 @@ import { hintOnce, toast } from './messages';
 import { snd } from './sound';
 import { releaseTalk } from './updateChars';
 import { doAction } from './powers';
-import { clearClues, placeClues } from './clues';
+import { clearClues, keyHtml, placeClues } from './clues';
 /* interface */
 export function mkUI() {
   clearClues();
@@ -183,8 +183,12 @@ export function updateUI() {
   }
   {
     const T = ST.S.team,
-      n = (T.codeInfo ? 1 : 0) + (T.dgInfo ? 1 : 0);
-    $('clues').textContent = PARTY ? '🎉 ' + ST.S.party!.log.length : '🔑 ' + n + '/2';
+      h = PARTY ? '🎉 ' + ST.S.party!.log.length : keyHtml(T),
+      el = $('clues');
+    if (el.dataset.h !== h) {
+      el.dataset.h = h;
+      el.innerHTML = h;
+    }
     placeClues();
   }
   if (ST.dbg) {

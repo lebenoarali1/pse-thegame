@@ -1,6 +1,6 @@
 # Backlog
 
-Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalités attendues. La version courante est la 1.31.
+Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalités attendues. La version courante est la 1.32.
 
 ## 1. Bilan : ce qui est en place
 
@@ -55,7 +55,7 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Éditeur : annuler, rétablir, remplir
 - Éditeur de niveau : choix du niveau, peinture des cases des 3 étages, déplacement des interrupteurs, copies locales, commit GitHub
 - Les cartes sont dans des fichiers de données (src/levels/*.json) au lieu du code
-- Pouvoirs inutiles : 📸 Photo de groupe de Kévin (3 s) et 📨 Message misérable de Djibril (fou rire des employés, 8 s)
+- Pouvoirs inutiles : 📸 Photo de groupe de Kévin (3 s) et 📨 Message misérable de Djibril (fou rire des employés et discussion scénarisée, 25 s)
 - Score de fin sur 1000 (temps, discrétion, équipe), note S à D, classement local des 5 meilleurs
 - Accessibilité : taille du texte, contraste élevé, animations et flashs réduits (menu ☰, mémorisés)
 - Rotation de la vue par quarts de tour
@@ -117,7 +117,7 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - L'éditeur de niveau ne gère pas encore la grille 60 x 40 (bouton masqué dans l'étage 14)
 
 ### Pouvoirs inutiles (un par personnage)
-- Djibril : message misérable, les employés éclatent de rire 8 s (en place, bouton 📨)
+- Djibril : message misérable, les employés éclatent de rire et en discutent 25 s (en place, bouton 📨)
 - Kévin : photo de groupe, PNJ figés 3 s (en place, bouton 📸)
 - Nadia : disco, 10 s de musique, de lumières et de danse pour tout l'étage (en place, option 🪩 du menu PC)
 - Max : nettoie un rayon d'une case autour de lui quand il ne fait rien (en place)
@@ -134,6 +134,6 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Employés qui réagissent aux cris et objets qui tombent
 - Sprites et animations plus soignés
 - Sortir aussi les rondes, les zones et les escaliers dans les fichiers de niveau (les cartes y sont déjà)
-- Indices révélés par les dialogues : icône cliquable (texte au clic, retiré au second clic)
+- Indices révélés par les dialogues : icône cliquable (texte au clic, retiré au second clic) ; voyant 🔑 avec les deux voies (Piratage serveur, Neutralisation DG)
 - Clic sur un PC avec Nadia : elle va le pirater directement
 - Passer les tests de bout en bout en TypeScript pour un simple `npm test`

@@ -1,4 +1,4 @@
-# Recette 2 (version 1.31)
+# Recette 2 (version 1.32)
 
 Pour chaque ligne, touchez le bouton de la colonne Résultat : — (non testé), puis Oui, puis Non. Ajoutez un commentaire si besoin. Tout est mémorisé dans ce navigateur. Les boutons « Copier » en bas donnent un texte à me coller. Les résultats de la recette 1 sont conservés dans la page [Résultats recette](recette-resultats.html).
 
@@ -205,12 +205,15 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 19.2 | Vidéo, partie 1 : une notification d'email arrive avec un bruit, le bandeau « Nouveau message » reste lisible puis s'efface |
 | 19.3 | Textes allégés : lettre de la DRH, SMS, fiches de présentation, dialogues, objectifs et astuces tiennent en une ou deux phrases courtes |
 | 19.4 | Baratin de Djibril : plus de journal de texte en bas de l'écran ; seules de courtes bulles au dessus des têtes, une à la fois |
-| 19.5 | Quand Brigitte ou Manon livre une information (heure du DG, lieu du code), une icône pulse sous l'objectif ; un clic affiche le texte, un second clic le retire |
-| 19.6 | Les icônes d'indice font au moins 44 px sur téléphone et le compteur 🔑 n/2 reste à jour |
+| 19.5 | Quand Brigitte ou Manon livre une information, une icône pulse sous l'objectif (🖥️ Piratage serveur ou 🥊 Neutralisation DG) ; un clic affiche le titre et le texte, un second clic le retire |
+| 19.6 | Les icônes d'indice font au moins 44 px sur téléphone ; dans le panneau du chrono, la clé 🔑 affiche deux voies : « Piratage serveur » et « Neutralisation DG », en doré quand l'indice est reçu, en vert avec ✔ pour la voie utilisée, barrée pour l'autre une fois le code obtenu |
 | 19.7 | Nadia sélectionnée : toucher un PC l'envoie le pirater directement, sans passer par le bouton Pirater ; le menu du PC s'ouvre à son arrivée |
 | 19.8 | Le bouton Pirater reste utilisable pour une porte (bleue, rouge) ; toucher un PC avec un autre personnage le déplace simplement |
 | 19.9 | Le menu du PC propose « Disco » ; le choisir lance 10 s de danse, de musique et de lumières |
-| 19.10 | Misère de Djibril : les employés de l'étage rient (😂, secousses, répliques « Mdr, le chat ! »), personne ne se lamente ; les vigiles ne rient pas |
+| 19.10 | Misère de Djibril : l'objet du mail s'affiche (« Le chat est mort, il pleut dans l'open space ») ; les employés de l'étage rient (😂, secousses) et en discutent, personne ne se lamente ; les vigiles ne rient pas |
+| 19.11 | Étage 1 : huit répliques enchaînées entre Manon, Lucie, Hugo et Karim (le plafond qui fuit, six mois sans rire, qui est Djibril, l'évolution des effectifs de 18h) ; les prénoms sont cités |
+| 19.12 | Étage 2 : Brigitte et Mme Lambert en parlent (le CV « disrupteur de verticales ») ; M. Vasseur ne rit pas, il s'agace (« Qui est ce Djibril ? ») ; avec un seul employé, il commente seul |
+| 19.13 | Les bulles de parole longues passent à la ligne au lieu de s'étirer sur l'écran |
 
 ## 8. Dialogues
 

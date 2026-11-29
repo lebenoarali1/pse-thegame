@@ -13,9 +13,11 @@ async def main():
         assert await g.ev("(__G.S.team.lightsOff||{})[1]>__G.S.t"), 'lumière coupée par Kévin après confirmation'
         # indices
         await g.run(1); await g.pg.wait_for_timeout(800)
-        assert '0/2' in await g.ev("document.getElementById('clues').textContent"), 'compteur d indices'
+        txt = await g.ev("document.getElementById('clues').textContent")
+        assert '🔑' in txt and 'Piratage serveur' in txt and 'Neutralisation DG' in txt, ('voyant de la clé', txt)
+        assert await g.ev("document.querySelectorAll('#clues .kw.known,#clues .kw.done').length")==0, 'aucune voie repérée au départ'
         await g.ev("__G.S.team.dgInfo=true;__G.S.team.codeInfo=true"); await g.run(2); await g.pg.wait_for_timeout(800)
-        assert '2/2' in await g.ev("document.getElementById('clues').textContent"), 'indices 2/2'
+        assert await g.ev("document.querySelectorAll('#clues .kw.known').length")==2, 'les deux voies sont repérées'
         # Max au repos nettoie la flaque voisine
         await g.tp('jordan',1,10.5,10.5)
         await g.ev("__G.S.puddles.push({f:1,x:10.5,y:11,t:0})"); await g.run(4)

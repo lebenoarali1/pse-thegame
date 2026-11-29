@@ -45,7 +45,7 @@ export const ACT: Record<string, Action[]> = {
     {
       k: 'misery',
       n: 'Misère',
-      s: "Message si pathétique que tout l'étage éclate de rire 8 s (pouvoir inutile)",
+      s: "Message si pathétique que l'étage éclate de rire et en discute 25 s (pouvoir inutile)",
       i: '📨',
       mode: 'auto'
     }

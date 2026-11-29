@@ -10,6 +10,7 @@ import { arrive, releaseTalk } from './updateChars';
 import { PARTY, angDiff } from './utils';
 import { partyAction } from './party/script';
 import { SMK, VENTS } from './levelData';
+import { MISERY_DG, MISERY_MAIL, MISERY_TALK } from './texts';
 import type { ActionArg, Busy, Character, Enemy, Order } from './types';
 /* ordres */
 export function gotoPos(c: Character, x: number, y: number, order?: Order) {
@@ -53,14 +54,6 @@ export function nearestEnemy(c: Character, pred: (e: Enemy) => boolean, maxd = 9
   return b;
 }
 
-/** Répliques des employés qui lisent le message misérable de Djibril */
-const LAUGH_SAY = [
-  'Mdr, le chat !',
-  'Haha, la pluie !',
-  'Arrête, je pleure !',
-  'Il a osé !',
-  'Mes côtes, mes côtes !'
-];
 /** Disco (option du menu PC de Nadia) : musique et lumières, tout l'étage danse 10 s */
 export function startDisco(c: Character) {
   let n = 0;
@@ -338,17 +331,51 @@ export function doAction(c: Character, k: string, arg: ActionArg = { x: 0, y: 0 
       toast('Message en recharge', 'w');
       return;
     }
-    c.cd.e = 40;
-    let n = 0;
-    for (const e of ST.S.enemies) {
-      if (e.f !== c.f || e.ko || e.type === 'camera' || e.state === 'chase') continue;
-      if (e.type === 'vigile' || e.type === 'beaugosse') continue;
-      e.dance = { at: ST.S.t + 0.3 + Math.random() * 1.2, until: ST.S.t + 8, kind: 'laugh' };
-      say(e, LAUGH_SAY[n % LAUGH_SAY.length], 2.6);
-      n++;
-    }
-    say(c, "Message envoyé. Le chat est mort, j'ai ajouté la pluie.", 2.6);
-    toast('Message misérable : ' + n + ' employés hurlent de rire (8 s)', 'g');
+    c.cd.e = 50;
+    /* employés de l'étage touchés : ni vigiles, ni beaux gosses, ni le DG (lui s'agace) */
+    const who = ST.S.enemies
+      .filter(
+        e =>
+          e.f === c.f &&
+          !e.ko &&
+          e.type !== 'camera' &&
+          e.state !== 'chase' &&
+          e.type !== 'vigile' &&
+          e.type !== 'beaugosse' &&
+          e.type !== 'dg'
+      )
+      .sort((p, q) => Math.hypot(p.x - c.x, p.y - c.y) - Math.hypot(q.x - c.x, q.y - c.y));
+    const script = MISERY_TALK[who.length < 2 ? 'solo' : c.f === 2 ? 'etage2' : 'etage1'],
+      t0 = ST.S.t,
+      end = t0 + script[script.length - 1][1] + 3.6;
+    const names = (i: number) => who[i % who.length].name;
+    who.forEach((e, i) => {
+      e.dance = {
+        at: t0 + 0.3 + Math.random() * 0.9,
+        until: end,
+        kind: 'laugh',
+        lines: script
+          .filter(l => l[0] % who.length === i)
+          .map(l => ({ at: t0 + 1.2 + l[1], t: l[2].replace(/\{(\d)\}/g, (_m, d) => names(Number(d))) }))
+      };
+    });
+    const dg = ST.S.enemies.find(e => e.type === 'dg' && e.f === c.f && !e.ko && e.state !== 'chase');
+    if (dg)
+      dg.dance = {
+        at: 1e9,
+        until: end,
+        kind: 'laugh',
+        lines: MISERY_DG.map(l => ({ at: t0 + 1.2 + l[0], t: l[1] }))
+      };
+    if (who.length) caption('Fou rire général');
+    toast(MISERY_MAIL, 'g');
+    say(c, 'Objet : le chat est mort. Corps : il pleut. Envoyé à tous.', 3.4);
+    toast(
+      who.length
+        ? 'Message misérable : ' + who.length + ' employé' + (who.length > 1 ? 's' : '') + ' en fou rire'
+        : "Personne à l'étage pour le lire",
+      'g'
+    );
     snd(520, 0.08, 'square', 0.04, 90);
     snd(620, 0.08, 'square', 0.04, 90);
   } else if (k === 'flux') {

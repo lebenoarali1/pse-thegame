@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.32
+- Clé 🔑 du panneau du chrono : deux voies nommées, « Piratage serveur » et « Neutralisation DG » (dorée quand l'indice est reçu, verte avec ✔ quand elle a servi) ; les icônes d'indice portent le même nom
+- Misère : le mail de Djibril s'affiche, puis les employés en discutent (huit répliques à l'étage 1, six à l'étage 2, un monologue si un seul employé), citent leurs prénoms, évoquent le plan social de 18h ; le DG s'agace sans rire ; durée 25 s, recharge 50 s
+- Bulles de parole à retour à la ligne pour les répliques longues
+
 ## 1.31
 - Vidéo d'introduction : notification de réception de l'email (bruit, bandeau « Nouveau message », boîte à 38) ; la partie 3 (faux gameplay) est supprimée, la vidéo n'a plus que deux parties
 - Textes allégés : lettre, SMS, fiches de présentation, dialogues, objectifs et astuces plus courts

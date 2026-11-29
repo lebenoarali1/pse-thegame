@@ -176,7 +176,7 @@ export interface Enemy {
   scan?: ScanCfg | null;
   blind?: [number, number];
   rez?: number;
-  dance?: { at: number; until: number; kind?: 'pose' | 'laugh' } | null;
+  dance?: { at: number; until: number; kind?: 'pose' | 'laugh'; lines?: { at: number; t: string }[] } | null;
   camCd?: number;
   camCall?: { x: number; y: number } | null;
   camSpeed?: number;

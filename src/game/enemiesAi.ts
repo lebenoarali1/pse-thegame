@@ -204,11 +204,16 @@ export function updateEnemy(e: Enemy, dt: number) {
   }
   if (e.dance) {
     if (ST.S.t >= e.dance.until || e.state === 'chase') e.dance = null;
-    else if (ST.S.t >= e.dance.at) {
-      e.moving = false;
-      e.path = [];
-      e.look = null;
-      return;
+    else {
+      /* discussion programmée (message misérable) : chaque réplique part à son heure */
+      const L = e.dance.lines;
+      if (L && L.length && ST.S.t >= L[0].at) say(e, L.shift()!.t, 3.2);
+      if (ST.S.t >= e.dance.at) {
+        e.moving = false;
+        e.path = [];
+        e.look = null;
+        return;
+      }
     }
   }
   if (e.type === 'camera') {

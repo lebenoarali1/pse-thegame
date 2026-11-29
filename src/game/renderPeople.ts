@@ -429,10 +429,22 @@ export function drawCamera(g: CanvasRenderingContext2D, e: Enemy) {
 export function bubble(g: CanvasRenderingContext2D, x: number, y: number, text: string, col?: string) {
   g.save();
   g.font = '600 12px "Barlow Condensed",sans-serif';
-  const w = g.measureText(text).width + 12;
+  /* retour à la ligne : une réplique longue se lit sur plusieurs lignes, la bulle grandit vers le haut */
+  const rows: string[] = [];
+  let cur = '';
+  for (const wd of text.split(' ')) {
+    const nx = cur ? cur + ' ' + wd : wd;
+    if (cur && g.measureText(nx).width > 150) {
+      rows.push(cur);
+      cur = wd;
+    } else cur = nx;
+  }
+  rows.push(cur);
+  const w = Math.max(...rows.map(r => g.measureText(r).width)) + 12,
+    h = 6 + rows.length * 13;
   g.translate(x, y);
   g.fillStyle = 'rgba(255,255,255,.94)';
-  rr(g, -w / 2, -18, w, 18, 6);
+  rr(g, -w / 2, -h, w, h, 6);
   g.fill();
   g.beginPath();
   g.moveTo(-3, 0);
@@ -442,7 +454,7 @@ export function bubble(g: CanvasRenderingContext2D, x: number, y: number, text: 
   g.fill();
   g.fillStyle = col || '#1a1d26';
   g.textAlign = 'center';
-  g.fillText(text, 0, -5);
+  rows.forEach((r, i) => g.fillText(r, 0, -h + 15 + i * 13 - 3));
   g.restore();
 }
 /** Dessine une barre de progression ou de détection */
