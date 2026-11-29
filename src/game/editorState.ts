@@ -27,13 +27,15 @@ export const hooks = {
   /** Un modèle livré vient d'être copié pour être modifié */
   detached: () => {}
 };
-/** Outils : main, crayon, remplir, pipette, sélection, coller (d'autres s'ajoutent avec les jalons) */
+/** Outils : main, crayon, ligne, rectangle, rectangle plein, matière, remplir, pipette, sélection, coller (d'autres s'ajoutent avec les jalons) */
 export type Tool = string;
 export const E = {
   cur: blankMap('Nouvelle carte', 24, 14, 1),
   floor: 0,
   tool: 'pencil' as Tool,
   tile: '#',
+  /** Matière de sol posée par l'outil Matière */
+  mat: 'carpet',
   /** Caméra : case située en haut à gauche de l'écran et nombre de pixels par case */
   view: { x: 0, y: 0, z: 20 },
   selA: null as [number, number] | null,
@@ -74,10 +76,12 @@ export function restore(s: Snap) {
   hooks.changed();
   hooks.redraw();
 }
-/** Mémorise l'état avant une modification (annuler sans limite pratique : 200 pas) */
+/** Nombre d'étapes d'annulation conservées (les lignes de cases sont partagées entre étapes : peu de mémoire) */
+export const UNDO_MAX = 1000;
+/** Mémorise l'état avant une modification (annuler sans limite pratique : 1000 pas) */
 export function remember(s: Snap = snap()) {
   E.undo.push(s);
-  if (E.undo.length > 200) E.undo.shift();
+  if (E.undo.length > UNDO_MAX) E.undo.shift();
   E.redo = [];
 }
 /** Annule la dernière modification */

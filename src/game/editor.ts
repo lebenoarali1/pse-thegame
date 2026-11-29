@@ -1,12 +1,24 @@
 /** Fichier : Éditeur de cartes : bibliothèque (nouvelle carte, ouvrir, dupliquer, supprimer), taille, étages, palette, import et export, commit GitHub */
 import { $ } from './utils';
 import { E, beginEdit, flush, hooks, redoStep, remember, snap, touch, undoStep } from './editorState';
-import { fitView, redraw, resizeCv, selAction, zoomAt } from './editorView';
+import {
+  FLOOR_BASE,
+  MAT_COL,
+  fitView,
+  redraw,
+  resizeCv,
+  selAction,
+  selectEverything,
+  transformStep,
+  zoomAt
+} from './editorView';
+import { buildIso } from './editorIso';
 import { selRect } from './editorTools';
 import {
   FLOORS_MAX,
   MAP_MAX,
   MAP_MIN,
+  MATERIALS,
   TILES,
   addFloor,
   blankMap,
@@ -133,7 +145,16 @@ function refresh() {
     buildPal();
   }
   const sr = selRect(),
-    ak = E.tool + '|' + (sr ? sr.join(',') : '');
+    ak =
+      E.tool +
+      '|' +
+      (sr ? sr.join(',') : '') +
+      '|' +
+      E.clip.length +
+      'x' +
+      (E.clip[0]?.length || 0) +
+      '|' +
+      E.mat;
   if (ak !== actKey) {
     actKey = ak;
     buildAct();
@@ -158,17 +179,24 @@ function buildFloors() {
   });
   box.append(btn('🏢 Étages', showFloors, 'edFloorsBtn', 'edf'));
 }
+/** Outils qui posent le type de case choisi dans la palette */
+const DRAWS = ['pencil', 'fill', 'line', 'rect', 'rectf'];
 const TOOLS: [string, string, string][] = [
   ['hand', '✋', 'Déplacer'],
   ['pencil', '✏️', 'Crayon'],
+  ['line', '╱', 'Ligne'],
+  ['rect', '▭', 'Rectangle'],
+  ['rectf', '▮', 'Rect. plein'],
   ['fill', '🪣', 'Remplir'],
+  ['zone', '🎨', 'Matière'],
   ['pick', '💧', 'Pipette'],
   ['sel', '⬚', 'Sélection'],
   ['paste', '📋', 'Coller']
 ];
 function buildPal() {
   const box = $('edPal'),
-    st = box.scrollTop;
+    dock = $('edDock'),
+    st = dock.scrollTop;
   box.innerHTML = '';
   for (const [t, ic, n] of TOOLS) {
     const b = el('button', 'edt tool' + (E.tool === t ? ' on' : ''), ic + ' ' + n);
@@ -187,7 +215,7 @@ function buildPal() {
       grp = t.group;
       box.append(el('h4', '', grp));
     }
-    const b = el('button', 'edt' + (E.tile === t.c && ['pencil', 'fill'].includes(E.tool) ? ' on' : ''));
+    const b = el('button', 'edt' + (E.tile === t.c && DRAWS.includes(E.tool) ? ' on' : ''));
     b.dataset.tile = t.c;
     b.title = t.n;
     const sw = el('i', '', t.g);
@@ -195,54 +223,176 @@ function buildPal() {
     b.append(sw, document.createTextNode(t.n));
     b.onclick = () => {
       E.tile = t.c;
-      if (!['pencil', 'fill'].includes(E.tool)) E.tool = 'pencil';
+      if (!DRAWS.includes(E.tool)) E.tool = 'pencil';
       refresh();
     };
     box.append(b);
   }
-  box.scrollTop = st;
+  dock.scrollTop = st;
 }
 /** Barre d'actions de la sélection (copier, couper, effacer) : un nombre de cases exact et un pluriel juste */
 function buildAct() {
   const act = $('edAct'),
     s = selRect();
   act.innerHTML = '';
-  act.classList.toggle('show', !!s && E.tool === 'sel');
-  if (s && E.tool === 'sel') {
-    const n = (s[2] - s[0] + 1) * (s[3] - s[1] + 1);
-    act.append(
-      el('span', 'edhint', n + (n > 1 ? ' cases' : ' case') + ' : '),
-      btn(
-        'Copier',
-        () => {
-          const k = selAction('copy');
-          E.tool = 'paste';
-          msg(k + (k > 1 ? ' cases copiées' : ' case copiée') + ' : touchez où coller.');
-          refresh();
-        },
-        'edCopy'
-      ),
-      btn(
-        'Couper',
-        () => {
-          const k = selAction('cut');
-          E.tool = 'paste';
-          msg(k + (k > 1 ? ' cases coupées' : ' case coupée') + ' : touchez où coller.');
-          refresh();
-        },
-        'edCut'
-      ),
-      btn(
-        'Effacer',
-        () => {
-          const k = selAction('clear');
-          msg(k + (k > 1 ? ' cases effacées.' : ' case effacée.'));
-          refresh();
-        },
-        'edClear'
-      )
+  const on = E.tool === 'sel' || (E.tool === 'paste' && E.clip.length > 0) || E.tool === 'zone';
+  act.classList.toggle('show', on);
+  if (!on) return;
+  const tr = (op: 'flipH' | 'flipV' | 'rot', t: string, id: string, hint: string) => {
+    const b = btn(
+      t,
+      () => {
+        const k = transformStep(op);
+        msg(k ? hint : 'Rien à transformer : sélectionnez d’abord une zone.');
+        refresh();
+      },
+      id
     );
+    b.title = hint;
+    return b;
+  };
+  if (E.tool === 'zone') {
+    const sw = el('i', 'edsw'),
+      cols = MAT_NAME[E.mat] || E.mat;
+    sw.style.background = (MAT_COL[E.mat] || FLOOR_BASE)[0];
+    const b = btn(cols, showMaterials, 'edMatBtn');
+    b.prepend(sw);
+    act.append(b, el('span', 'edhint', 'Glissez un rectangle'));
+    return;
   }
+  if (E.tool === 'paste') {
+    act.append(
+      el('span', 'edhint', E.clip[0].length + ' × ' + E.clip.length + ' : '),
+      tr('flipH', '⇆', 'edClipFlipH', 'Miroir gauche droite'),
+      tr('flipV', '⇅', 'edClipFlipV', 'Miroir haut bas'),
+      tr('rot', '↻', 'edClipRot', 'Quart de tour')
+    );
+    return;
+  }
+  act.append(btn('Tout', selectEverything, 'edSelAll'));
+  if (!s) {
+    act.append(el('span', 'edhint', 'Glissez pour sélectionner'));
+    return;
+  }
+  const n = (s[2] - s[0] + 1) * (s[3] - s[1] + 1);
+  act.append(
+    el('span', 'edhint', n + (n > 1 ? ' cases' : ' case') + ' : '),
+    btn(
+      'Copier',
+      () => {
+        const k = selAction('copy');
+        E.tool = 'paste';
+        msg(k + (k > 1 ? ' cases copiées' : ' case copiée') + ' : touchez où coller.');
+        refresh();
+      },
+      'edCopy'
+    ),
+    btn(
+      'Couper',
+      () => {
+        const k = selAction('cut');
+        E.tool = 'paste';
+        msg(k + (k > 1 ? ' cases coupées' : ' case coupée') + ' : touchez où coller.');
+        refresh();
+      },
+      'edCut'
+    ),
+    btn(
+      'Effacer',
+      () => {
+        const k = selAction('clear');
+        msg(k + (k > 1 ? ' cases effacées.' : ' case effacée.'));
+        refresh();
+      },
+      'edClear'
+    ),
+    tr('flipH', '⇆', 'edFlipH', 'Miroir gauche droite'),
+    tr('flipV', '⇅', 'edFlipV', 'Miroir haut bas'),
+    tr('rot', '↻', 'edRot', 'Quart de tour')
+  );
+}
+/** Libellé des matières de sol */
+const MAT_NAME: Record<string, string> = Object.fromEntries(MATERIALS);
+/** Panneau des matières de sol : choix de la matière posée par l'outil, liste des zones de l'étage (ordre, suppression) */
+function showMaterials() {
+  const build = () =>
+    panel('Matières de sol', b => {
+      b.append(el('h3', '', 'Matière à poser'));
+      const g = el('div', 'edrow');
+      for (const [k, n] of MATERIALS) {
+        const c = btn(
+          n,
+          () => {
+            E.mat = k;
+            refresh();
+            build();
+          },
+          'edMat-' + k,
+          'edb' + (E.mat === k ? ' on' : '')
+        );
+        const sw = el('i', 'edsw');
+        sw.style.background = (MAT_COL[k] || FLOOR_BASE)[0];
+        c.prepend(sw);
+        g.append(c);
+      }
+      b.append(g, el('h3', '', 'Zones de ' + E.cur.floors[E.floor].name));
+      const zs = E.cur.floors[E.floor].zones;
+      if (!zs.length)
+        b.append(
+          el(
+            'p',
+            'edhint',
+            'Aucune zone : le sol prend la couleur de base. Glissez un rectangle avec l’outil Matière.'
+          )
+        );
+      [...zs.keys()].reverse().forEach(i => {
+        const z = zs[i],
+          r = el('div', 'edrow'),
+          sw = el('i', 'edsw');
+        sw.style.background = (MAT_COL[z[4]] || FLOOR_BASE)[0];
+        const t = el('span', 'edhint', MAT_NAME[z[4]] || z[4]);
+        t.prepend(sw);
+        t.append(document.createTextNode(' · ' + z[0] + ', ' + z[1] + ' à ' + z[2] + ', ' + z[3]));
+        t.style.flex = '1';
+        const edit = (fn: () => void, ok: string) => {
+          beginEdit();
+          const s = snap();
+          fn();
+          remember(s);
+          touch();
+          hooks.changed();
+          redraw();
+          msg(ok);
+          build();
+        };
+        r.append(
+          t,
+          btn(
+            '▲',
+            () =>
+              i < zs.length - 1 &&
+              edit(() => ([zs[i], zs[i + 1]] = [zs[i + 1], zs[i]]), 'Zone passée au dessus'),
+            'edZoneUp' + i
+          ),
+          btn(
+            '▼',
+            () => i > 0 && edit(() => ([zs[i], zs[i - 1]] = [zs[i - 1], zs[i]]), 'Zone passée en dessous'),
+            'edZoneDown' + i
+          ),
+          btn('🗑', () => edit(() => void zs.splice(i, 1), 'Zone supprimée'), 'edZoneDel' + i, 'edb danger')
+        );
+        b.append(r);
+      });
+      if (zs.length) b.append(el('p', 'edhint', 'La zone la plus haute de la liste recouvre les autres.'));
+    });
+  build();
+}
+/** Aperçu isométrique de l'étage affiché */
+function showIso() {
+  panel('Aperçu isométrique', b => {
+    buildIso(b);
+    b.append(el('p', 'edhint', 'Glisser : déplacer. Pincer ou molette : zoom. ↺ ↻ : tourner la vue.'));
+  });
 }
 
 /* Ouverture d'une carte */
@@ -708,6 +858,8 @@ function showMore() {
     act('➕ Nouvelle carte', showNew, 'edMoreNew');
     act('📐 Taille de la carte', showSize, 'edMoreSize');
     act('🏢 Étages', showFloors, 'edMoreFloors');
+    act('🎨 Matières de sol', showMaterials, 'edMoreMat');
+    act('👁 Aperçu isométrique', showIso, 'edMoreIso');
     act('⧉ Dupliquer cette carte', () => duplicate(E.cur), 'edMoreDup');
     act('📤 Exporter, importer, GitHub', () => showIo(), 'edMoreIo');
     const d = btn(

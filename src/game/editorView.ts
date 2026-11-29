@@ -1,7 +1,22 @@
 /** Fichier : Éditeur de cartes : zone d'édition (caméra, zoom au pincement et à la molette, dessin des cases, gestes du pointeur) */
 import { $ } from './utils';
 import { E, beginEdit, hooks, remember, snap, restore, touch, type Snap } from './editorState';
-import { clearSel, copySel, flood, inMap, line, pasteAt, plot, selRect } from './editorTools';
+import {
+  addZone,
+  clearSel,
+  clipTransform,
+  copySel,
+  flood,
+  inMap,
+  line,
+  pasteAt,
+  plot,
+  selRect,
+  selTransform,
+  selectAll,
+  shape
+} from './editorTools';
+import { shapeCells } from './gridOps';
 import { TILES, type Tile } from './maps';
 
 /** Couleur de sol par matière (légèrement plus sombre sur les cases impaires pour voir la trame) */
@@ -19,8 +34,8 @@ export const MAT_COL: Record<string, [string, string]> = {
   corridor: ['#65769f', '#5e6f98'],
   concrete: ['#7e848d', '#787e87']
 };
-const TILE_BY: Record<string, Tile> = Object.fromEntries(TILES.map(t => [t.c, t]));
-const FLOOR_BASE: [string, string] = ['#3d4d69', '#394965'];
+export const TILE_BY: Record<string, Tile> = Object.fromEntries(TILES.map(t => [t.c, t]));
+export const FLOOR_BASE: [string, string] = ['#3d4d69', '#394965'];
 /** Zoom : pixels par case, de très petit (carte 100 x 100 entière) à très grand */
 export const Z_MIN = 3,
   Z_MAX = 64;
@@ -99,7 +114,7 @@ export function cellAt(cx: number, cy: number): [number, number] {
   return [Math.floor(E.view.x + (cx - r.left) / E.view.z), Math.floor(E.view.y + (cy - r.top) / E.view.z)];
 }
 /** Couleur du sol d'une case selon la zone de matière */
-function groundCol(f: number, x: number, y: number): [string, string] {
+export function groundCol(f: number, x: number, y: number): [string, string] {
   const zs = E.cur.floors[f].zones;
   for (let i = zs.length - 1; i >= 0; i--) {
     const z = zs[i];
@@ -178,6 +193,49 @@ export function draw() {
   ctx.strokeStyle = '#ffd166';
   ctx.lineWidth = 2;
   ctx.strokeRect(px(0) - 1, py(0) - 1, px(m.w) - px(0) + 2, py(m.h) - py(0) + 2);
+  /* zones de matière (visibles avec l'outil Matière) */
+  if (E.tool === 'zone') {
+    ctx.lineWidth = 2;
+    ctx.setLineDash([5, 4]);
+    for (const zn of m.floors[E.floor].zones) {
+      ctx.strokeStyle = (MAT_COL[zn[4]] || FLOOR_BASE)[0];
+      ctx.strokeRect(
+        px(zn[0]) + 1,
+        py(zn[1]) + 1,
+        px(zn[2] + 1) - px(zn[0]) - 2,
+        py(zn[3] + 1) - py(zn[1]) - 2
+      );
+    }
+    ctx.setLineDash([]);
+  }
+  /* forme en cours de tracé */
+  if (mode === 'shape' && shapeA && shapeB) {
+    if (E.tool === 'zone') {
+      ctx.fillStyle = (MAT_COL[E.mat] || FLOOR_BASE)[0];
+      ctx.globalAlpha = 0.7;
+      const x0 = Math.min(shapeA[0], shapeB[0]),
+        y0 = Math.min(shapeA[1], shapeB[1]),
+        x1 = Math.max(shapeA[0], shapeB[0]),
+        y1 = Math.max(shapeA[1], shapeB[1]);
+      ctx.fillRect(px(x0), py(y0), px(x1 + 1) - px(x0), py(y1 + 1) - py(y0));
+      ctx.globalAlpha = 1;
+    } else {
+      ctx.fillStyle = (TILE_BY[E.tile] || { col: '#fff' }).col;
+      ctx.globalAlpha = 0.8;
+      for (const [cx, cy] of shapeCells(E.tool, shapeA, shapeB))
+        if (cx >= x0 && cx <= x1 && cy >= y0 && cy <= y1)
+          ctx.fillRect(px(cx), py(cy), px(cx + 1) - px(cx), py(cy + 1) - py(cy));
+      ctx.globalAlpha = 1;
+    }
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(
+      px(shapeB[0]) + 0.5,
+      py(shapeB[1]) + 0.5,
+      px(shapeB[0] + 1) - px(shapeB[0]) - 1,
+      py(shapeB[1] + 1) - py(shapeB[1]) - 1
+    );
+  }
   /* sélection */
   const s = selRect();
   if (s) {
@@ -202,8 +260,12 @@ export function draw() {
 
 /* Gestes : un doigt dessine (ou déplace avec l'outil Main), deux doigts pincent et déplacent, molette zoome, clic droit ou milieu déplace */
 const ptrs = new Map<number, { x: number; y: number }>();
-type Mode = 'none' | 'paint' | 'pan' | 'pinch' | 'sel';
+type Mode = 'none' | 'paint' | 'pan' | 'pinch' | 'sel' | 'shape';
+/** Outils qui se tracent en glissant d'un coin à l'autre */
+const SHAPE_TOOLS = ['line', 'rect', 'rectf', 'zone'];
 let mode: Mode = 'none',
+  shapeA: [number, number] | null = null,
+  shapeB: [number, number] | null = null,
   strokeStart: Snap | null = null,
   strokeDirty = false,
   last: [number, number] | null = null,
@@ -247,6 +309,24 @@ function endStroke() {
   last = null;
 }
 
+/** Termine une forme glissée : une seule étape d'annulation */
+function commitShape() {
+  const a = shapeA,
+    b = shapeB;
+  shapeA = shapeB = null;
+  redraw();
+  if (!a || !b) return;
+  beginEdit();
+  const s = snap();
+  const ok = E.tool === 'zone' ? addZone(a, b, E.mat) : shape(E.tool, a, b, E.tile) > 0;
+  if (ok) {
+    remember(s);
+    touch();
+    hooks.changed();
+    redraw();
+  }
+}
+
 cv.addEventListener('contextmenu', e => e.preventDefault());
 cv.addEventListener('pointerdown', e => {
   cv.setPointerCapture(e.pointerId);
@@ -257,6 +337,7 @@ cv.addEventListener('pointerdown', e => {
     strokeStart = null;
     strokeDirty = false;
     last = null;
+    shapeA = shapeB = null;
     const [a, b] = [...ptrs.values()];
     pinchD = Math.hypot(a.x - b.x, a.y - b.y);
     mode = 'pinch';
@@ -283,6 +364,12 @@ cv.addEventListener('pointerdown', e => {
       E.tool = 'pencil';
       hooks.changed();
     }
+    return;
+  }
+  if (SHAPE_TOOLS.includes(E.tool)) {
+    mode = 'shape';
+    shapeA = shapeB = [Math.max(0, Math.min(E.cur.w - 1, x)), Math.max(0, Math.min(E.cur.h - 1, y))];
+    redraw();
     return;
   }
   mode = 'paint';
@@ -329,6 +416,9 @@ cv.addEventListener('pointermove', e => {
     E.selB = [Math.max(0, Math.min(E.cur.w - 1, c[0])), Math.max(0, Math.min(E.cur.h - 1, c[1]))];
     hooks.changed();
     redraw();
+  } else if (mode === 'shape' && shapeA) {
+    shapeB = [Math.max(0, Math.min(E.cur.w - 1, c[0])), Math.max(0, Math.min(E.cur.h - 1, c[1]))];
+    redraw();
   } else if (mode === 'paint') {
     if (apply(c[0], c[1], false)) strokeDirty = true;
     redraw();
@@ -337,6 +427,7 @@ cv.addEventListener('pointermove', e => {
 const up = (e: PointerEvent) => {
   ptrs.delete(e.pointerId);
   if (mode === 'paint') endStroke();
+  if (mode === 'shape') commitShape();
   if (mode !== 'pinch' || ptrs.size < 2) mode = 'none';
   if (!ptrs.size) hooks.changed();
 };
@@ -386,4 +477,31 @@ export function selAction(a: 'copy' | 'cut' | 'clear'): number {
     return a === 'cut' ? n : k;
   }
   return n;
+}
+
+/** Miroir ou rotation : de la sélection (une étape d'annulation) ou, en mode collage, du presse-papiers */
+export function transformStep(op: 'flipH' | 'flipV' | 'rot'): number {
+  if (E.tool === 'paste') {
+    clipTransform(op);
+    hooks.changed();
+    redraw();
+    return E.clip.length * (E.clip[0]?.length || 0);
+  }
+  if (!selRect()) return 0;
+  beginEdit();
+  const s = snap();
+  const n = selTransform(op);
+  if (n) {
+    remember(s);
+    touch();
+  }
+  hooks.changed();
+  redraw();
+  return n;
+}
+/** Sélectionne tout l'étage affiché */
+export function selectEverything() {
+  selectAll();
+  hooks.changed();
+  redraw();
 }

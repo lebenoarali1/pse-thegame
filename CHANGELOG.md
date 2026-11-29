@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.34
+- Éditeur de cartes (jalon 2 sur 5) : nouveaux outils ╱ Ligne, ▭ Rectangle, ▮ Rectangle plein (aperçu pendant le tracé, une seule étape d'annulation) et 🎨 Matière (zones de sol par rectangle, matière au choix parmi 12, liste des zones de l'étage avec ordre et suppression)
+- Sélection : Tout sélectionner, miroir gauche droite, miroir haut bas et quart de tour (centré), aussi sur le motif copié avant de le coller
+- Aperçu isométrique de l'étage affiché (murs, mobilier et portes en volume, matières de sol), avec étages, rotation de la vue, zoom et déplacement
+- Annuler et rétablir sur 1000 étapes ; la barre d'actions passe dans le bandeau d'outils (elle ne recouvre plus la carte)
+
 ## 1.33
 - Éditeur de cartes (jalon 1 sur 5) : l'éditeur n'est plus relié aux niveaux du jeu, il édite des cartes autonomes ; bibliothèque locale (nouvelle carte vierge ou copie d'un modèle, renommer, dupliquer, supprimer avec confirmation, export et import JSON, commit GitHub dans src/maps)
 - Taille libre de 8 à 100 cases, 1 à 5 étages (ajouter, copier, renommer, ordonner, supprimer) ; redimensionner une carte garde le contenu selon un ancrage 3 x 3 et annonce les objets qui sortiront

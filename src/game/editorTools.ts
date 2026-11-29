@@ -1,5 +1,6 @@
 /** Fichier : Éditeur de cartes : opérations sur les cases (crayon, ligne, remplissage, sélection, copier, coller) */
 import { E } from './editorState';
+import { flipH, flipV, rotCW, shapeCells, type Cell } from './gridOps';
 
 /** La case est-elle dans la carte ? */
 export const inMap = (x: number, y: number) => x >= 0 && y >= 0 && x < E.cur.w && y < E.cur.h;
@@ -14,25 +15,14 @@ export function plot(x: number, y: number, ch: string): boolean {
 /** Trace une ligne de cases (Bresenham) ; renvoie true si quelque chose a changé */
 export function line(x0: number, y0: number, x1: number, y1: number, ch: string): boolean {
   let changed = false;
-  const dx = Math.abs(x1 - x0),
-    dy = -Math.abs(y1 - y0),
-    sx = x0 < x1 ? 1 : -1,
-    sy = y0 < y1 ? 1 : -1;
-  let err = dx + dy;
-  for (;;) {
-    if (plot(x0, y0, ch)) changed = true;
-    if (x0 === x1 && y0 === y1) break;
-    const e2 = 2 * err;
-    if (e2 >= dy) {
-      err += dy;
-      x0 += sx;
-    }
-    if (e2 <= dx) {
-      err += dx;
-      y0 += sy;
-    }
-  }
+  for (const [x, y] of shapeCells('line', [x0, y0], [x1, y1])) if (plot(x, y, ch)) changed = true;
   return changed;
+}
+/** Pose une forme (ligne, rectangle, rectangle plein) de a à b ; renvoie le nombre de cases changées */
+export function shape(tool: string, a: Cell, b: Cell, ch: string): number {
+  let n = 0;
+  for (const [x, y] of shapeCells(tool, a, b)) if (plot(x, y, ch)) n++;
+  return n;
 }
 /** Remplit d'un coup la zone connexe de cases identiques ; renvoie le nombre de cases changées */
 export function flood(x: number, y: number, ch: string): number {
@@ -86,4 +76,58 @@ export function pasteAt(x: number, y: number): number {
   let n = 0;
   E.clip.forEach((row, dy) => row.forEach((c, dx) => plot(x + dx, y + dy, c) && n++));
   return n;
+}
+
+/** Applique un miroir ou une rotation au contenu de la sélection (rotation autour du centre) ; renvoie le nombre de cases changées */
+export function selTransform(op: 'flipH' | 'flipV' | 'rot'): number {
+  const r = selRect();
+  if (!r) return 0;
+  const f = E.cur.floors[E.floor],
+    before = f.rows.slice(),
+    g: string[][] = [];
+  for (let y = r[1]; y <= r[3]; y++) g.push(f.rows[y].slice(r[0], r[2] + 1).split(''));
+  const out = op === 'flipH' ? flipH(g) : op === 'flipV' ? flipV(g) : rotCW(g);
+  const oh = out.length,
+    ow = oh ? out[0].length : 0;
+  /* le nouveau rectangle reste centré sur l'ancien, puis il est ramené dans la carte si possible */
+  const cx = (r[0] + r[2] + 1) / 2,
+    cy = (r[1] + r[3] + 1) / 2;
+  let nx = Math.round(cx - ow / 2),
+    ny = Math.round(cy - oh / 2);
+  nx = Math.max(0, Math.min(E.cur.w - ow, nx));
+  ny = Math.max(0, Math.min(E.cur.h - oh, ny));
+  for (let y = r[1]; y <= r[3]; y++) plot2(y, r[0], r[2], '.');
+  for (let dy = 0; dy < oh; dy++) for (let dx = 0; dx < ow; dx++) plot(nx + dx, ny + dy, out[dy][dx]);
+  E.selA = [Math.max(0, nx), Math.max(0, ny)];
+  E.selB = [Math.min(E.cur.w - 1, nx + ow - 1), Math.min(E.cur.h - 1, ny + oh - 1)];
+  let n = 0;
+  f.rows.forEach((row, y) => {
+    if (row !== before[y]) for (let x = 0; x < row.length; x++) if (row[x] !== before[y][x]) n++;
+  });
+  return n;
+}
+/** Vide une portion de ligne (sol) sans compter */
+function plot2(y: number, x0: number, x1: number, ch: string) {
+  for (let x = x0; x <= x1; x++) plot(x, y, ch);
+}
+/** Sélectionne tout l'étage affiché */
+export function selectAll() {
+  E.selA = [0, 0];
+  E.selB = [E.cur.w - 1, E.cur.h - 1];
+}
+/** Applique un miroir ou une rotation au presse-papiers (avant de coller) */
+export function clipTransform(op: 'flipH' | 'flipV' | 'rot') {
+  if (!E.clip.length) return;
+  E.clip = op === 'flipH' ? flipH(E.clip) : op === 'flipV' ? flipV(E.clip) : rotCW(E.clip);
+}
+
+/** Ajoute une zone de matière de sol (rectangle entre deux cases) sur l'étage affiché ; elle recouvre les zones précédentes */
+export function addZone(a: Cell, b: Cell, mat: string): boolean {
+  const x0 = Math.max(0, Math.min(a[0], b[0])),
+    y0 = Math.max(0, Math.min(a[1], b[1])),
+    x1 = Math.min(E.cur.w - 1, Math.max(a[0], b[0])),
+    y1 = Math.min(E.cur.h - 1, Math.max(a[1], b[1]));
+  if (x0 > x1 || y0 > y1) return false;
+  E.cur.floors[E.floor].zones.push([x0, y0, x1, y1, mat]);
+  return true;
 }

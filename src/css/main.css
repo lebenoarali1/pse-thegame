@@ -153,15 +153,19 @@ body.calm #alertfx.on{box-shadow:inset 0 0 90px 14px rgba(255,40,40,.55)}
 #edZoom .edb{background:rgba(19,26,44,.92)}
 #edBanner{position:absolute;left:8px;bottom:8px;right:64px;font-size:13px;color:#ffd166;background:rgba(19,26,44,.9);border-radius:8px;padding:6px 10px;display:none}
 #edBanner.show{display:block}
-#edAct{position:absolute;left:8px;top:8px;right:64px;display:none;gap:6px;align-items:center;padding:4px 8px;background:rgba(16,22,38,.94);border-radius:10px}
-#edAct.show{display:flex;flex-wrap:wrap}
-#edPal{display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));max-height:30vh;overflow:auto;background:#131a2c;border-top:1px solid rgba(255,255,255,.1)}
+#edDock{max-height:32vh;overflow:auto;background:#131a2c;border-top:1px solid rgba(255,255,255,.1);padding-bottom:env(safe-area-inset-bottom)}
+#edAct{position:sticky;top:0;z-index:2;display:none;gap:6px;align-items:center;flex-wrap:wrap;padding:4px 8px;background:#1a2440;border-bottom:1px solid rgba(255,255,255,.12)}
+#edAct.show{display:flex}
+#edPal{display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px}
 #edPal h4{flex-basis:100%;margin:4px 0 0;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mu)}
 .edt{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px 0 4px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:#1a2138;color:var(--tx);font:inherit;font-size:13px;cursor:pointer}
 .edt i{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:7px;font-style:normal;font-size:16px;border:1px solid rgba(255,255,255,.25)}
 .edt.tool{padding:0 12px}
 #edStatus{display:flex;gap:12px;flex-wrap:wrap;padding:3px 10px;font-size:12px;color:var(--mu);background:#0d111d}
 #edMsg{color:var(--cy);margin-left:auto}
+.edsw{display:inline-block;width:16px;height:16px;border-radius:4px;border:1px solid rgba(255,255,255,.35);margin-right:6px;vertical-align:middle;flex:none}
+.edisoWrap{position:relative;height:calc(100dvh - 200px);min-height:240px;background:#070a12;border-radius:10px;overflow:hidden;margin-top:8px}
+.edisoWrap canvas{position:absolute;inset:0}
 .edpanel{position:absolute;inset:0;display:none;flex-direction:column;background:#080a14;z-index:3}
 .edpanel.show{display:flex}
 .edph{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));background:#131a2c;border-bottom:1px solid rgba(255,255,255,.1)}

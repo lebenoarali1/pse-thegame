@@ -1,4 +1,4 @@
-# Recette 2 (version 1.33)
+# Recette 2 (version 1.34)
 
 Pour chaque ligne, touchez le bouton de la colonne Résultat : — (non testé), puis Oui, puis Non. Ajoutez un commentaire si besoin. Tout est mémorisé dans ce navigateur. Les boutons « Copier » en bas donnent un texte à me coller. Les résultats de la recette 1 sont conservés dans la page [Résultats recette](recette-resultats.html).
 
@@ -111,7 +111,7 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 13.2 | Un personnage occupé (piratage, action) ou qui a reçu un ordre précis ne suit pas tant qu'il n'est pas libre |
 | 13.3 | Menu ☰ : Sous-titres des sons affiche en bas de l'écran « 🔊 Bruit près de ... », « Alerte : ... vous a repéré », « Musique disco » pendant 2,5 s ; réglage conservé |
 | 13.4 | Les cônes de vision se lisent sans la couleur : pointillés fins (calme), tirets épais (soupçon), trait plein très épais (poursuite) |
-| 13.5 | Éditeur : ↶ Annuler et ↷ Rétablir reviennent sur les dernières modifications (200 pas) ; 🪣 Remplir peint d'un coup toute la zone de cases identiques |
+| 13.5 | Éditeur : ↶ Annuler et ↷ Rétablir reviennent sur les dernières modifications (1000 pas) ; 🪣 Remplir peint d'un coup toute la zone de cases identiques |
 
 ## 14. Copier-coller dans l'éditeur, retour joueur
 
@@ -228,6 +228,21 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 20.12 | ⋯ puis 🗑 Supprimer cette carte : demande une confirmation par un second appui ; impossible sur un modèle livré |
 | 20.13 | Fermer puis rouvrir l'éditeur (ou recharger la page) rouvre la dernière carte avec toutes ses modifications |
 | 20.14 | Raccourcis : Ctrl+Z annuler, Ctrl+Y ou Ctrl+Maj+Z rétablir, + et − zoom, 0 ajuste, Échap ferme le panneau puis l'éditeur |
+
+## 21. Éditeur de cartes : dessin confortable
+
+| N° | À vérifier |
+|---|---|
+| 21.1 | Outils ╱ Ligne, ▭ Rectangle (contour) et ▮ Rect. plein : on glisse d'un coin à l'autre, un aperçu coloré suit le doigt, la forme se pose au relâchement en une seule étape d'annulation ; un second doigt (pincement) annule la forme en cours |
+| 21.2 | Une forme tracée vers le haut ou la gauche donne les mêmes cases ; ce qui dépasse de la carte est ignoré |
+| 21.3 | Outil 🎨 Matière : la barre sous la carte affiche la matière courante ; glisser un rectangle pose une zone de sol (le sol vide prend la couleur de la matière), les zones existantes s'entourent de pointillés |
+| 21.4 | Le bouton de la matière (ou ⋯ puis 🎨 Matières de sol) ouvre la liste des 12 matières et les zones de l'étage : la plus haute recouvre les autres, ▲ ▼ changent l'ordre, 🗑 supprime ; tout est annulable |
+| 21.5 | Sélection : « Tout » sélectionne l'étage entier ; ⇆ (miroir gauche droite), ⇅ (miroir haut bas) et ↻ (quart de tour, centré sur la zone) transforment le contenu sélectionné en une étape d'annulation |
+| 21.6 | Après Copier, la barre propose les mêmes ⇆ ⇅ ↻ pour retourner ou tourner le motif avant de le coller (taille affichée) |
+| 21.7 | La barre d'actions est dans le bandeau d'outils du bas (elle ne recouvre pas la carte et ne la décale pas) |
+| 21.8 | ⋯ puis 👁 Aperçu isométrique : l'étage affiché en 3D (murs, mobilier et portes en volume, matières de sol) ; boutons d'étage, ↺ ↻ tournent la vue, ⤢ ajuste, glisser déplace, pincer ou molette zoome |
+| 21.9 | Annuler et rétablir conservent jusqu'à 1000 étapes (plus de 200 modifications d'affilée restent annulables) |
+| 21.10 | Le bandeau d'outils garde sa position de défilement quand on choisit une case en bas de la liste |
 
 ## 8. Dialogues
 
