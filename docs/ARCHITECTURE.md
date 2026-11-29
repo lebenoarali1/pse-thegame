@@ -15,8 +15,9 @@ Le jeu est écrit en TypeScript, en vrais modules ES (`src/game/*.ts`), construi
 | levels | niveaux du jeu (src/levels/*.json : 3 étages et interrupteurs) ; la carte en données (`#` mur, `.` sol, `1 2 3` portes niveaux 1 à 3, `U N` escaliers, `V` gaine, `X` ascenseur, `S` coffre, `T` terminal, `c r d p m b x` mobilier) |
 | maps | modèle pur des cartes de l'éditeur (format v2 : taille 8 à 100, 1 à 5 étages, objets, PNJ), validation, redimensionnement, étages, JSON, bibliothèque locale (localStorage `plansocial.maps.*`) |
 | mapTemplates | modèles livrés (démo, pot de départ, fichiers src/maps/*.json) |
+| mapObjects | objets des cartes de l'éditeur : types et propriétés, synchronisation avec les cases (`syncObjects`), liens entre escaliers et gaines, contrôles |
 | gridOps | opérations pures sur des grilles de caractères (miroir, rotation, ligne, rectangle) |
-| editorState, editorTools, editorView, editorIso, editor | éditeur de cartes : état et annulation, outils de dessin (trait, remplissage, sélection), canvas (zoom, pincement, déplacement, formes glissées), aperçu isométrique, interface (panneaux, bibliothèque, matières, import et export, commit) |
+| editorState, editorTools, editorObjects, editorView, editorIso, editor | éditeur de cartes : état et annulation, outils de dessin (trait, remplissage, sélection), canvas (zoom, pincement, déplacement, formes glissées), aperçu isométrique, interface (panneaux, bibliothèque, matières, réglage des objets, import et export, commit) |
 | levelData | zones de sol, escaliers, gaines, fumoirs (`SMK`) |
 | pathing | A*, ligne de vue, cônes de vision |
 | castData | personnages (pouvoirs `ACT`, apparences `APP`, départs `makeChars`) et PNJ (`makeEnemies`) |

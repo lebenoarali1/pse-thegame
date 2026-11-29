@@ -1,6 +1,8 @@
 /** Fichier : Éditeur de cartes : opérations sur les cases (crayon, ligne, remplissage, sélection, copier, coller) */
 import { E } from './editorState';
 import { flipH, flipV, rotCW, shapeCells, type Cell } from './gridOps';
+import { TYPE_BY, makeObject, moveObjectsIn } from './mapObjects';
+import type { MapObject } from './maps';
 
 /** La case est-elle dans la carte ? */
 export const inMap = (x: number, y: number) => x >= 0 && y >= 0 && x < E.cur.w && y < E.cur.h;
@@ -61,6 +63,14 @@ export function copySel(): number {
   E.clip = [];
   for (let y = r[1]; y <= r[3]; y++)
     E.clip.push(E.cur.floors[E.floor].rows[y].slice(r[0], r[2] + 1).split(''));
+  /* les objets de la zone suivent le motif (sans leurs liens) */
+  E.clipObjs = E.cur.objects
+    .filter(o => o.f === E.floor && o.x >= r[0] && o.x <= r[2] && o.y >= r[1] && o.y <= r[3])
+    .map(o => {
+      const props = { ...o.props };
+      delete props.to;
+      return { ...o, x: o.x - r[0], y: o.y - r[1], props };
+    });
   return E.clip.length * E.clip[0].length;
 }
 /** Efface le rectangle sélectionné (sol) ; renvoie le nombre de cases changées */
@@ -69,15 +79,32 @@ export function clearSel(): number {
   if (!r) return 0;
   let n = 0;
   for (let y = r[1]; y <= r[3]; y++) for (let x = r[0]; x <= r[2]; x++) if (plot(x, y, '.')) n++;
-  return n;
+  /* les objets libres de la zone partent avec elle (ceux attachés à une case disparaissent avec la case) */
+  const before = E.cur.objects.length;
+  E.cur.objects = E.cur.objects.filter(
+    o =>
+      !(o.f === E.floor && o.x >= r[0] && o.x <= r[2] && o.y >= r[1] && o.y <= r[3] && TYPE_BY[o.type]?.pure)
+  );
+  return n + before - E.cur.objects.length;
 }
-/** Colle le presse-papiers, coin haut gauche en (x, y) ; renvoie le nombre de cases changées */
+/** Colle le presse-papiers (cases et objets), coin haut gauche en (x, y) ; renvoie le nombre de cases et d'objets changés */
 export function pasteAt(x: number, y: number): number {
   let n = 0;
   E.clip.forEach((row, dy) => row.forEach((c, dx) => plot(x + dx, y + dy, c) && n++));
+  for (const o of E.clipObjs) {
+    const nx = x + o.x,
+      ny = y + o.y;
+    if (!inMap(nx, ny)) continue;
+    E.cur.objects = E.cur.objects.filter(
+      e => !(e.f === E.floor && e.x === nx && e.y === ny && e.type === o.type)
+    );
+    const c: MapObject = makeObject(E.cur, o.type, E.floor, nx, ny, o.props || {});
+    if (o.r !== undefined) c.r = o.r;
+    E.cur.objects.push(c);
+    n++;
+  }
   return n;
 }
-
 /** Applique un miroir ou une rotation au contenu de la sélection (rotation autour du centre) ; renvoie le nombre de cases changées */
 export function selTransform(op: 'flipH' | 'flipV' | 'rot'): number {
   const r = selRect();
@@ -96,6 +123,17 @@ export function selTransform(op: 'flipH' | 'flipV' | 'rot'): number {
     ny = Math.round(cy - oh / 2);
   nx = Math.max(0, Math.min(E.cur.w - ow, nx));
   ny = Math.max(0, Math.min(E.cur.h - oh, ny));
+  const rw = r[2] - r[0] + 1,
+    rh = r[3] - r[1] + 1;
+  moveObjectsIn(E.cur, E.floor, r, (x, y) => {
+    const lx = x - r[0],
+      ly = y - r[1];
+    return op === 'flipH'
+      ? [r[0] + rw - 1 - lx, y]
+      : op === 'flipV'
+        ? [x, r[1] + rh - 1 - ly]
+        : [nx + rh - 1 - ly, ny + lx];
+  });
   for (let y = r[1]; y <= r[3]; y++) plot2(y, r[0], r[2], '.');
   for (let dy = 0; dy < oh; dy++) for (let dx = 0; dx < ow; dx++) plot(nx + dx, ny + dy, out[dy][dx]);
   E.selA = [Math.max(0, nx), Math.max(0, ny)];
@@ -118,7 +156,14 @@ export function selectAll() {
 /** Applique un miroir ou une rotation au presse-papiers (avant de coller) */
 export function clipTransform(op: 'flipH' | 'flipV' | 'rot') {
   if (!E.clip.length) return;
+  const h = E.clip.length,
+    w = E.clip[0].length;
   E.clip = op === 'flipH' ? flipH(E.clip) : op === 'flipV' ? flipV(E.clip) : rotCW(E.clip);
+  E.clipObjs = E.clipObjs.map(o => ({
+    ...o,
+    x: op === 'flipH' ? w - 1 - o.x : op === 'flipV' ? o.x : h - 1 - o.y,
+    y: op === 'flipH' ? o.y : op === 'flipV' ? h - 1 - o.y : o.x
+  }));
 }
 
 /** Ajoute une zone de matière de sol (rectangle entre deux cases) sur l'étage affiché ; elle recouvre les zones précédentes */

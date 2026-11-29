@@ -22,6 +22,7 @@ import {
   type MapDef
 } from '../../src/game/maps';
 import { demoMap, partyMap, templates } from '../../src/game/mapTemplates';
+import { checkObjects } from '../../src/game/mapObjects';
 
 const mem = () => {
   const d = new Map<string, string>();
@@ -207,5 +208,39 @@ describe('modèles livrés', () => {
     const t = templates();
     expect(t[0].id).toBe('tpl-demo');
     expect(new Set(t.map(x => x.id)).size).toBe(t.length);
+  });
+});
+
+describe('objets des modèles livrés', () => {
+  const d = demoMap();
+  const count = (t: string) => d.objects.filter(o => o.type === t).length;
+  it('la démo a ses interrupteurs, caméras, lieux, ordinateurs, escaliers et gaines', () => {
+    expect(count('switch')).toBe(3);
+    expect(count('camera')).toBe(3);
+    expect(count('poi')).toBe(2);
+    expect(count('pc')).toBe(3);
+    expect(count('stairs')).toBe(4);
+    expect(count('vent')).toBe(2);
+    expect(count('safe')).toBe(1);
+    expect(count('exit')).toBe(1);
+  });
+  it('tous les escaliers et gaines de la démo sont reliés', () => {
+    expect(checkObjects(d)).toEqual([]);
+  });
+  it('les ordinateurs nommés de la démo', () => {
+    expect(
+      d.objects
+        .filter(o => o.type === 'pc')
+        .map(o => o.props?.name)
+        .sort()
+    ).toEqual(['', 'accueil', 'serveur']);
+  });
+  it('une caméra de la démo garde ses réglages', () => {
+    const c = d.objects.find(o => o.id === 'cam1');
+    expect(c).toMatchObject({ f: 2, x: 1, y: 7 });
+    expect(c?.props).toMatchObject({ angle: 0, fov: 58, range: 10, period: 13 });
+  });
+  it('le modèle sort valide du contrôle et sans objet en trop', () => {
+    expect(typeof checkMap(JSON.parse(JSON.stringify(d)))).toBe('object');
   });
 });

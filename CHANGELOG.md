@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.35
+- Éditeur de cartes (jalon 3 sur 5) : objets posés sur la carte avec leurs propriétés ; outil 👆 Objet (choisir, déplacer, régler, supprimer) et outil de pose pour interrupteur, caméra, lieux (cafétéria, fumoir, imprimante, salle de réunion) et départ
+- Escaliers et gaines : objets créés avec la case, reliés deux à deux (choix sur la carte, liaison automatique, aller à l'autre extrémité, délier), point vert ou rouge selon l'état
+- Ordinateur (nom, actions du menu), coffre, porte (niveau d'accès), mobilier orienté, caméra (direction, balayage, champ, portée, cône dessiné), interrupteur (zone éclairée)
+- La démo livre tous ses objets (interrupteurs, caméras, lieux, ordinateurs, escaliers et gaines reliés) ; miroir, rotation, copier, couper, coller et effacer emportent les objets
+- Plus aucune case protégée dans l'éditeur
+
 ## 1.34
 - Éditeur de cartes (jalon 2 sur 5) : nouveaux outils ╱ Ligne, ▭ Rectangle, ▮ Rectangle plein (aperçu pendant le tracé, une seule étape d'annulation) et 🎨 Matière (zones de sol par rectangle, matière au choix parmi 12, liste des zones de l'étage avec ordre et suppression)
 - Sélection : Tout sélectionner, miroir gauche droite, miroir haut bas et quart de tour (centré), aussi sur le motif copié avant de le coller

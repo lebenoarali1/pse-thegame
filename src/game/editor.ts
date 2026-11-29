@@ -15,6 +15,30 @@ import {
 import { buildIso } from './editorIso';
 import { selRect } from './editorTools';
 import {
+  autoLinkSel,
+  currentSel,
+  deleteSel,
+  linkTo,
+  setDoorKind,
+  setOrientation,
+  setProp,
+  unlinkSel
+} from './editorObjects';
+import {
+  DIRS,
+  DOOR_KINDS,
+  TYPE_BY,
+  canLink,
+  describe,
+  iconOf,
+  objectById,
+  objectsAt,
+  partnerOf,
+  syncObjects,
+  type PropDef,
+  type PropValue
+} from './mapObjects';
+import {
   FLOORS_MAX,
   MAP_MAX,
   MAP_MIN,
@@ -132,8 +156,20 @@ function refresh() {
   if (document.activeElement !== nm && nm.value !== m.name) nm.value = m.name;
   nm.readOnly = false;
   const bn = $('edBanner');
-  bn.classList.toggle('show', !!m.builtin);
-  bn.textContent = m.builtin ? 'Modèle livré : toute modification crée votre copie.' : '';
+  bn.classList.toggle('show', !!m.builtin || !!E.pickFrom);
+  if (E.pickFrom) {
+    if (bn.dataset.k !== 'pick') {
+      bn.dataset.k = 'pick';
+      bn.innerHTML = '';
+      bn.append(
+        document.createTextNode('Touchez l’autre extrémité (changez d’étage si besoin) '),
+        btn('Annuler', cancelPick, 'edPickCancel', 'edb edsmall')
+      );
+    }
+  } else if (bn.dataset.k !== 'tpl') {
+    bn.dataset.k = 'tpl';
+    bn.textContent = m.builtin ? 'Modèle livré : toute modification crée votre copie.' : '';
+  }
   const fk = m.floors.map(f => f.name).join('|') + '#' + E.floor;
   if (fk !== floorsKey) {
     floorsKey = fk;
@@ -154,7 +190,11 @@ function refresh() {
       'x' +
       (E.clip[0]?.length || 0) +
       '|' +
-      E.mat;
+      E.mat +
+      '|' +
+      (E.selCell ? E.selCell.join(',') + '#' + E.selIdx : '') +
+      '|' +
+      putKey();
   if (ak !== actKey) {
     actKey = ak;
     buildAct();
@@ -179,6 +219,19 @@ function buildFloors() {
   });
   box.append(btn('🏢 Étages', showFloors, 'edFloorsBtn', 'edf'));
 }
+/** Objets libres que l'outil Poser sait poser : clé, type, propriétés de départ, icône, libellé */
+const PUTS: [string, string, Record<string, PropValue>, string, string][] = [
+  ['switch', 'switch', {}, '⚡', 'Interrupteur'],
+  ['camera', 'camera', {}, '📷', 'Caméra'],
+  ['poi-cafe', 'poi', { kind: 'cafe', name: 'Cafétéria' }, '☕', 'Cafétéria'],
+  ['poi-smoke', 'poi', { kind: 'smoke', name: 'Fumoir' }, '🚬', 'Fumoir'],
+  ['poi-print', 'poi', { kind: 'print', name: 'Imprimante' }, '🖨', 'Imprimante'],
+  ['poi-meeting', 'poi', { kind: 'meeting', name: 'Salle de réunion' }, '🗣', 'Salle de réunion'],
+  ['spawn', 'spawn', {}, '🚩', 'Départ']
+];
+/** Clé de l'objet à poser (PUTS) d'après E.putType */
+const putKey = () =>
+  E.putType ? (E.putType.type === 'poi' ? 'poi-' + E.putType.props.kind : E.putType.type) : '';
 /** Outils qui posent le type de case choisi dans la palette */
 const DRAWS = ['pencil', 'fill', 'line', 'rect', 'rectf'];
 const TOOLS: [string, string, string][] = [
@@ -191,6 +244,7 @@ const TOOLS: [string, string, string][] = [
   ['zone', '🎨', 'Matière'],
   ['pick', '💧', 'Pipette'],
   ['sel', '⬚', 'Sélection'],
+  ['obj', '👆', 'Objet'],
   ['paste', '📋', 'Coller']
 ];
 function buildPal() {
@@ -204,6 +258,21 @@ function buildPal() {
     b.onclick = () => {
       E.tool = t;
       if (t === 'paste' && !E.clip.length) msg('Rien à coller : sélectionnez, puis copiez d’abord.');
+      refresh();
+      redraw();
+    };
+    box.append(b);
+  }
+  box.append(el('h4', '', 'Objets à poser'));
+  for (const [k, , , ic, n] of PUTS) {
+    const on = E.tool === 'put' && putKey() === k,
+      b = el('button', 'edt tool' + (on ? ' on' : ''), ic + ' ' + n);
+    b.dataset.put = k;
+    b.onclick = () => {
+      const p = PUTS.find(x => x[0] === k)!;
+      E.tool = 'put';
+      E.putType = { type: p[1], props: { ...p[2] } };
+      msg('Touchez la carte pour poser : ' + n);
       refresh();
       redraw();
     };
@@ -235,7 +304,12 @@ function buildAct() {
   const act = $('edAct'),
     s = selRect();
   act.innerHTML = '';
-  const on = E.tool === 'sel' || (E.tool === 'paste' && E.clip.length > 0) || E.tool === 'zone';
+  const on =
+    E.tool === 'sel' ||
+    (E.tool === 'paste' && E.clip.length > 0) ||
+    E.tool === 'zone' ||
+    E.tool === 'obj' ||
+    E.tool === 'put';
   act.classList.toggle('show', on);
   if (!on) return;
   const tr = (op: 'flipH' | 'flipV' | 'rot', t: string, id: string, hint: string) => {
@@ -251,6 +325,47 @@ function buildAct() {
     b.title = hint;
     return b;
   };
+  if (E.tool === 'obj' || E.tool === 'put') {
+    const sl = currentSel();
+    if (E.tool === 'put') act.append(el('span', 'edhint', 'Touchez la carte pour poser.'));
+    else if (!sl)
+      act.append(
+        el(
+          'span',
+          'edhint',
+          'Touchez un objet : caméra, interrupteur, lieu, escalier, PC, coffre, porte, mobilier.'
+        )
+      );
+    if (sl) {
+      const t = TYPE_BY[sl.type],
+        nm = sl.o?.props?.name;
+      act.append(
+        el(
+          'span',
+          'edhint',
+          (sl.o ? iconOf(sl.o) : t.icon) +
+            ' ' +
+            (typeof nm === 'string' && nm ? nm : t.label) +
+            ' (' +
+            sl.x +
+            ', ' +
+            sl.y +
+            ')'
+        ),
+        btn('⚙ Régler', showProps, 'edProps'),
+        btn(
+          '🗑',
+          () => {
+            if (deleteSel()) msg('Objet supprimé.');
+            refresh();
+          },
+          'edObjDel',
+          'edb danger'
+        )
+      );
+    }
+    return;
+  }
   if (E.tool === 'zone') {
     const sw = el('i', 'edsw'),
       cols = MAT_NAME[E.mat] || E.mat;
@@ -387,6 +502,209 @@ function showMaterials() {
     });
   build();
 }
+/** Annule la recherche de l'autre extrémité d'un lien */
+function cancelPick() {
+  E.pickFrom = null;
+  actKey = '';
+  msg('');
+  refresh();
+}
+/** Un champ de réglage d'après sa définition */
+function propField(cur: Record<string, PropValue> | undefined, d: PropDef): HTMLElement {
+  const v = cur && d.key in cur ? cur[d.key] : d.def;
+  if (d.kind === 'bool') {
+    const c = input('checkbox', '', 'edP-' + d.key);
+    c.checked = !!v;
+    c.onchange = () => {
+      setProp(d.key, c.checked);
+    };
+    const l = el('label', '', '');
+    l.style.flexDirection = 'row';
+    l.style.alignItems = 'center';
+    l.append(c, document.createTextNode(' ' + d.label));
+    return l;
+  }
+  if (d.kind === 'choice') {
+    const sel = el('select');
+    sel.id = 'edP-' + d.key;
+    for (const [k, n] of d.choices || []) {
+      const o = el('option', '', n);
+      o.value = k;
+      sel.append(o);
+    }
+    sel.value = String(v);
+    sel.onchange = () => {
+      setProp(d.key, sel.value);
+      showProps();
+    };
+    return labelled(d.label, sel);
+  }
+  const i = input(d.kind === 'int' ? 'number' : 'text', String(v), 'edP-' + d.key, d.min, d.max);
+  if (d.step) i.step = String(d.step);
+  if (d.kind === 'text') i.maxLength = 40;
+  i.onchange = () => {
+    if (d.kind === 'int') {
+      const n = Math.max(d.min ?? -999, Math.min(d.max ?? 999, Math.round(Number(i.value) || 0)));
+      i.value = String(n);
+      setProp(d.key, n);
+    } else setProp(d.key, i.value.trim());
+  };
+  return labelled(d.label + (d.unit ? ' (' + d.unit.trim() + ')' : ''), i);
+}
+/** Panneau de réglage de l'objet choisi : propriétés, liens, type de porte, orientation, suppression */
+function showProps() {
+  const s = currentSel();
+  if (!s) return;
+  const t = TYPE_BY[s.type];
+  panel((s.o ? iconOf(s.o) : t.icon) + ' ' + t.label, b => {
+    b.append(el('p', 'edhint', E.cur.floors[s.f].name + ' · case ' + s.x + ', ' + s.y));
+    for (const d of t.props) b.append(propField(s.o?.props, d));
+    if (s.type === 'switch') {
+      b.append(
+        btn(
+          'Prendre la zone sélectionnée',
+          () => {
+            const r = selRect();
+            if (!r) {
+              msg('Sélectionnez d’abord une zone avec l’outil Sélection.');
+              return;
+            }
+            setProp('x0', r[0]);
+            setProp('y0', r[1]);
+            setProp('x1', r[2]);
+            setProp('y1', r[3]);
+            showProps();
+          },
+          'edSwSel',
+          'edb edwide'
+        ),
+        btn(
+          'Tout l’étage',
+          () => {
+            for (const k of ['x0', 'y0', 'x1', 'y1']) setProp(k, -1);
+            showProps();
+          },
+          'edSwAll',
+          'edb edwide'
+        )
+      );
+    }
+    if (s.o && (s.type === 'stairs' || s.type === 'vent')) {
+      const p = partnerOf(E.cur, s.o);
+      b.append(
+        el('h3', '', 'Liaison'),
+        el(
+          'p',
+          'edhint',
+          p ? 'Relié à : ' + describe(E.cur, p) : 'Non relié : le passage ne mène nulle part.'
+        )
+      );
+      b.append(
+        btn(
+          '🎯 Choisir sur la carte',
+          () => {
+            E.pickFrom = s.o!.id;
+            closePanel();
+            msg('');
+            refresh();
+            redraw();
+          },
+          'edLinkPick',
+          'edb edwide'
+        ),
+        btn(
+          '✨ Relier automatiquement',
+          () => {
+            msg(autoLinkSel() ? 'Relié.' : 'Aucun partenaire libre trouvé.');
+            showProps();
+          },
+          'edLinkAuto',
+          'edb edwide'
+        )
+      );
+      if (p) {
+        b.append(
+          btn(
+            'Aller à l’autre extrémité',
+            () => {
+              E.floor = p.f;
+              E.selCell = [p.f, p.x, p.y];
+              E.selIdx = Math.max(0, objectsAt(E.cur, p.f, p.x, p.y).indexOf(p));
+              closePanel();
+              E.view.x = p.x + 0.5 - $('edCv').clientWidth / E.view.z / 2;
+              E.view.y = p.y + 0.5 - $('edCv').clientHeight / E.view.z / 2;
+              actKey = floorsKey = '';
+              refresh();
+              redraw();
+            },
+            'edLinkGo',
+            'edb edwide'
+          ),
+          btn(
+            'Délier',
+            () => {
+              unlinkSel();
+              showProps();
+            },
+            'edLinkCut',
+            'edb edwide'
+          )
+        );
+      }
+    }
+    if (s.type === 'door') {
+      const sel = el('select');
+      sel.id = 'edDoorKind';
+      for (const [c, n] of DOOR_KINDS) {
+        const o = el('option', '', n);
+        o.value = c;
+        sel.append(o);
+      }
+      sel.value = s.ch;
+      sel.onchange = () => {
+        setDoorKind(sel.value);
+        showProps();
+      };
+      b.append(labelled('Niveau d’accès', sel));
+    }
+    if (s.type === 'furniture') {
+      b.append(el('h3', '', 'Orientation'));
+      const row = el('div', 'edrow'),
+        cur = s.o?.r;
+      row.append(
+        btn(
+          'Aucune',
+          () => setOrientation(undefined) && showProps(),
+          'edDirNone',
+          'edb' + (cur === undefined ? ' on' : '')
+        )
+      );
+      DIRS.forEach((n, i) =>
+        row.append(
+          btn(
+            ['↑ ', '→ ', '↓ ', '← '][i] + n,
+            () => setOrientation(i) && showProps(),
+            'edDir' + i,
+            'edb' + (cur === i ? ' on' : '')
+          )
+        )
+      );
+      b.append(row);
+    }
+    b.append(
+      btn(
+        '🗑 Supprimer',
+        () => {
+          deleteSel();
+          closePanel();
+          refresh();
+        },
+        'edPropDel',
+        'edb edwide danger'
+      )
+    );
+  });
+}
 /** Aperçu isométrique de l'étage affiché */
 function showIso() {
   panel('Aperçu isométrique', b => {
@@ -398,6 +716,10 @@ function showIso() {
 /* Ouverture d'une carte */
 function openMap(m: MapDef) {
   flush();
+  syncObjects(m);
+  E.selCell = null;
+  E.selIdx = 0;
+  E.pickFrom = null;
   E.cur = m;
   E.floor = 0;
   E.undo = [];
@@ -906,6 +1228,21 @@ export function closeEditor() {
 hooks.redraw = redraw;
 hooks.msg = msg;
 hooks.changed = refresh;
+hooks.pickAt = (x, y) => {
+  const from = objectById(E.cur, E.pickFrom),
+    cand = from && objectsAt(E.cur, E.floor, x, y).find(o => canLink(from, o));
+  if (!from || !cand) {
+    msg('Rien à relier ici : touchez un autre escalier ou une autre gaine.');
+    return;
+  }
+  const done = linkTo(cand.id);
+  E.pickFrom = null;
+  actKey = '';
+  msg(done ? 'Relié à ' + describe(E.cur, cand) : 'Lien impossible.');
+  refresh();
+  redraw();
+  showProps();
+};
 hooks.detached = () => {
   msg('Copie créée : ' + E.cur.name);
   ($('edName') as HTMLInputElement).value = E.cur.name;
@@ -939,9 +1276,13 @@ window.addEventListener(
     if (!$('edBox').classList.contains('show')) return;
     const typing = e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement;
     if (e.key === 'Escape') {
-      if ($('edPanel').classList.contains('show')) closePanel();
+      if (E.pickFrom) cancelPick();
+      else if ($('edPanel').classList.contains('show')) closePanel();
       else closeEditor();
       e.stopPropagation();
+    } else if (!typing && e.key === 'Delete' && E.tool === 'obj') {
+      if (deleteSel()) msg('Objet supprimé.');
+      refresh();
     } else if (!typing && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
       e.shiftKey ? redoStep() : undoStep();
       refresh();

@@ -1,8 +1,10 @@
 /** Fichier : Cartes livrées avec le jeu (démo, pot de départ de Sam, cartes du dossier src/maps) : modèles en lecture seule de la bibliothèque */
 import demo from '../levels/demo.json';
-import { DEMO_ZONES } from './levelData';
+import { DEMO_CAFE, DEMO_SMK, DEMO_STAIRS, DEMO_VENTS, DEMO_ZONES } from './levelData';
+import { makeEnemies } from './castData';
+import { PC_ACTIONS, link, makeObject, objectsAt, syncObjects } from './mapObjects';
 import { buildPartyMap, PARTY_ZONES } from './party/layout';
-import { checkMap, floorName, type MapDef, type MapObject, type Zone } from './maps';
+import { checkMap, floorName, type MapDef, type Zone } from './maps';
 
 /** Cartes ajoutées au dépôt par l'éditeur (commit GitHub) : tous les fichiers de src/maps */
 const FILES = import.meta.glob('../maps/*.json', { eager: true, import: 'default' }) as Record<
@@ -12,16 +14,83 @@ const FILES = import.meta.glob('../maps/*.json', { eager: true, import: 'default
 /** Zones copiées pour que l'éditeur ne modifie jamais les données du moteur */
 const zones = (z: Zone[]) => z.map(q => [...q] as Zone);
 
+/** Ordinateurs nommés de la démo (étage, colonne, ligne) */
+const DEMO_PCS: Record<string, string> = { '0,12,3': 'accueil', '1,3,5': 'serveur' };
+/** Objets de la démo : interrupteurs, caméras, lieux, ordinateurs nommés, escaliers et gaines reliés */
+function demoObjects(m: MapDef) {
+  demo.switches.forEach((s, f) =>
+    m.objects.push({
+      ...makeObject(m, 'switch', f, Math.floor(s.x), Math.floor(s.y)),
+      id: 'sw-' + f
+    })
+  );
+  /* les caméras sont lues dans les données des PNJ de la démo */
+  makeEnemies((id, name, type, f, x, y, o) => ({ id, name, type, f, x, y, ...o }) as never).forEach(e => {
+    const en = e as unknown as {
+      id: string;
+      type: string;
+      f: number;
+      x: number;
+      y: number;
+      fov?: number;
+      range?: number;
+      scan?: { base: number; amp: number; period: number };
+    };
+    if (en.type !== 'camera') return;
+    const sc = en.scan || { base: 0, amp: 0, period: 10 },
+      deg = (r: number) => Math.round((r * 180) / Math.PI);
+    m.objects.push({
+      ...makeObject(m, 'camera', en.f, Math.floor(en.x), Math.floor(en.y), {
+        angle: ((deg(sc.base) % 360) + 360) % 360,
+        sweep: deg(sc.amp),
+        period: Math.round(sc.period),
+        fov: Math.round(en.fov || 60),
+        range: Math.round(en.range || 8)
+      }),
+      id: en.id
+    });
+  });
+  DEMO_SMK.forEach(
+    (p, f) =>
+      p &&
+      m.objects.push(
+        makeObject(m, 'poi', f, Math.floor(p.x), Math.floor(p.y), { kind: 'smoke', name: 'Fumoir' })
+      )
+  );
+  DEMO_CAFE.forEach(
+    (p, f) =>
+      p &&
+      m.objects.push(
+        makeObject(m, 'poi', f, Math.floor(p.x), Math.floor(p.y), { kind: 'cafe', name: 'Cafétéria' })
+      )
+  );
+  syncObjects(m);
+  for (const o of m.objects) {
+    if (o.type !== 'pc') continue;
+    o.props = { ...o.props, name: DEMO_PCS[o.f + ',' + o.x + ',' + o.y] || '' };
+    for (const [k] of PC_ACTIONS) o.props['a_' + k] = true;
+  }
+  /* escaliers : chacun est relié à l'escalier de l'étage d'arrivée qui ramène vers lui et dont la case est la plus proche de l'arrivée */
+  const find = (f: number, x: number, y: number) =>
+    objectsAt(m, f, x, y).find(o => o.type === 'stairs' || o.type === 'vent');
+  for (const a of DEMO_STAIRS) {
+    const back = DEMO_STAIRS.filter(b => b.f === a.to.f && b.to.f === a.f).sort(
+      (p, q) => Math.hypot(p.x - a.to.x, p.y - a.to.y) - Math.hypot(q.x - a.to.x, q.y - a.to.y)
+    )[0];
+    const oa = find(a.f, a.x, a.y),
+      ob = back && find(back.f, back.x, back.y);
+    if (oa && ob) link(m, oa, ob);
+  }
+  /* gaines : la case d'arrivée est la case de l'autre gaine */
+  for (const a of DEMO_VENTS) {
+    const oa = find(a.f, a.x, a.y),
+      ob = find(a.to.f, a.to.x, a.to.y);
+    if (oa && ob) link(m, oa, ob);
+  }
+}
 /** La démo (parking, 3 étages de 24 x 14) convertie au format v2 */
 export function demoMap(): MapDef {
-  const objects: MapObject[] = demo.switches.map((s, f) => ({
-    id: 'sw-' + f,
-    type: 'switch',
-    f,
-    x: Math.floor(s.x),
-    y: Math.floor(s.y)
-  }));
-  return {
+  const m: MapDef = {
     v: 2,
     id: 'tpl-demo',
     name: 'Démo : le parking',
@@ -32,15 +101,17 @@ export function demoMap(): MapDef {
       rows: rows.slice(),
       zones: zones(DEMO_ZONES[f])
     })),
-    objects,
+    objects: [],
     npcs: [],
     updated: 0,
     builtin: true
   };
+  demoObjects(m);
+  return m;
 }
 /** Le pot de départ de Sam (étage 14, 60 x 40, un seul étage) converti au format v2 */
 export function partyMap(): MapDef {
-  return {
+  const m: MapDef = {
     v: 2,
     id: 'tpl-party',
     name: 'Pot de départ de Sam (étage 14)',
@@ -52,6 +123,8 @@ export function partyMap(): MapDef {
     updated: 0,
     builtin: true
   };
+  syncObjects(m);
+  return m;
 }
 /** Tous les modèles livrés : démo, pot de départ, puis les cartes du dépôt */
 export function templates(): MapDef[] {

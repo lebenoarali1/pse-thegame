@@ -1,4 +1,4 @@
-# Recette 2 (version 1.34)
+# Recette 2 (version 1.35)
 
 Pour chaque ligne, touchez le bouton de la colonne Résultat : — (non testé), puis Oui, puis Non. Ajoutez un commentaire si besoin. Tout est mémorisé dans ce navigateur. Les boutons « Copier » en bas donnent un texte à me coller. Les résultats de la recette 1 sont conservés dans la page [Résultats recette](recette-resultats.html).
 
@@ -243,6 +243,24 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 21.8 | ⋯ puis 👁 Aperçu isométrique : l'étage affiché en 3D (murs, mobilier et portes en volume, matières de sol) ; boutons d'étage, ↺ ↻ tournent la vue, ⤢ ajuste, glisser déplace, pincer ou molette zoome |
 | 21.9 | Annuler et rétablir conservent jusqu'à 1000 étapes (plus de 200 modifications d'affilée restent annulables) |
 | 21.10 | Le bandeau d'outils garde sa position de défilement quand on choisit une case en bas de la liste |
+
+## 22. Éditeur de cartes : objets et propriétés
+
+| N° | À vérifier |
+|---|---|
+| 22.1 | Le modèle « Démo : le parking » arrive avec ses objets : 3 interrupteurs ⚡, 3 caméras 📷 (cônes rouges), fumoir et cafétéria, 3 ordinateurs, un coffre, une sortie, 4 escaliers et 2 gaines reliés (point vert sur la case) |
+| 22.2 | Outil 👆 Objet : toucher un objet le choisit (cadre jaune) ; un second toucher sur la même case passe à l'objet suivant ; la barre du bas affiche son nom et ⚙ Régler, 🗑 |
+| 22.3 | « Objets à poser » : ⚡ Interrupteur, 📷 Caméra, ☕ Cafétéria, 🚬 Fumoir, 🖨 Imprimante, 🗣 Salle de réunion, 🚩 Départ ; toucher la carte pose l'objet, un second toucher au même endroit le sélectionne sans doublon |
+| 22.4 | Glisser un objet libre avec l'outil Objet le déplace (une seule étape d'annulation) ; les objets attachés à une case (escalier, gaine, PC, coffre, sortie) se déplacent avec un copier-couper-coller |
+| 22.5 | Caméra : direction (0 à 359°), balayage, durée, champ et portée ; le cône se redessine ; le balayage apparaît en pointillés quand elle est choisie ; les valeurs hors limites sont ramenées |
+| 22.6 | Interrupteur : zone éclairée par 4 nombres, « Prendre la zone sélectionnée » reprend la sélection de la carte, « Tout l'étage » la remet à -1 |
+| 22.7 | Lieux et départ : genre (cafétéria, fumoir, imprimante, salle de réunion) et nom |
+| 22.8 | Ordinateur : un objet apparaît dès qu'on pose la case 💻 ; nom et cases à cocher pour les actions du menu (porte, notification, café, réunion, caméras, impression, entretien, copies, disco, lumière) |
+| 22.9 | Escalier et gaine : point vert quand ils sont reliés, rouge sinon ; panneau « Liaison » : 🎯 Choisir sur la carte (bandeau, on peut changer d'étage, un toucher à côté d'un passage ne fait rien, Annuler), ✨ Relier automatiquement (escalier montant vers l'escalier descendant de l'étage du dessus), Aller à l'autre extrémité, Délier |
+| 22.10 | Effacer ou repeindre la case d'un escalier supprime son objet et défait le lien de l'autre extrémité ; Annuler remet les deux |
+| 22.11 | Porte : « Niveau d'accès » change le type (bleue, rouge, direction, digicode, vitrée, verrouillée, déverrouillée) ; mobilier : orientation Aucune, Nord, Est, Sud, Ouest, avec une flèche sur la case |
+| 22.12 | Miroir, quart de tour, copier, couper, coller et effacer emportent les objets de la zone ; un collage ne duplique pas un lien |
+| 22.13 | Plus de cases protégées : tout se peint partout (les escaliers, PC, coffre et sortie ne sont plus verrouillés) |
 
 ## 8. Dialogues
 

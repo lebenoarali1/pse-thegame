@@ -1,4 +1,5 @@
 /** Fichier : Éditeur de cartes : état partagé (carte ouverte, outil, caméra, sélection), annuler et rétablir, enregistrement automatique */
+import { syncObjects, type PropValue } from './mapObjects';
 import {
   blankMap,
   cloneMap,
@@ -25,7 +26,9 @@ export const hooks = {
   /** La carte ouverte a changé de contenu ou de structure (étages, taille, nom) */
   changed: () => {},
   /** Un modèle livré vient d'être copié pour être modifié */
-  detached: () => {}
+  detached: () => {},
+  /** Une case a été touchée pendant la recherche de l'autre extrémité d'un lien */
+  pickAt: (_x: number, _y: number) => {}
 };
 /** Outils : main, crayon, ligne, rectangle, rectangle plein, matière, remplir, pipette, sélection, coller (d'autres s'ajoutent avec les jalons) */
 export type Tool = string;
@@ -36,6 +39,15 @@ export const E = {
   tile: '#',
   /** Matière de sol posée par l'outil Matière */
   mat: 'carpet',
+  /** Case dont on règle l'objet (étage, colonne, ligne) et rang de l'objet choisi quand il y en a plusieurs */
+  selCell: null as [number, number, number] | null,
+  selIdx: 0,
+  /** Objet à poser avec l'outil Poser (type et propriétés) */
+  putType: null as { type: string; props: Record<string, PropValue> } | null,
+  /** Escalier ou gaine en attente d'un lien : on touche l'autre extrémité sur la carte */
+  pickFrom: null as string | null,
+  /** Objets copiés avec la sélection, en coordonnées relatives */
+  clipObjs: [] as MapObject[],
   /** Caméra : case située en haut à gauche de l'écran et nombre de pixels par case */
   view: { x: 0, y: 0, z: 20 },
   selA: null as [number, number] | null,
@@ -116,6 +128,7 @@ export function beginEdit(): boolean {
 /** Enregistre la carte dans la bibliothèque, un instant après la dernière modification */
 export function touch() {
   if (E.cur.builtin) return;
+  syncObjects(E.cur);
   if (E.saveT) clearTimeout(E.saveT);
   E.saveT = setTimeout(flush, 500);
 }

@@ -85,19 +85,20 @@ export function zoneOf(f: number, x: number, y: number) {
   return z;
 }
 
-export const VENTS = PARTY
-  ? []
-  : [
-      { f: 2, x: 16, y: 8, to: { f: 2, x: 16, y: 2 } },
-      { f: 2, x: 16, y: 2, to: { f: 2, x: 16, y: 8 } }
-    ];
-export const STAIRS = PARTY
-  ? []
-  : [
-      { f: 0, x: 19, y: 1, to: { f: 1, x: 20.5, y: 8.5 } },
-      { f: 1, x: 20, y: 7, to: { f: 0, x: 19.5, y: 2.5 } },
-      { f: 1, x: 22, y: 7, to: { f: 2, x: 3.5, y: 11.5 } },
-      { f: 2, x: 2, y: 11, to: { f: 1, x: 21.5, y: 8.5 } }
-    ];
-export const SMK = PARTY ? [null, null, null] : [{ x: 8.5, y: 2.5 }, null, null];
-export const CAFE = PARTY ? [null, null, null] : [null, { x: 20.5, y: 2.5 }, null];
+/** Gaines, escaliers, fumoirs et cafétérias de la démo (les passages du pot de départ sont des cases de sa carte) */
+export const DEMO_VENTS = [
+  { f: 2, x: 16, y: 8, to: { f: 2, x: 16, y: 2 } },
+  { f: 2, x: 16, y: 2, to: { f: 2, x: 16, y: 8 } }
+];
+export const DEMO_STAIRS = [
+  { f: 0, x: 19, y: 1, to: { f: 1, x: 20.5, y: 8.5 } },
+  { f: 1, x: 20, y: 7, to: { f: 0, x: 19.5, y: 2.5 } },
+  { f: 1, x: 22, y: 7, to: { f: 2, x: 3.5, y: 11.5 } },
+  { f: 2, x: 2, y: 11, to: { f: 1, x: 21.5, y: 8.5 } }
+];
+export const DEMO_SMK = [{ x: 8.5, y: 2.5 }, null, null];
+export const DEMO_CAFE = [null, { x: 20.5, y: 2.5 }, null];
+export const VENTS = PARTY ? [] : DEMO_VENTS;
+export const STAIRS = PARTY ? [] : DEMO_STAIRS;
+export const SMK = PARTY ? [null, null, null] : DEMO_SMK;
+export const CAFE = PARTY ? [null, null, null] : DEMO_CAFE;
