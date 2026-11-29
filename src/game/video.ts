@@ -1,4 +1,4 @@
-/** Fichier : Vidéo d'introduction en 3 parties (mail et SMS, présentation des personnages, faux gameplay) : montage, pauses, sous-titres, boutons Passer */
+/** Fichier : Vidéo d'introduction en 2 parties (mail et SMS, présentation des personnages) : montage, pauses, sous-titres, boutons Passer */
 import { ST } from './store';
 import { $, clamp, iso } from './utils';
 import { drawPerson } from './renderPeople';
@@ -13,7 +13,6 @@ import { readSave } from './persist';
 import { SET, applyDiff, curDiff, nextDiff } from './settings';
 import { setIntroMusic } from './music';
 import { quickLoad } from './input';
-import { SCENES, SCENE_T, trailerStart, trailerStop } from './trailer';
 /* vidéo d'introduction : vue à la première personne, avant le menu */
 export let vd = 1;
 export const VID: VideoState = {
@@ -127,6 +126,62 @@ export function vsub(
   g.fillRect(W * 0.05, y, W * 0.9, bh);
   g.fillStyle = col || '#fff';
   lines.forEach((s, i) => g.fillText(s, W / 2, y + 8 + i * sz * 1.3));
+  g.restore();
+}
+/** Notification de réception du mail : une bannière glisse en haut de l'écran (pleinement visible à l'arrêt sur image de 3 s), puis s'efface quand le courrier s'ouvre */
+function vMailPing(g: CanvasRenderingContext2D, mx: number, my: number, mw: number, f: number, t: number) {
+  const k = vease((t - 2.55) / 0.4) * (1 - vease((t - 4.0) / 0.3));
+  if (k <= 0.01) return;
+  const bw = mw * 0.74,
+    bh = f * 3.7,
+    bx = mx + (mw - bw) / 2,
+    by = my + f * 0.6 - (1 - k) * (bh + f);
+  g.save();
+  g.globalAlpha = Math.min(1, k * 1.6);
+  g.fillStyle = 'rgba(0,0,0,.28)';
+  vrr(g, bx + 3, by + 5, bw, bh, 8);
+  g.fill();
+  g.fillStyle = '#ffffff';
+  vrr(g, bx, by, bw, bh, 8);
+  g.fill();
+  g.fillStyle = '#d93636';
+  g.fillRect(bx, by + 6, 5, bh - 12);
+  /* enveloppe */
+  const ex = bx + f * 0.9,
+    ey = by + bh / 2 - f * 0.7,
+    ew = f * 2,
+    eh = f * 1.4;
+  g.fillStyle = '#eef2fa';
+  g.strokeStyle = '#1d3a6a';
+  g.lineWidth = 2;
+  g.fillRect(ex, ey, ew, eh);
+  g.strokeRect(ex, ey, ew, eh);
+  g.beginPath();
+  g.moveTo(ex, ey);
+  g.lineTo(ex + ew / 2, ey + eh * 0.62);
+  g.lineTo(ex + ew, ey);
+  g.stroke();
+  g.fillStyle = '#d93636';
+  g.beginPath();
+  g.arc(ex + ew, ey, f * 0.38, 0, 6.3);
+  g.fill();
+  g.fillStyle = '#fff';
+  g.font = 'bold ' + f * 0.5 + 'px Arial';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillText('1', ex + ew, ey + 1);
+  g.textAlign = 'left';
+  g.textBaseline = 'top';
+  const tx = ex + ew + f * 0.9;
+  g.fillStyle = '#7a849c';
+  g.font = f * 0.8 + 'px Arial';
+  g.fillText('Nouveau message', tx, by + f * 0.4);
+  g.fillStyle = '#14171f';
+  g.font = 'bold ' + f * 1.05 + 'px Arial';
+  g.fillText('DRH : Convocation', tx, by + f * 1.35);
+  g.fillStyle = '#d93636';
+  g.font = 'bold ' + f * 0.85 + 'px Arial';
+  g.fillText('URGENT · 18h00, sans badge', tx, by + f * 2.5);
   g.restore();
 }
 /* vignette + paupières */
@@ -274,7 +329,7 @@ export function vDesk(g: CanvasRenderingContext2D, W: number, H: number, t: numb
   g.fillStyle = '#1d3a6a';
   g.fillRect(mx, my, mw, f * 2);
   g.fillStyle = '#fff';
-  g.fillText('Boîte de réception (37)', mx + 8, my + f * 0.45);
+  g.fillText('Boîte de réception (' + (t > 3 ? 38 : 37) + ')', mx + 8, my + f * 0.45);
   g.fillStyle = '#4a5470';
   g.fillRect(mx + 8, my + f * 2.2, mw - 16, 1);
   const rows = [
@@ -306,6 +361,7 @@ export function vDesk(g: CanvasRenderingContext2D, W: number, H: number, t: numb
     g.fillStyle = '#55607e';
     g.fillText(String(r[1]), mx + mw * 0.24, yy + f * 0.5);
   });
+  vMailPing(g, mx, my, mw, f, t);
   g.restore();
   /* bureau et clavier */
   const dy = H * 0.64;
@@ -525,9 +581,9 @@ export function vPan(g: CanvasRenderingContext2D, W: number, H: number, t: numbe
 /** Convocation de la DRH : grande feuille lisible, texte plus long, tapé progressivement */
 const LETTER = [
   'Bonjour,',
-  'Dans le cadre de la réorganisation « Cap 2030 », vous êtes convié(e) à un entretien individuel ce soir, 18h00, salle du Conseil, étage 2.',
-  "Prévoir un carton. Merci de ne rien emporter : tout ce qui est sur votre bureau appartient désormais à l'entreprise, plante comprise.",
-  "Votre badge sera désactivé à l'issue de l'entretien. Nous vous remercions de votre compréhension.",
+  'Dans le cadre de la réorganisation « Cap 2030 », vous êtes convié(e) à un entretien ce soir, 18h00, salle du Conseil, étage 2.',
+  "Prévoir un carton. Tout ce qui est sur votre bureau appartient désormais à l'entreprise, plante comprise.",
+  "Votre badge sera désactivé à l'issue de l'entretien.",
   'Cordialement, la DRH (qui vous veut du bien).'
 ];
 export const LETTER_T0 = 4.8,
@@ -595,71 +651,6 @@ export function vLetter(g: CanvasRenderingContext2D, W: number, H: number, t: nu
   }
   g.restore();
 }
-/** Faux éléments de gameplay pendant la course finale : actions, cônes, alertes, minicarte */
-export function vFake(g: CanvasRenderingContext2D, W: number, H: number, t: number) {
-  const si = clamp(Math.floor(t / SCENE_T), 0, SCENES.length - 1),
-    sc = SCENES[si],
-    lt = t - si * SCENE_T,
-    f = clamp(W * 0.04, 13, 20);
-  /* carte de niveau : fondu depuis le noir, numéro et nom du niveau imaginaire */
-  const fade = 1 - clamp(lt / 0.55, 0, 1);
-  if (fade > 0) {
-    g.fillStyle = 'rgba(0,0,0,' + fade + ')';
-    g.fillRect(0, 0, W, H);
-  }
-  const k1 = Math.min(1, lt / 0.25, (1.3 - lt) / 0.25);
-  if (k1 > 0) {
-    g.save();
-    g.globalAlpha = k1;
-    g.fillStyle = 'rgba(6,8,18,.82)';
-    g.fillRect(0, H * 0.4, W, H * 0.2);
-    g.fillStyle = '#ff8a3d';
-    g.fillRect(0, H * 0.4, W, 4);
-    g.textAlign = 'center';
-    g.textBaseline = 'middle';
-    g.fillStyle = '#ffd2a8';
-    g.font = 'bold ' + Math.round(clamp(W * 0.045, 15, 26)) + 'px Arial';
-    g.fillText(sc.lvl + ' · À VENIR', W / 2, H * 0.4 + H * 0.06);
-    g.fillStyle = '#fff';
-    g.font = '900 ' + Math.round(clamp(W * 0.09, 28, 58)) + 'px Arial Black, Arial, sans-serif';
-    g.fillText(sc.name, W / 2, H * 0.4 + H * 0.13);
-    g.restore();
-  }
-  /* bandeaux d'action */
-  for (const a of sc.acts) {
-    const u = lt - a[0] / 2;
-    if (u < 0 || u > 1.1) continue;
-    const k = Math.min(1, u / 0.12, (1.1 - u) / 0.15);
-    g.save();
-    g.globalAlpha = k;
-    g.font = 'bold ' + f + 'px Arial';
-    const txt = a[1] + ' ' + a[2],
-      w = Math.min(W * 0.94, g.measureText(txt).width + f * 2.6);
-    g.fillStyle = 'rgba(8,12,26,.92)';
-    vrr(g, (W - w) / 2, H * 0.16 + (1 - k) * 14, w, f * 2.5, 10);
-    g.fill();
-    g.fillStyle = '#ffb36b';
-    g.fillRect((W - w) / 2, H * 0.16 + (1 - k) * 14, 5, f * 2.5);
-    g.fillStyle = '#fff';
-    g.textAlign = 'left';
-    g.textBaseline = 'middle';
-    g.fillText(txt, (W - w) / 2 + 16, H * 0.16 + (1 - k) * 14 + f * 1.25);
-    g.restore();
-  }
-  /* chrono */
-  g.fillStyle = t > 9 ? '#ff4b4b' : '#ffb36b';
-  g.font = '900 ' + Math.round(clamp(W * 0.09, 26, 52)) + 'px monospace';
-  g.textAlign = 'center';
-  g.textBaseline = 'top';
-  g.fillText(
-    '17:' +
-      (58 + (t > 7 ? 1 : 0)) +
-      ':' +
-      String(Math.max(0, 59 - (Math.floor(t * 4) % 60))).padStart(2, '0'),
-    W / 2,
-    H * 0.03
-  );
-}
 /* scène 3 : le téléphone */
 export function vPhone(g: CanvasRenderingContext2D, W: number, H: number, t: number) {
   const bg = g.createLinearGradient(0, 0, 0, H);
@@ -695,8 +686,8 @@ export function vPhone(g: CanvasRenderingContext2D, W: number, H: number, t: num
   g.fillRect(px + 14, py + 22 + f * 1.6, pw - 28, 1);
   const msgs: [number, string][] = [
     [0.7, 'La clé du coffre du DG, étage 2. Dedans, de quoi le faire plier.'],
-    [2.1, 'Vous êtes quatre sur la liste. Sortez par le monte-charge avant 18h.'],
-    [3.6, 'Ne répondez pas. Ne montez pas en ascenseur. Ne croyez personne.']
+    [2.1, 'Vous êtes quatre sur la liste. Sortez avant 18h.'],
+    [3.6, 'Ne répondez pas. Ne croyez personne.']
   ];
   let yy = py + 22 + f * 2.6;
   msgs.forEach(m => {
@@ -730,116 +721,6 @@ export function vPhone(g: CanvasRenderingContext2D, W: number, H: number, t: num
     g.fillStyle = 'rgba(255,255,255,' + ph2 + ')';
     g.fillRect(0, 0, W, H);
   }
-}
-/* scène 4 : course dans le couloir */
-export function vRun(g: CanvasRenderingContext2D, W: number, H: number, t: number) {
-  const vx = W / 2 + Math.sin(t * 3) * 6,
-    vy = H * 0.45 + Math.abs(Math.sin(t * 9)) * 7,
-    sp = t * 1.9,
-    sw = Math.sin(t * 4.5) * 4;
-  g.fillStyle = '#0a0d18';
-  g.fillRect(0, 0, W, H);
-  const cl = g.createLinearGradient(0, 0, 0, H);
-  cl.addColorStop(0, '#1b2038');
-  cl.addColorStop(0.5, '#2d3454');
-  cl.addColorStop(1, '#16192b');
-  g.fillStyle = cl;
-  g.fillRect(0, 0, W, H);
-  const hw = W * 0.5,
-    hh = H * 0.5;
-  /* sol, plafond, murs */
-  g.fillStyle = '#3b3a45';
-  g.beginPath();
-  g.moveTo(0, H);
-  g.lineTo(W, H);
-  g.lineTo(vx + W * 0.05, vy + H * 0.04);
-  g.lineTo(vx - W * 0.05, vy + H * 0.04);
-  g.closePath();
-  g.fill();
-  g.fillStyle = '#252a44';
-  g.beginPath();
-  g.moveTo(0, 0);
-  g.lineTo(W, 0);
-  g.lineTo(vx + W * 0.05, vy - H * 0.04);
-  g.lineTo(vx - W * 0.05, vy - H * 0.04);
-  g.closePath();
-  g.fill();
-  g.fillStyle = '#3a4366';
-  g.beginPath();
-  g.moveTo(0, 0);
-  g.lineTo(vx - W * 0.05, vy - H * 0.04);
-  g.lineTo(vx - W * 0.05, vy + H * 0.04);
-  g.lineTo(0, H);
-  g.closePath();
-  g.fill();
-  g.fillStyle = '#323a5b';
-  g.beginPath();
-  g.moveTo(W, 0);
-  g.lineTo(vx + W * 0.05, vy - H * 0.04);
-  g.lineTo(vx + W * 0.05, vy + H * 0.04);
-  g.lineTo(W, H);
-  g.closePath();
-  g.fill();
-  for (let k = 0; k < 9; k++) {
-    const z = (((k - sp) % 9) + 9) % 9,
-      d = 1 / (z * 0.55 + 0.35),
-      sc = clamp(d, 0.05, 6);
-    const x0 = vx - W * 0.05 - (W * 0.45 * (sc - 0.1)) / 1.6,
-      x1 = vx + W * 0.05 + (W * 0.45 * (sc - 0.1)) / 1.6,
-      y0 = vy - H * 0.04 - (H * 0.46 * (sc - 0.1)) / 1.6,
-      y1 = vy + H * 0.04 + (H * 0.46 * (sc - 0.1)) / 1.6;
-    const a = clamp(1.3 - z / 9, 0, 1);
-    g.strokeStyle = 'rgba(255,138,61,' + a * 0.5 + ')';
-    g.lineWidth = 2 + sc * 1.2;
-    g.strokeRect(x0, y0, x1 - x0, y1 - y0);
-    g.fillStyle = 'rgba(255,255,255,' + a * 0.5 + ')';
-    g.fillRect(vx - (x1 - x0) * 0.1, y0 + 2, (x1 - x0) * 0.2, 3 + sc * 1.5);
-    if (k % 2 === 0) {
-      g.fillStyle = 'rgba(180,40,40,' + a * 0.8 + ')';
-      g.fillRect(x0 + (x1 - x0) * 0.04, vy - (y1 - y0) * 0.05, (x1 - x0) * 0.06, (y1 - y0) * 0.35);
-    }
-  }
-  /* porte du DG au fond qui grossit */
-  const k = clamp((t - 2.4) / 3.2, 0, 1),
-    dw = W * (0.1 + 0.55 * k * k),
-    dh = dw * 1.7;
-  g.fillStyle = '#7a1c1c';
-  g.fillRect(vx - dw / 2 + sw * k, vy + H * 0.04 - dh + dh * 0.25 * k * k, dw, dh);
-  g.fillStyle = '#e8e0d0';
-  g.font = 'bold ' + Math.max(9, dw * 0.14) + 'px Arial';
-  g.textAlign = 'center';
-  g.textBaseline = 'middle';
-  g.fillText('DG', vx + sw * k, vy + H * 0.04 - dh * 0.8 + dh * 0.25 * k * k);
-  /* traits de vitesse */
-  g.strokeStyle = 'rgba(255,255,255,.12)';
-  g.lineWidth = 1;
-  for (let i = 0; i < 26; i++) {
-    const a = (i / 26) * 6.283 + t * 0.2,
-      r0 = Math.max(W, H) * (0.25 + ((i * 37) % 10) / 40),
-      r1 = r0 + Math.max(W, H) * 0.3;
-    g.beginPath();
-    g.moveTo(vx + Math.cos(a) * r0, vy + Math.sin(a) * r0 * 0.8);
-    g.lineTo(vx + Math.cos(a) * r1, vy + Math.sin(a) * r1 * 0.8);
-    g.stroke();
-  }
-  /* chrono */
-  const sec = Math.floor(t * 1.6),
-    s = Math.max(0, 60 - Math.floor(t * 10));
-  g.fillStyle = t > 3.5 ? '#ff4b4b' : '#ffb36b';
-  g.font = '900 ' + Math.round(clamp(W * 0.11, 30, 60)) + 'px monospace';
-  g.textAlign = 'center';
-  g.textBaseline = 'top';
-  g.fillText(
-    '17:' +
-      (58 + (t > 4 ? 1 : 0)) +
-      ':' +
-      String(Math.max(0, 59 - (Math.floor(t * 6) % 60))).padStart(2, '0'),
-    W / 2,
-    H * 0.05
-  );
-  /* bras et souffle */
-  vhand(g, W * 0.14, H * 0.96 + Math.sin(t * 9) * 10, Math.min(W, H) * 0.0022, 0.5, 'rest', t);
-  vhand(g, W * 0.86, H * 0.96 - Math.sin(t * 9) * 10, Math.min(W, H) * 0.0022, -0.5, 'rest', t);
 }
 /** Écran titre de fin de vidéo */
 export function vTitle(g: CanvasRenderingContext2D, W: number, H: number, t: number) {
@@ -920,8 +801,8 @@ export function vflash(g: CanvasRenderingContext2D, W: number, H: number, a: num
   }
 }
 /* montage : bureau 0-7, panorama 7-17, téléphone 17-22, course 22-28, titre */
-/* trois vidéos : 1 mail et SMS (0-16), 2 présentation des personnages (16-26,5), 3 faux gameplay de niveaux imaginaires (26,5-40,5) */
-export const VT = { desk: 11, phone: 11, pan: 16, gap: 2.5, run: 26.5, title: 40.5 };
+/* deux vidéos : 1 mail et SMS (0-16), 2 présentation des personnages (16-26,5), puis l'écran titre */
+export const VT = { desk: 11, phone: 11, pan: 16, gap: 2.5, title: 26.5 };
 /** Dessine une image de la vidéo selon son temps */
 export function drawVid(W: number, H: number, t: number) {
   const g = vg;
@@ -934,42 +815,19 @@ export function drawVid(W: number, H: number, t: number) {
     vDesk(g, W, H, t);
     vLetter(g, W, H, t);
     lid = t < 0.9 ? 1 - vease(t / 0.9) : 0;
-    vsub(g, W, H, '17h45. Vendredi. Plus que quinze minutes à faire semblant.', 1, 3.2, t);
-    vsub(
-      g,
-      W,
-      H,
-      "Je n'avais pas prévu que le plus long serait le dernier quart d'heure.",
-      9.7,
-      10.9,
-      t,
-      '#ffd2a8'
-    );
+    vsub(g, W, H, '17h45, vendredi. Quinze minutes à tenir.', 1, 3.2, t);
+    vsub(g, W, H, "Le plus long, c'est toujours le dernier quart d'heure.", 9.7, 10.9, t, '#ffd2a8');
     dip = t > 10.6 ? (t - 10.6) / 0.4 : 0;
   } else if (t < VT.pan) {
     const tt = t - VT.phone;
     vPhone(g, W, H, tt);
     dip = tt < 0.15 ? 1 - tt / 0.15 : t > VT.pan - 0.4 ? (t - (VT.pan - 0.4)) / 0.4 : 0;
-    vsub(
-      g,
-      W,
-      H,
-      "Un message anonyme. Sûrement un RH sympa. Ça n'existe pas.",
-      VT.phone + 0.9,
-      VT.phone + 3.2,
-      t
-    );
+    vsub(g, W, H, "Un message anonyme. Un RH sympa ? Ça n'existe pas.", VT.phone + 0.9, VT.phone + 3.2, t);
     vsub(g, W, H, 'Quatre licenciés, une clé, quinze minutes.', VT.phone + 3.6, VT.pan - 0.3, t, '#ffd2a8');
-  } else if (t < VT.run) {
+  } else if (t < VT.title) {
     const tt = t - VT.pan;
     vPan(g, W, H, t, VT.pan + 0.4, VT.gap);
-    dip = tt < 0.3 ? 1 - tt / 0.3 : t > VT.run - 0.4 ? (t - (VT.run - 0.4)) / 0.4 : 0;
-  } else if (t < VT.title) {
-    const tt = t - VT.run;
-    if (VID.trail) g.clearRect(0, 0, W, H);
-    else vRun(g, W, H, tt);
-    vFake(g, W, H, tt);
-    dip = tt < 0.15 ? 1 - tt / 0.15 : t > VT.title - 0.15 ? (t - (VT.title - 0.15)) / 0.15 : 0;
+    dip = tt < 0.3 ? 1 - tt / 0.3 : t > VT.title - 0.4 ? (t - (VT.title - 0.4)) / 0.4 : 0;
   } else {
     vTitle(g, W, H, t - VT.title);
   }
@@ -1017,8 +875,7 @@ export const HOLDS: [number, number][] = [
   [17.77, 5],
   [20.27, 5],
   [22.77, 5],
-  [25.27, 5],
-  [40.0, 2.2]
+  [25.27, 5]
 ];
 /** Boucle de la vidéo (pauses, événements, bouton Passer) */
 export function vidLoop(now: number) {
@@ -1050,11 +907,11 @@ export function vidLoop(now: number) {
     }
   }
   {
-    const part = t < VT.pan ? 1 : t < VT.run ? 2 : t < VT.title ? 3 : 0,
-      lab = part ? 'Passer la vidéo ' + part + '/3 ▶▶' : 'Passer ▶▶';
+    const part = t < VT.pan ? 1 : t < VT.title ? 2 : 0,
+      lab = part ? 'Passer la vidéo ' + part + '/2 ▶▶' : 'Passer ▶▶';
     if ($('vSkip').textContent !== lab) $('vSkip').textContent = lab;
   }
-  setIntroMusic(t < VT.run ? 'tension' : t < VT.title ? 'chase' : null);
+  setIntroMusic(t < VT.title ? 'tension' : null);
   vidFrame(t);
   if (t < VT.desk) {
     while (VID.tick < t && t < 3.2) {
@@ -1069,7 +926,7 @@ export function vidLoop(now: number) {
       snd(1300 + Math.random() * 600, 0.022, 'square', 0.018);
     }
   }
-  vonce('ping', 3, () => {
+  vonce('ping', 2.7, () => {
     snd(880, 0.18, 'triangle', 0.06);
     setTimeout(() => snd(660, 0.3, 'triangle', 0.06), 160);
   });
@@ -1084,20 +941,6 @@ export function vidLoop(now: number) {
   vonce('buzz', VT.phone + 0.02, () => {
     snd(90, 0.5, 'square', 0.06);
     setTimeout(() => snd(90, 0.5, 'square', 0.06), 600);
-  });
-  if (t > VT.run && t < VT.title) {
-    while (VID.tick < t) {
-      VID.tick += 0.32;
-      snd(75, 0.07, 'square', 0.07, -20);
-    }
-  }
-  vonce('trailStart', VT.run, () => {
-    VID.trail = true;
-    trailerStart();
-  });
-  vonce('trailStop', VT.title, () => {
-    VID.trail = false;
-    trailerStop();
   });
   vonce('title', VT.title, () => {
     snd(330, 0.5, 'triangle', 0.06);
@@ -1129,10 +972,6 @@ export function playVid(cb: () => void) {
 export function endVid() {
   if (!VID.run) return;
   VID.run = false;
-  if (VID.trail) {
-    VID.trail = false;
-    trailerStop();
-  }
   setIntroMusic(null);
   $('vid').classList.remove('show');
   const f = VID.cb;
@@ -1179,7 +1018,7 @@ $('bResume').onclick = () => {
 /** Chaque vidéo a son bouton Passer : saute au début de la suivante (ou à l'écran titre) */
 export function skipPart() {
   const t = VID.t,
-    target = t < VT.pan ? VT.pan : t < VT.run ? VT.run : t < VT.title ? VT.title : -1;
+    target = t < VT.pan ? VT.pan : t < VT.title ? VT.title : -1;
   if (target < 0) {
     endVid();
     return;

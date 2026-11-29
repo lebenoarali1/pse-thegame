@@ -11,29 +11,28 @@ export const BRK_SAY = [
 ];
 
 export const BAR = [
-  'Nous allons disrupter votre verticale pour activer un levier de co-création.',
-  "Je ne vous vends rien : je vous offre une opportunité d'engagement.",
-  "Votre silo est en réalité un écosystème qui s'ignore.",
-  "Le churn, c'est juste de l'amour qui s'en va.",
-  'Pensons out of the box, mais dans le budget de la box.',
-  'Je vais être transparent : je ne sais plus ce que je dis.',
-  "Votre ROI, c'est le Retour sur Ma Parole.",
-  'On va faire un point rapide. Un point de quarante minutes.',
-  'Mon équipe a pivoté. Moi aussi. Je suis dizzy.',
-  "Ce n'est pas un problème, c'est une opportunité de problème.",
-  "Faites-moi confiance : j'ai lu un livre sur le sujet.",
-  "L'agilité, c'est faire la même chose, mais en sprint."
+  'Disruptons votre verticale, ensemble.',
+  "Je vous offre une opportunité d'engagement.",
+  "Votre silo est un écosystème qui s'ignore.",
+  "Le churn, c'est de l'amour qui s'en va.",
+  'Pensons out of the box, dans le budget.',
+  'Soyons transparents : je ne sais plus.',
+  'Votre ROI, le Retour sur Ma Parole.',
+  'Un point rapide ? Quarante minutes.',
+  'Pas un problème : une opportunité de problème.',
+  "Confiance : j'ai lu un livre sur le sujet.",
+  "L'agilité, c'est pareil, mais en sprint."
 ];
 
 export const BAR_R = [
   'Hum. Oui. Je note.',
-  "Je ne comprends rien, mais c'est passionnant.",
-  'Vous avez un support de présentation ?',
+  'Rien compris, mais passionnant.',
+  'Vous avez un support ?',
   'Mmh. Mmh. Mmh.',
-  "Je dois en parler à mon manager. Qui ne m'écoute pas.",
-  'Vous pouvez répéter, mais en français ?',
+  "À mon manager. Qui ne m'écoute pas.",
+  'En français, peut-être ?',
   "D'accord. Et concrètement ?",
-  'Je vais faire semblant de réfléchir.'
+  'Je fais semblant de réfléchir.'
 ];
 
 /** Répliques d'ambiance selon l'avancement de la soirée et les événements (E7-5) */
@@ -96,7 +95,7 @@ export function introSteps() {
     },
     {
       w: 'nadege',
-      t: "« Évolution des effectifs », ça veut dire que les effectifs évoluent vers la sortie. Dans un quart d'heure, plus de badge, plus de bureau, plus de mutuelle. Même toi, alors que légalement tu n'existes pas."
+      t: "« Évolution des effectifs » : les effectifs évoluent vers la sortie. Dans un quart d'heure, plus de badge ni de mutuelle."
     },
     { w: 'nadege', t: "Au fait, tu as quel âge, déjà ? Je n'ai jamais osé demander." },
     {
@@ -138,20 +137,20 @@ export function introSteps() {
     },
     {
       w: 'nadege',
-      t: "Bref. Au 2e étage, le coffre du DG. Vasseur y planque un dossier qui peut le couler : photos, comptes, tout. C'est notre assurance emploi. Moi, je m'occupe de l'informatique. Toi, tu te faufiles, comme tout bon stagiaire."
+      t: "Au 2e étage, le coffre du DG. Vasseur y planque un dossier qui peut le couler. C'est notre assurance emploi. Moi, l'informatique. Toi, tu te faufiles."
     },
     { w: 'kevin', t: "On n'est que deux ?" },
     {
       w: 'nadege',
-      t: "Djibril s'est enfermé dans une salle de réunion du 1er pour pleurer, discrètement, en faisant semblant de répéter un pitch. Et Max, notre homme de ménage, est sûrement aux toilettes du 1er, téléphone en main, et pas pour la raison habituelle. À quatre, on a une équipe. À deux, on a un pot de départ."
+      t: 'Djibril pleure en salle de réunion au 1er, en faisant semblant de répéter un pitch. Max, notre homme de ménage, est aux toilettes du 1er, téléphone en main. À quatre, une équipe. À deux, un pot de départ.'
     },
     {
       w: 'nadege',
-      t: "Les vigiles ne doivent pas nous voir. Toi surtout : le moindre regard et l'alerte est donnée, ce serait la première fois qu'on remarque ton existence. Toi, tu jettes un gobelet : un vigile qui nettoie ne surveille rien. Moi, je lance une clope à l'autre : un vigile qui fume ne surveille presque rien, avec la fumée. Ensuite, je pirate le portillon bleu. Tu cours."
+      t: "Les vigiles ne doivent pas nous voir. Toi, tu jettes un gobelet : un vigile qui nettoie ne surveille rien. Moi, une clope à l'autre : un vigile qui fume non plus. Ensuite, je pirate le portillon bleu. Tu cours."
     },
     {
       w: 'nadege',
-      t: "Le plan en quatre temps. Un : on monte au 1er chercher Djibril et Max. Deux : il nous faut le code du coffre, il est sur le serveur de la salle serveur, ou dans la poche du DG. Trois : toi, tu passes par la gaine pour ouvrir le coffre. Quatre : tout le monde ressort par l'ascenseur de service, clé en poche. La liste des étapes est en haut à gauche, touchez-la pour la relire. Il est 17h45 : on a quinze minutes, la durée d'une réunion normale."
+      t: "Le plan. Un : chercher Djibril et Max au 1er. Deux : le code du coffre, sur le serveur ou dans la poche du DG. Trois : tu passes par la gaine ouvrir le coffre. Quatre : sortie par l'ascenseur de service. Les étapes sont en haut à gauche. Il est 17h45, on a quinze minutes."
     }
   ];
 }
@@ -160,7 +159,7 @@ export const RECRUIT: Record<string, () => DlgStep[]> = {
   marc: () => [
     {
       w: 'marc',
-      t: "*renifle* Non, ne regardez pas ! Je répétais mon discours de départ. Il est si beau que j'en pleure. Enfin, c'est surtout le mascara."
+      t: "*renifle* Ne regardez pas ! Je répétais mon discours de départ. Il est si beau que j'en pleure. Enfin, le mascara."
     },
     { w: '$', t: 'On est virés à 18h, Djibril.' },
     {
@@ -198,18 +197,18 @@ export const RECRUIT: Record<string, () => DlgStep[]> = {
     },
     {
       w: 'marc',
-      t: "Pour le code du coffre, mon rôle : prendre la tenue d'un manager assommé, puis faire parler la manageuse en chef. Elle sait où le code est rangé, et elle adore qu'on l'écoute : personne ne l'a fait depuis 2017."
+      t: "Pour le code : la tenue d'un manager assommé, puis je fais parler la manageuse en chef. Personne ne l'écoute depuis 2017."
     }
   ],
   jordan: () => [
     {
       w: 'jordan',
-      t: "Hein ? Quoi ? Ah, c'est vous. Je finis mon niveau, deux secondes. Oui, je suis aux toilettes. C'est le seul endroit calme de l'immeuble."
+      t: "Hein ? Ah, c'est vous. Je finis mon niveau. Oui, aux toilettes : le seul endroit calme de l'immeuble."
     },
     { w: '$', t: 'On est virés à 18h, Max.' },
     {
       w: 'jordan',
-      t: "Ah ouais ? Cool. Je n'aurai plus à nettoyer les toilettes du 2. Remarquez, ils vont devoir les nettoyer eux-mêmes. Ça, je veux voir."
+      t: 'Cool, je ne nettoierai plus les toilettes du 2. Ils devront le faire eux-mêmes. Ça, je veux voir.'
     },
     {
       w: '$',
@@ -238,11 +237,11 @@ export const RECRUIT: Record<string, () => DlgStep[]> = {
     },
     {
       w: 'jordan',
-      t: "Personne ne regarde un mec qui passe la serpillère. Aux étages 0 et 1, je suis invisible. Sauf si je m'arrête devant une machine à café."
+      t: 'Personne ne regarde un mec à la serpillère. Aux étages 0 et 1, je suis invisible. Sauf devant la machine à café.'
     },
     {
       w: 'jordan',
-      t: 'Autre option pour le code : le DG sort de son bureau pour sa visite hebdomadaire. Je lui tombe dessus avec la serpillière et je lui prends le post-it. Attention, il se défend : cinq coups à enchaîner sans se tromper.'
+      t: 'Autre option : le DG sort pour sa visite hebdomadaire. Je lui tombe dessus et je prends le post-it. Il se défend : cinq coups à enchaîner sans se tromper.'
     }
   ]
 };
@@ -258,25 +257,25 @@ export const VCARD = [
     id: 'kevin',
     n: 'KÉVIN',
     r: 'Stagiaire',
-    q: 'Stagiaire depuis trois ans, payé en exposition. Âge classé secret défense.',
+    q: 'Stagiaire depuis trois ans, payé en exposition.',
     p: ["Gaine d'aération", "Lancer d'objets"],
-    f: "Repéré, il est viré sur-le-champ. Sans badge, il n'existe pas, mais on le voit.",
+    f: 'Repéré, il est viré sur-le-champ.',
     c: '#ffa23a'
   },
   {
     id: 'nadege',
     n: 'NADIA',
     r: 'Technicienne SI',
-    q: 'Connaît tous les mots de passe, le vôtre compris. Fume même quand elle est dedans.',
+    q: 'Connaît tous les mots de passe, le vôtre compris.',
     p: ['Piratage', 'Pause clope'],
-    f: 'Lente, et perd ses moyens devant un beau gosse en polo.',
+    f: 'Perd ses moyens devant un beau gosse en polo.',
     c: '#b57bff'
   },
   {
     id: 'marc',
     n: 'DJIBRIL',
     r: 'Commercial',
-    q: 'Vend du vent depuis douze ans, avec slides. Se déguise en tout, sauf en honnête.',
+    q: 'Vend du vent depuis douze ans, avec slides.',
     p: ['Déguisement', 'Baratin'],
     f: 'Ne court jamais : ça froisse le costume.',
     c: '#4c8dff'
@@ -285,9 +284,9 @@ export const VCARD = [
     id: 'jordan',
     n: 'MAX',
     r: 'Entretien',
-    q: 'Invisible aux étages 0 et 1 : personne ne regarde celui qui passe la serpillère.',
+    q: 'Invisible : personne ne regarde celui qui passe la serpillère.',
     p: ['Assommer', 'Planquer au chariot'],
-    f: "Un canapé ou une machine à café, et il s'arrête net.",
+    f: "Une machine à café, et il s'arrête net.",
     c: '#4fd1c5'
   }
 ];
@@ -364,24 +363,22 @@ export const PC_SAY = [
 /** Astuces affichées une seule fois, au premier usage (clé = id de pouvoir ou événement). */
 export const HINTS: Record<string, string> = {
   disco:
-    "Disco : musique et lumières, tout l'étage danse pendant 10 secondes. Pouvoir inutile, mais les danseurs ne patrouillent plus.",
-  photo:
-    "Photo de groupe : tout l'étage se fige 3 secondes pour poser. Pouvoir inutile, mais ils ne vous surveillent plus.",
-  misery:
-    "Message misérable : les employés de l'étage se figent 8 secondes, accablés. Pouvoir inutile, les vigiles ne sont pas touchés.",
+    "Disco : tout l'étage danse 10 secondes, les danseurs ne patrouillent plus. Option du menu PC de Nadia.",
+  photo: "Photo de groupe : tout l'étage pose 3 secondes et ne vous surveille plus.",
+  misery: 'Message misérable : les employés éclatent de rire 8 secondes. Les vigiles, eux, ne rient pas.',
   cone: "Le cône coloré est le champ de vision d'un garde. Restez hors du cône, ou derrière un mur : le jaune devient orange puis rouge quand il vous remarque.",
   jauge:
     "La jauge au-dessus d'un garde monte quand il vous voit. Reculez ou mettez un obstacle entre vous avant qu'elle soit pleine.",
   cacher:
-    'Pas de cachette ici : le mur et les angles sont vos abris. Kévin passe par la gaine, Max cache les corps dans son chariot.',
+    'Pas de cachette : les murs et les angles sont vos abris. Kévin prend la gaine, Max cache les corps.',
   move: 'Touchez le sol pour déplacer le perso choisi. Les boutons du bas lancent ses pouvoirs, ❓ rappelle les commandes.',
-  ko: "Max : touchez un garde pour l'assommer, de près. Un corps vu par quelqu'un, c'est perdu : planquez-le. Le DG se défend : mini jeu de cinq coups à enchaîner.",
+  ko: "Max : touchez un garde pour l'assommer, de près. Un corps vu, c'est perdu : planquez-le. Le DG se défend : mini jeu.",
   hide: 'Max : le corps assommé le plus proche va dans le chariot (2 au maximum) et ne se réveille plus.',
   puddle: 'Max : touchez une case, il y va et pose une flaque. Le premier qui glisse dort 20 s.',
   uniform:
     "Djibril : près d'un corps assommé, il prend la tenue. Déguisé, il passe presque partout. Ne le faites pas courir.",
   talk: "Djibril : déguisé, touchez un PNJ en vue pour l'attirer et le retenir. Rappuyez sur le bouton pour le relâcher.",
-  hack: 'Nadia : touchez un PC ou une porte bleue. Elle doit être tout près et le piratage prend quelques secondes. La porte sécurisée du serveur demande un mini jeu de digicode.',
+  hack: 'Nadia : touchez un PC, elle y va seule. Ou le bouton Pirater, puis une porte. Quelques secondes de piratage.',
   clope: 'Nadia : touchez un vigile, il part fumer 1 minute. Le pouvoir recharge en 90 s.',
   vent: "Kévin : la gaine d'aération est à l'étage 2. Lui seul peut s'y glisser.",
   throw: 'Kévin : touchez un point. Le gobelet fait du bruit, les gardes vont voir. Stock limité.'
@@ -390,53 +387,41 @@ export const HINTS: Record<string, string> = {
 /** Baratin adapté à la catégorie du PNJ (Djibril) */
 export const BAR_CAT: Record<string, string[]> = {
   vigile: [
-    'Votre ronde manque de leadership transversal.',
-    'On cherche des profils sécurité à fort impact terrain.',
-    'Votre badge a un potentiel de monétisation insoupçonné.'
+    'Votre ronde manque de leadership.',
+    'Profils sécurité à fort impact : vous ?',
+    "Votre badge vaut de l'or."
   ],
   beaugosse: [
     'Votre présence sécurise nos synergies.',
-    'Vous avez déjà pensé à une carrière de mentor ?',
+    'Une carrière de mentor ?',
     "Ce regard, c'est de la gouvernance."
   ],
   manager: [
-    "Votre équipe a besoin d'un cadre agile, et c'est vous.",
-    'Je vous propose un point de recadrage stratégique.',
-    'Un comité de pilotage sur votre comité de pilotage ?'
+    "Votre équipe a besoin d'agilité, donc de vous.",
+    'Un point de recadrage stratégique ?',
+    'Un copil sur votre copil ?'
   ],
   employe: [
-    'Votre poste est en pleine transformation, félicitations.',
-    'On réfléchit à vos soft skills, venez en parler.',
-    'Une formation de dix minutes, obligatoire, gratuite.'
+    'Votre poste se transforme, félicitations.',
+    'Parlons de vos soft skills.',
+    'Formation de dix minutes, obligatoire.'
   ],
   tech: [
-    'Votre stack est très prometteuse, très.',
-    'On cherche un référent cloud souverain, un peu comme vous.',
+    'Votre stack est très prometteuse.',
+    'On cherche un référent cloud souverain.',
     "Vos tickets sont une mine d'or."
   ],
   assistante: [
-    'Vous êtes le vrai centre névralgique ici.',
-    'Votre agenda mérite une refonte collaborative.',
-    "On m'a dit que vous saviez tout. Je confirme."
+    'Vous êtes le centre névralgique.',
+    'Votre agenda mérite une refonte.',
+    "On m'a dit que vous saviez tout."
   ]
 };
 export const BAR_R_CAT: Record<string, string[]> = {
-  vigile: ['Hmm. Vous avez un badge ?', 'Je ronde, là.', 'Ça ressemble à une arnaque. Mais gentille.'],
-  beaugosse: [
-    'Je suis un peu flatté, je crois.',
-    'Continuez, je prends des notes mentales.',
-    'Mon casier est vierge, vous savez.'
-  ],
-  manager: ['Envoyez-moi un invite, on cadrera.', 'Ça résonne avec mes OKR.', 'Je dois en parler à mon N+1.'],
-  employe: [
-    'Ah bon ? Personne ne me dit rien.',
-    'Je note. Où est la pause café ?',
-    "C'est dans mon périmètre ?"
-  ],
-  tech: ['Vous avez un ticket pour ça ?', 'Redémarrez, ça marchera.', 'Oui, mais en prod ?'],
-  assistante: [
-    'Je vais regarder son agenda.',
-    'Vous avez rendez-vous ?',
-    'Je vous glisse dans une case jeudi.'
-  ]
+  vigile: ['Vous avez un badge ?', 'Je ronde, là.', 'Une arnaque, mais gentille.'],
+  beaugosse: ['Je suis flatté, je crois.', 'Continuez, je prends des notes.', 'Mon casier est vierge.'],
+  manager: ['Envoyez une invite, on cadrera.', 'Ça résonne avec mes OKR.', "J'en parle à mon N+1."],
+  employe: ['Personne ne me dit rien.', 'Où est la pause café ?', "C'est dans mon périmètre ?"],
+  tech: ['Vous avez un ticket ?', 'Redémarrez, ça marchera.', 'Oui, mais en prod ?'],
+  assistante: ['Je regarde son agenda.', 'Vous avez rendez-vous ?', 'Je vous case jeudi.']
 };

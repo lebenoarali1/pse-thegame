@@ -345,6 +345,7 @@ export function render(dt: number) {
           dir: vang(e.face),
           moving: e.moving && !e.calm,
           dance: !!e.dance && !e.dance.kind && ST.S.t >= e.dance.at,
+          laugh: !!e.dance && e.dance.kind === 'laugh' && ST.S.t >= e.dance.at,
           sit: e.calm && e.state === 'patrol' && !e.moving,
           boxers: e.uniformTaken,
           ph: e.name.length,
@@ -383,7 +384,7 @@ export function render(dt: number) {
         if (e.dance && e.dance.kind && ST.S.t >= e.dance.at && !(e.sayT > 0)) {
           ctx.font = '16px sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText(e.dance.kind === 'pose' ? '✌️' : '😢', fx, fy - 66);
+          ctx.fillText(e.dance.kind === 'pose' ? '✌️' : '😂', fx, fy - 66);
         }
       }
     });

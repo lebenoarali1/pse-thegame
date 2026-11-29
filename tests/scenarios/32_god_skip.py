@@ -1,4 +1,4 @@
-"""Mode god (personne n'est repéré) et boutons Passer des trois vidéos."""
+"""Mode god (personne n est repéré) et bouton Passer des deux parties de la vidéo."""
 import sys; sys.path.insert(0,'tests')
 from lib import G
 async def main():
@@ -12,5 +12,5 @@ async def main():
         await g.ev("__G.skipPart()"); await g.pg.wait_for_timeout(200)
         assert await g.ev("__G.VID.t>=16"), 'partie 2'
         await g.ev("__G.skipPart()"); await g.pg.wait_for_timeout(300)
-        assert await g.ev("__G.VID.t>=26.5"), 'partie 3'
+        assert await g.ev("__G.VID.t>=26.5"), "titre"
         assert not g.errs, g.errs

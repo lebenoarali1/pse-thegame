@@ -1,6 +1,6 @@
-/** Fichier : Pouvoirs et actions des personnages : gobelet, cigarette, baratin, disco, assommer, déguisement, etc. */
+/** Fichier : Pouvoirs et actions des personnages : gobelet, cigarette, baratin, disco (via le menu PC), assommer, déguisement, etc. */
 import { ST, condFree } from './store';
-import { caption, say, toast } from './messages';
+import { caption, hintOnce, say, toast } from './messages';
 import { findPath, los, passable } from './pathing';
 import { ACT } from './castData';
 import { getE } from './state';
@@ -51,6 +51,33 @@ export function nearestEnemy(c: Character, pred: (e: Enemy) => boolean, maxd = 9
     }
   }
   return b;
+}
+
+/** Répliques des employés qui lisent le message misérable de Djibril */
+const LAUGH_SAY = [
+  'Mdr, le chat !',
+  'Haha, la pluie !',
+  'Arrête, je pleure !',
+  'Il a osé !',
+  'Mes côtes, mes côtes !'
+];
+/** Disco (option du menu PC de Nadia) : musique et lumières, tout l'étage danse 10 s */
+export function startDisco(c: Character) {
+  let n = 0;
+  for (const e of ST.S.enemies) {
+    if (e.f !== c.f || e.ko || e.type === 'camera' || e.state === 'chase') continue;
+    const at = ST.S.t + 0.3 + Math.random() * 2;
+    e.dance = { at, until: ST.S.t + 10 };
+    n++;
+  }
+  ST.S.team.discoUntil = ST.S.t + 10;
+  ST.S.team.discoF = c.f;
+  caption('Musique disco');
+  hintOnce('disco');
+  say(c, "Un petit son pour l'ambiance. Tout le monde sur la piste !", 2.8);
+  toast('Disco : ' + n + ' personnes dansent pendant 10 s', 'g');
+  snd(330, 0.4, 'square', 0.05, 200);
+  snd(440, 0.4, 'square', 0.05, 200);
 }
 
 /** Exécute une action ou un pouvoir d'un personnage */
@@ -201,8 +228,8 @@ export function doAction(c: Character, k: string, arg: ActionArg = { x: 0, y: 0 
       e.talk = 1e9;
       e.talkTo = c.id;
       e.state = 'patrol';
-      say(e, "Oui ? On m'appelle ?", 2.4);
-      say(c, "Hep ! Une minute, j'ai une opportunité pour vous.", 2.6);
+      say(e, "Oui ? On m'appelle ?", 2);
+      say(c, 'Hep ! Une opportunité pour vous.', 2.2);
       if (gotoPos(c, e.x, e.y, { k: 'chat2', eid: e.id })) {
         c.run = true;
         c.runOnce = true;
@@ -224,7 +251,7 @@ export function doAction(c: Character, k: string, arg: ActionArg = { x: 0, y: 0 
     e.talk = 1e9;
     e.talkTo = c.id;
     e.state = 'patrol';
-    say(e, 'Ah ? Oui, je vous écoute.', 3);
+    say(e, 'Ah ? Je vous écoute.', 2.2);
     c.cd.e = 1;
     startBusy(c, 'talk', 0.8);
     snd(520, 0.1, 'triangle', 0.05);
@@ -289,26 +316,6 @@ export function doAction(c: Character, k: string, arg: ActionArg = { x: 0, y: 0 
       2.6
     );
     snd(520, 0.1, 'triangle', 0.04);
-  } else if (k === 'disco') {
-    if (c.cd.e > 0) {
-      toast('Disco en recharge', 'w');
-      return;
-    }
-    c.cd.e = 45;
-    let n = 0;
-    for (const e of ST.S.enemies) {
-      if (e.f !== c.f || e.ko || e.type === 'camera' || e.state === 'chase') continue;
-      const at = ST.S.t + 0.3 + Math.random() * 2;
-      e.dance = { at, until: ST.S.t + 10 };
-      n++;
-    }
-    ST.S.team.discoUntil = ST.S.t + 10;
-    caption('Musique disco');
-    ST.S.team.discoF = c.f;
-    say(c, "Un petit son pour l'ambiance. Tout le monde sur la piste !", 2.8);
-    toast('Disco : ' + n + ' personnes dansent pendant 10 s', 'g');
-    snd(330, 0.4, 'square', 0.05, 200);
-    snd(440, 0.4, 'square', 0.05, 200);
   } else if (k === 'photo') {
     if (c.cd.e > 0) {
       toast('Photo en recharge', 'w');
@@ -336,13 +343,14 @@ export function doAction(c: Character, k: string, arg: ActionArg = { x: 0, y: 0 
     for (const e of ST.S.enemies) {
       if (e.f !== c.f || e.ko || e.type === 'camera' || e.state === 'chase') continue;
       if (e.type === 'vigile' || e.type === 'beaugosse') continue;
-      e.dance = { at: ST.S.t + 0.3 + Math.random(), until: ST.S.t + 8, kind: 'sulk' };
-      say(e, ['Vous avez vu le message ?', "C'est affreux, vraiment.", 'On va tous y passer.'][n % 3], 3);
+      e.dance = { at: ST.S.t + 0.3 + Math.random() * 1.2, until: ST.S.t + 8, kind: 'laugh' };
+      say(e, LAUGH_SAY[n % LAUGH_SAY.length], 2.6);
       n++;
     }
-    say(c, "Message envoyé à tous. J'ai mis un peu de pluie dedans.", 2.6);
-    toast('Message misérable : ' + n + ' employés se figent 8 s', 'g');
-    snd(220, 0.5, 'triangle', 0.05, -80);
+    say(c, "Message envoyé. Le chat est mort, j'ai ajouté la pluie.", 2.6);
+    toast('Message misérable : ' + n + ' employés hurlent de rire (8 s)', 'g');
+    snd(520, 0.08, 'square', 0.04, 90);
+    snd(620, 0.08, 'square', 0.04, 90);
   } else if (k === 'flux') {
     if (c.cd.e > 0) {
       toast('Flux en recharge', 'w');

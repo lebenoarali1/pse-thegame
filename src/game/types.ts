@@ -176,7 +176,7 @@ export interface Enemy {
   scan?: ScanCfg | null;
   blind?: [number, number];
   rez?: number;
-  dance?: { at: number; until: number; kind?: 'pose' | 'sulk' } | null;
+  dance?: { at: number; until: number; kind?: 'pose' | 'laugh' } | null;
   camCd?: number;
   camCall?: { x: number; y: number } | null;
   camSpeed?: number;
@@ -325,6 +325,8 @@ export interface PersonOpts {
   anim?: string;
   idle?: boolean;
   dance?: boolean;
+  /** Fou rire : secousses et pliage en deux */
+  laugh?: boolean;
   look: string;
   kind: string;
   dir: number;
@@ -408,7 +410,6 @@ export interface VideoState {
   last: number;
   tick: number;
   hold?: number;
-  trail?: boolean;
   floor?: number;
   clk?: number;
   tick2?: number;

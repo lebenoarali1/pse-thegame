@@ -8,8 +8,10 @@ import { hintOnce, toast } from './messages';
 import { snd } from './sound';
 import { releaseTalk } from './updateChars';
 import { doAction } from './powers';
+import { clearClues, placeClues } from './clues';
 /* interface */
 export function mkUI() {
+  clearClues();
   const cards = $('cards');
   cards.innerHTML = '';
   ST.S.chars.forEach((c, i) => {
@@ -182,14 +184,8 @@ export function updateUI() {
   {
     const T = ST.S.team,
       n = (T.codeInfo ? 1 : 0) + (T.dgInfo ? 1 : 0);
-    $('clues').textContent = PARTY
-      ? '🎉 ' + ST.S.party!.log.length + ' événement(s)'
-      : '🔑 ' +
-        n +
-        '/2 · ' +
-        (T.codeInfo ? 'code sur le serveur' : 'code ?') +
-        ' · ' +
-        (T.dgInfo ? 'DG seul à 18h' : 'sortie DG ?');
+    $('clues').textContent = PARTY ? '🎉 ' + ST.S.party!.log.length : '🔑 ' + n + '/2';
+    placeClues();
   }
   if (ST.dbg) {
     const f = (n: number) => Math.max(0, n).toFixed(1),
@@ -341,10 +337,7 @@ export function objectiveList() {
     dj = getC('marc'),
     mx = getC('jordan');
   const L: [boolean, string][] = [
-    [
-      tm.some(c => c.f >= 1),
-      "<b>Kévin et Nadia</b> : traverser le rez-de-chaussée (gobelet, clope, portillon bleu) et monter à l'étage 1"
-    ],
+    [tm.some(c => c.f >= 1), "<b>Kévin et Nadia</b> : passer le rez-de-chaussée et monter à l'étage 1"],
     [
       !!(dj.joined && mx.joined),
       '<b>Étage 1</b> : retrouver Djibril (salle de réunion, est) et Max (toilettes, ouest)'
@@ -359,7 +352,7 @@ export function objectiveList() {
     ],
     [
       !!T.code,
-      '<b>Le code du coffre</b> : Nadia crache la porte sécurisée puis pirate la salle serveur, <i>ou bien</i> Max affronte le DG à sa sortie (mini jeu) et le lui prend'
+      '<b>Le code du coffre</b> : Nadia pirate la salle serveur, <i>ou</i> Max affronte le DG (mini jeu)'
     ],
     [!!F.cams, "<b>Nadia</b> coupe les caméras de l'étage 2 depuis la salle serveur"],
     [!!T.key, '<b>Kévin</b> ouvre le coffre du DG (par la gaine), une fois le bureau libre'],
@@ -378,21 +371,21 @@ export function objective() {
   const steps = [
     [
       tm.some(c => c.f >= 1),
-      'Rez-de-chaussée : <b>Kévin</b> jette un gobelet (Roger nettoie 10 s), <b>Nadia</b> lance une clope à Dédé (fumoir, 1 min), puis pirate le portillon bleu'
+      'Rez-de-chaussée : <b>Kévin</b> jette un gobelet, <b>Nadia</b> lance une clope à Dédé, puis pirate le portillon bleu'
     ],
     [
       dj.joined && mx.joined,
-      'Étage 1 : <b>Djibril</b> pleure en salle de réunion (est), <b>Max</b> est aux toilettes (ouest) : <b>Kévin</b> jette un gobelet près de la plante, Dylan nettoie puis file à la cafétéria'
+      'Étage 1 : <b>Djibril</b> est en salle de réunion (est), <b>Max</b> aux toilettes (ouest)'
     ],
     [
       F.manager || tm.some(c => c.f === 2),
-      "Porte rouge de l'escalier : <b>Nadia</b> la pirate de près (8 s), ou <b>Max</b> assomme le manager et <b>Djibril</b> prend son costume. <b>Nadia</b>, devant n'importe quel PC, choisit : porte, notification, pause café, réunion, lumière ou imprimante"
+      "Porte rouge de l'escalier : <b>Nadia</b> la pirate (8 s), ou <b>Max</b> assomme le manager et <b>Djibril</b> prend son costume"
     ],
     [
       !!T.code,
       T.codeInfo
-        ? 'Le code est sur le serveur : <b>Nadia</b> coupe la caméra, craque la porte du serveur (étage 1, nord-ouest) puis pirate le code, ou <b>Max</b> affronte le DG (mini jeu)'
-        : 'Trouver le code du coffre : <b>Djibril</b>, en tenue, fait parler la manageuse en chef ; <b>Nadia</b> coupe la caméra, craque la porte du serveur (étage 1, nord-ouest, mini jeu) puis pirate le code ; ou <b>Max</b> affronte le DG à sa sortie (mini jeu)'
+        ? 'Le code est sur le serveur (étage 1, nord-ouest) : <b>Nadia</b> le pirate, ou <b>Max</b> affronte le DG'
+        : 'Trouver le code du coffre : <b>Djibril</b> en tenue fait parler la manageuse, <b>Nadia</b> pirate le serveur, ou <b>Max</b> affronte le DG'
     ],
     [
       F.cams && tm.some(c => c.f === 2),

@@ -5,7 +5,7 @@ import { CAFE } from './levelData';
 import { EVENTS } from './events';
 import { $ } from './utils';
 import { say, toast } from './messages';
-import { startBusy } from './powers';
+import { startBusy, startDisco } from './powers';
 import { MEET_SAY, PRI, busyWith, goCoffee, smsServeur, spotNear } from './noise';
 import { snd } from './sound';
 import type { Enemy, Order, PcAction, PcMenu } from './types';
@@ -65,6 +65,13 @@ export const PCACT = [
     n: 'Avancer la réunion du comité',
     s: 'Le DG quitte son bureau tout de suite',
     t: 6
+  },
+  {
+    k: 'disco',
+    i: '🪩',
+    n: 'Disco',
+    s: "Musique et lumières : tout l'étage danse 10 s (les danseurs ne patrouillent plus)",
+    t: 4
   },
   {
     k: 'lights',
@@ -349,6 +356,8 @@ export function pcEffect(k: string, c: Character) {
       'g'
     );
     say(c, 'Porte ouverte. Ticket clôturé.', 2.2);
+  } else if (k === 'disco') {
+    startDisco(c);
   } else if (k === 'notif') {
     if (f !== 1) {
       toast('Pas de salle serveur à cet étage', 'w');

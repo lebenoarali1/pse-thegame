@@ -45,21 +45,20 @@ export const ACT: Record<string, Action[]> = {
     {
       k: 'misery',
       n: 'Misère',
-      s: "Message misérable à tous les employés de l'étage : ils se figent 8 s (pouvoir inutile)",
+      s: "Message si pathétique que tout l'étage éclate de rire 8 s (pouvoir inutile)",
       i: '📨',
       mode: 'auto'
     }
   ],
   nadege: [
-    { k: 'hack', n: 'Pirater', s: 'Près du PC, ou porte (8 s si rouge)', i: '💻', mode: 'hack' },
-    { k: 'clope', n: 'Clope', s: 'Lance une clope à un vigile : fumoir 60 s', i: '🚬', mode: 'enemy' },
     {
-      k: 'disco',
-      n: 'Disco',
-      s: "Musique et lumières : tout l'étage danse 10 s (pouvoir inutile)",
-      i: '🪩',
-      mode: 'auto'
-    }
+      k: 'hack',
+      n: 'Pirater',
+      s: 'Touchez une porte, ou un PC (8 s si porte rouge)',
+      i: '💻',
+      mode: 'hack'
+    },
+    { k: 'clope', n: 'Clope', s: 'Lance une clope à un vigile : fumoir 60 s', i: '🚬', mode: 'enemy' }
   ],
   kevin: [
     { k: 'vent', n: 'Gaine', s: 'Va à la gaine', i: '🕳️', mode: 'auto' },

@@ -1,4 +1,4 @@
-# Recette 2 (version 1.20)
+# Recette 2 (version 1.31)
 
 Pour chaque ligne, touchez le bouton de la colonne Résultat : — (non testé), puis Oui, puis Non. Ajoutez un commentaire si besoin. Tout est mémorisé dans ce navigateur. Les boutons « Copier » en bas donnent un texte à me coller. Les résultats de la recette 1 sont conservés dans la page [Résultats recette](recette-resultats.html).
 
@@ -15,9 +15,9 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 1.3 | Chaque profil (Kévin, Nadia, Djibril, Max) reste affiché 5 s sur sa dernière image avant le suivant |
 | 1.4 | Le bandeau de chaque personnage apparaît une seule fois, sans clignoter au début (Nadia, Djibril, Max) |
 | 1.5 | Les personnages s'animent pendant leur présentation : Kévin jongle avec un gobelet, Nadia fume, Djibril est sur son téléphone, Max balaie |
-| 1.6 | La vidéo est découpée en 3 parties : 1 mail et SMS, 2 présentation des personnages, 3 faux gameplay |
-| 1.7 | Chaque partie a son bouton Passer (« Passer la vidéo n/3 ») qui saute à la suivante ; à la fin de la 3, retour à l'écran titre |
-| 1.8 | Partie 3 : vue isométrique réelle sur 4 niveaux imaginaires (salle serveur, garage, toit terrasse, archives), chacun avec sa carte de niveau et ses bandeaux d'action |
+| 1.6 | La vidéo est découpée en 2 parties : 1 mail et SMS, 2 présentation des personnages (le faux gameplay est supprimé) |
+| 1.7 | Chaque partie a son bouton Passer (« Passer la vidéo n/2 ») qui saute à la suivante ; à la fin de la 2, retour à l'écran titre |
+| 1.8 | Partie 1 : à la réception de l'email, une notification (bruit, bandeau « Nouveau message ») apparaît sur le bureau et la boîte passe de 37 à 38 messages |
 | 1.9 | Djibril au repos regarde son téléphone en le tenant avec le bras plié |
 | 1.11 | Près d'un personnage, les murs deviennent transparents (ils ne se baissent plus) |
 | 1.12 | Les escaliers sont bien visibles : zone jaune qui pulse au sol et pastille ▲ ▼ au-dessus |
@@ -71,11 +71,11 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 
 | N° | À vérifier |
 |---|---|
-| 7.1 | Le bouton 🪩 Disco lance un mode qui dure 10 s en tout (pas plus), pendant lequel les PNJ de l'étage dansent |
+| 7.1 | Disco est une option du menu qui s'ouvre quand Nadia pirate un PC (plus de bouton dans la barre des pouvoirs) : il dure 10 s en tout, les PNJ de l'étage dansent |
 | 7.2 | Une musique disco joue pendant ces 10 s, puis la musique normale revient |
 | 7.3 | Des lumières colorées balaient l'écran pendant ces 10 s, puis retour à l'éclairage normal |
 | 7.4 | Les danseurs voient toujours Nadia et ses coéquipiers : un repérage reste possible |
-| 7.5 | Le disco a une recharge de 45 s |
+| 7.5 | Le disco ne peut pas être relancé sur le même PC tout de suite (recharge de 45 s) |
 
 ## 10. Pouvoirs inutiles de Kévin et Djibril
 
@@ -196,6 +196,21 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 18.12 | Docs : la page « Niveaux » est dans le menu du site de documentation (synopsis, déclenchement, sortie, événements, actions obligatoires ; le code 0504 comme sortie du niveau 13 et accès à l'étage 14) |
 | 18.13 | Dialogues : intro, recrutements de Djibril et de Max, entrée aux étages 1 et 2, équipe au complet, pot de l'étage 14 (intro, passages d'acte, terrasse) sont réécrits ; aucun texte « à écrire » ne reste dans le jeu |
 | 18.14 | L'événement du DG annonce 17h53 (heure de l'horloge à 320 s) |
+
+## 19. Vidéo en 2 parties, indices en icône, clic sur PC, misère
+
+| N° | À vérifier |
+|---|---|
+| 19.1 | Vidéo : seulement deux parties (mail et SMS, puis présentation des personnages) ; le faux gameplay a disparu, l'écran titre suit la présentation de Max |
+| 19.2 | Vidéo, partie 1 : une notification d'email arrive avec un bruit, le bandeau « Nouveau message » reste lisible puis s'efface |
+| 19.3 | Textes allégés : lettre de la DRH, SMS, fiches de présentation, dialogues, objectifs et astuces tiennent en une ou deux phrases courtes |
+| 19.4 | Baratin de Djibril : plus de journal de texte en bas de l'écran ; seules de courtes bulles au dessus des têtes, une à la fois |
+| 19.5 | Quand Brigitte ou Manon livre une information (heure du DG, lieu du code), une icône pulse sous l'objectif ; un clic affiche le texte, un second clic le retire |
+| 19.6 | Les icônes d'indice font au moins 44 px sur téléphone et le compteur 🔑 n/2 reste à jour |
+| 19.7 | Nadia sélectionnée : toucher un PC l'envoie le pirater directement, sans passer par le bouton Pirater ; le menu du PC s'ouvre à son arrivée |
+| 19.8 | Le bouton Pirater reste utilisable pour une porte (bleue, rouge) ; toucher un PC avec un autre personnage le déplace simplement |
+| 19.9 | Le menu du PC propose « Disco » ; le choisir lance 10 s de danse, de musique et de lumières |
+| 19.10 | Misère de Djibril : les employés de l'étage rient (😂, secousses, répliques « Mdr, le chat ! »), personne ne se lamente ; les vigiles ne rient pas |
 
 ## 8. Dialogues
 

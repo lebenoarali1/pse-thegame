@@ -24,7 +24,9 @@ async def main():
         assert await g.ev("__G.S.team.lightsWho[1]")==first, 'le même employé'
         assert await g.ev(f"__G.getE('{first}').state")=='coffee', 'il repart rallumer'
         # disco de Nadia : tout l'étage danse dans les 10 s
-        await g.ev("__G.getC('nadege').cd.e=0;__G.doAction(__G.getC('nadege'),'disco')"); await g.run(3)
+        await g.ev("__G.pcOpen(__G.getC('nadege'),{f:1,x:12,y:5},'x')")
+        assert await g.pg.is_visible('#pcm .pa:has-text("Disco")'), 'le disco est une option du menu PC'
+        await g.ev("__G.S.flags.pc_disco=0;__G.pcChoose('disco')"); await g.run(8)
         n = await g.ev("__G.S.enemies.filter(e=>e.f===1&&!e.ko&&e.dance&&__G.S.t>=e.dance.at).length")
         assert n >= 3, 'les employés dansent'
         await g.ev("__G.view=1;__G.S.sel='nadege'"); await g.pg.wait_for_timeout(400)

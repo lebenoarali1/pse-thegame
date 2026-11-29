@@ -11,7 +11,9 @@ async def main():
         await g.run(4)
         assert await g.ev("__G.S.enemies.filter(e=>e.dance&&e.dance.kind==='pose').length")==0, 'la pose se termine après 3 s'
         await g.ev("__G.getC('marc').cd.e=0;__G.doAction(__G.getC('marc'),'misery')"); await g.run(1.5)
-        assert await g.ev("__G.S.enemies.filter(e=>e.dance&&e.dance.kind==='sulk').every(e=>e.type!=='vigile'&&e.type!=='beaugosse')"), 'seulement les employés'
+        assert await g.ev("__G.S.enemies.filter(e=>e.dance&&e.dance.kind==='laugh').every(e=>e.type!=='vigile'&&e.type!=='beaugosse')"), 'seulement les employés'
+        assert await g.ev("__G.S.enemies.filter(e=>e.dance&&e.dance.kind==='laugh').length")>0, 'des employés rient'
+        assert not await g.ev("__G.S.enemies.some(e=>e.dance&&e.dance.kind==='laugh'&&/affreux|y passer/.test(e.say||''))"), 'personne ne se lamente'
         await g.run(9)
-        assert await g.ev("__G.S.enemies.filter(e=>e.dance&&e.dance.kind==='sulk').length")==0, 'fin après 8 s'
+        assert await g.ev("__G.S.enemies.filter(e=>e.dance&&e.dance.kind==='laugh').length")==0, 'fin après 8 s'
         assert not g.errs, g.errs

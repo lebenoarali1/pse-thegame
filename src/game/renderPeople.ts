@@ -18,14 +18,24 @@ export function drawPerson(g: CanvasRenderingContext2D, fx: number, fy: number, 
     s = o.s || 1,
     mv = o.moving,
     t = ST.S.t + (o.ph || 0),
-    sw = o.dance ? Math.sin(t * 9) * 5 : mv ? Math.sin(t * 10) * 4 : o.idle ? Math.sin(t * 2.4) * 2 : 0,
-    bob = o.dance
-      ? Math.abs(Math.sin(t * 9)) * 3.5
-      : mv
-        ? Math.abs(Math.sin(t * 10)) * 1.6
-        : o.idle
-          ? (Math.sin(t * 2.4) + 1) * 1.5
-          : 0,
+    sw = o.laugh
+      ? Math.sin(t * 24) * 2.2
+      : o.dance
+        ? Math.sin(t * 9) * 5
+        : mv
+          ? Math.sin(t * 10) * 4
+          : o.idle
+            ? Math.sin(t * 2.4) * 2
+            : 0,
+    bob = o.laugh
+      ? Math.abs(Math.sin(t * 13)) * 3
+      : o.dance
+        ? Math.abs(Math.sin(t * 9)) * 3.5
+        : mv
+          ? Math.abs(Math.sin(t * 10)) * 1.6
+          : o.idle
+            ? (Math.sin(t * 2.4) + 1) * 1.5
+            : 0,
     up = o.dance ? 12 + Math.sin(t * 9) * 3 : 0;
   const sdx = Math.cos(o.dir) - Math.sin(o.dir),
     sdy = Math.cos(o.dir) + Math.sin(o.dir),
@@ -43,6 +53,7 @@ export function drawPerson(g: CanvasRenderingContext2D, fx: number, fy: number, 
   g.scale(s, s);
   if (o.idle && !mv) g.rotate(Math.sin(t * 1.7) * 0.06);
   if (o.dance) g.rotate(Math.sin(t * 4.5) * 0.1);
+  if (o.laugh) g.rotate(0.16 + Math.sin(t * 13) * 0.05);
   const sh = g.createRadialGradient(0, 0, 1, 0, 0, 13);
   sh.addColorStop(0, 'rgba(0,0,0,.42)');
   sh.addColorStop(1, 'rgba(0,0,0,0)');

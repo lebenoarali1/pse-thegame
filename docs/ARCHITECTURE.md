@@ -17,7 +17,8 @@ Le jeu est écrit en TypeScript, en vrais modules ES (`src/game/*.ts`), construi
 | pathing | A*, ligne de vue, cônes de vision |
 | castData | personnages (pouvoirs `ACT`, apparences `APP`, départs `makeChars`) et PNJ (`makeEnemies`) |
 | texts | tous les textes drôles : dialogues d'intro et de recrutement, bavardages, baratin, pauses clope |
-| video | trajets du faux trailer |
+| clues | icônes cliquables des indices révélés par les dialogues |
+| video | vidéo d'introduction en deux parties (mail, présentation des personnages) |
 | state | état de la partie `S` (100 % JSON, sérialisable), terminaux |
 | sound | synthèse sonore |
 | dialogues | moteur de dialogues avec choix |

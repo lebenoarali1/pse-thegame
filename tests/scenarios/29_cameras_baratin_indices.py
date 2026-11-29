@@ -13,7 +13,7 @@ async def main():
         assert await g.ev("(__G.S.team.lightsOff||{})[1]>__G.S.t"), 'lumière coupée par Kévin après confirmation'
         # indices
         await g.run(1); await g.pg.wait_for_timeout(800)
-        assert 'code ?' in await g.ev("document.getElementById('clues').textContent"), 'icone indices'
+        assert '0/2' in await g.ev("document.getElementById('clues').textContent"), 'compteur d indices'
         await g.ev("__G.S.team.dgInfo=true;__G.S.team.codeInfo=true"); await g.run(2); await g.pg.wait_for_timeout(800)
         assert '2/2' in await g.ev("document.getElementById('clues').textContent"), 'indices 2/2'
         # Max au repos nettoie la flaque voisine

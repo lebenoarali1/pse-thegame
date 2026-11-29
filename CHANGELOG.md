@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.31
+- Vidéo d'introduction : notification de réception de l'email (bruit, bandeau « Nouveau message », boîte à 38) ; la partie 3 (faux gameplay) est supprimée, la vidéo n'a plus que deux parties
+- Textes allégés : lettre, SMS, fiches de présentation, dialogues, objectifs et astuces plus courts
+- Indices révélés par les dialogues : une icône pulsante sous l'objectif, un clic affiche le texte, un second clic le retire ; le journal de texte du baratin est supprimé
+- Baratin de Djibril : répliques plus courtes, bulles plus brèves et plus espacées
+- Disco : option du menu qui s'ouvre quand Nadia pirate un PC, plus un pouvoir de la barre
+- Un clic sur un PC avec Nadia sélectionnée l'envoie le pirater directement (le bouton Pirater reste pour les portes)
+- Misère : les employés éclatent de rire (😂, secousses, répliques) au lieu de se lamenter
 ## 1.30
 - Interface allégée : un bouton chapeau ⚙ regroupe les boutons secondaires (jeu, vue, partie, triche) ; seuls Pause et Vitesse restent visibles en haut à droite
 - Pouvoirs allégés : icône et nom seulement, description en infobulle, pastille du nombre de gobelets, « Courir » en icône sur petit écran ; l'objectif se résume sur trois lignes sur téléphone

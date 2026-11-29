@@ -14,7 +14,6 @@ import { commitLevel } from './editor';
 import { allLevels, applyLevel, applySelectedLevel } from './levels';
 import { win } from './messages';
 import { update } from './logicLoop';
-import { trailerTick } from './trailer';
 import { VT, VID, playVid, startGame, vidFrame, vidLoop, skipPart } from './video';
 import { MAP } from './levelData';
 import { pcChoose, pcOpen, pcm } from './pcMenu';
@@ -65,7 +64,6 @@ export function frame(now: number) {
     const n = Math.ceil(step / 0.025);
     for (let i = 0; i < n; i++) update(step / n);
   }
-  if (VID.run && VID.trail && !(VID.hold && VID.hold > 0)) trailerTick(dt, VID.t - VT.run);
   render(dt);
   if (now - ST.lastUI > 100) {
     ST.lastUI = now;

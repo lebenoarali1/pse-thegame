@@ -8,6 +8,7 @@ import { rebuildFloors } from './renderFloors';
 import { WA } from './renderShapes';
 import { buildActs, pressAct, selectChar, toggleRun, updateGodUI } from './ui';
 import { updateDoors } from './movement';
+import { clearClues } from './clues';
 import { doAction, gotoPos } from './powers';
 import { say, toast } from './messages';
 import { ACT } from './castData';
@@ -198,6 +199,15 @@ export function tapAt(px: number, py: number) {
       return;
     }
   }
+  if (sc.id === 'nadege') {
+    /* Nadia : un appui sur un PC l'envoie le pirater, sans passer par le bouton Pirater */
+    const pc = pcAt(w.x, w.y, 1.0);
+    if (pc) {
+      doAction(sc, 'hack', pc);
+      marker(pc.x, pc.y);
+      return;
+    }
+  }
   const c = ch(ST.view, tx, ty);
   if (c === 'U' || c === 'N') {
     if (gotoPos(sc, tx + 0.5, ty + 0.5, { k: 'stairs', sx: tx, sy: ty })) marker(tx, ty);
@@ -217,6 +227,30 @@ export function tapAt(px: number, py: number) {
   } else {
     if (gotoPos(sc, tx + 0.5, ty + 0.5)) marker(tx, ty);
   }
+}
+/** PC le plus proche d'un point de l'étage affiché (terminaux nommés et postes de bureau), ou null */
+export function pcAt(wx: number, wy: number, r: number) {
+  let best: { kind: 'term'; x: number; y: number } | null = null,
+    bd = r;
+  for (const k in TERMS) {
+    const [f, x, y] = k.split(',').map(Number);
+    if (f !== ST.view) continue;
+    const d = Math.hypot(wx - x - 0.5, wy - y - 0.5);
+    if (d < bd) {
+      bd = d;
+      best = { kind: 'term', x, y };
+    }
+  }
+  for (let yy = Math.floor(wy) - 2; yy <= Math.floor(wy) + 2; yy++)
+    for (let xx = Math.floor(wx) - 2; xx <= Math.floor(wx) + 2; xx++) {
+      if (!isPC(ST.view, xx, yy)) continue;
+      const d = Math.hypot(wx - xx - 0.5, wy - yy - 0.5);
+      if (d < bd) {
+        bd = d;
+        best = { kind: 'term', x: xx, y: yy };
+      }
+    }
+  return best;
 }
 /** Affiche un repère à l'endroit cliqué */
 export function marker(x: number, y: number) {
@@ -594,6 +628,7 @@ export function quickLoad() {
     return;
   }
   ST.S = JSON.parse(ST.lastSave);
+  clearClues();
   if (PARTY) partyResume();
   ST.dlg = null;
   $('dlg').classList.remove('show');

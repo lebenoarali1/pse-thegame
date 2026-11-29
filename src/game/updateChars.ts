@@ -12,18 +12,10 @@ import { stepEntity } from './movement';
 import { snd } from './sound';
 import { pcEffect, pcOpen } from './pcMenu';
 import { crackDoor, dgBattle } from './minigames/hooks';
+import { revealClue } from './clues';
 import { SWITCH, openSwitch } from './pcMenu';
 import type { Character, Enemy, Order } from './types';
 /* mise à jour persos */
-export function feed(who: string, txt: string, me: boolean) {
-  const f = $('bfeed');
-  if (!f) return;
-  const d = document.createElement('div');
-  d.className = me ? '' : 'n';
-  d.innerHTML = '<b>' + who + '</b> ' + txt;
-  f.appendChild(d);
-  while (f.children.length > 3) f.removeChild(f.firstChild!);
-}
 /** Libère un ennemi qui discutait avec un personnage */
 export function releaseTalk(c: Character) {
   const e = getE(c.talking);
@@ -35,13 +27,6 @@ export function releaseTalk(c: Character) {
       e.path = [];
     } else say(e, "Bon, je dois y aller, j'ai un ticket.", 2.6);
   }
-  feed('Djibril', "*file avant qu'on lui pose une question*", true);
-  setTimeout(() => {
-    if (!ST.S.chars.some(q => q.talking)) {
-      const f = $('bfeed');
-      if (f) f.innerHTML = '';
-    }
-  }, 4500);
 }
 /** Mise à jour d'un personnage : ordres, déplacement, portes, escaliers */
 export function updateChar(c: Character, dt: number) {
@@ -105,38 +90,27 @@ export function updateChar(c: Character, dt: number) {
       if (e.talk > 1e8) {
         c.chatT -= dt;
         if (c.chatT <= 0) {
-          c.chatT = 3.6;
+          c.chatT = 4.4;
           c.chatN++;
           if (e.id === 'brigitte' && c.chatN >= 3 && !ST.S.team.dgInfo) {
             ST.S.team.dgInfo = true;
-            say(e, 'Le DG sort vers 18h pour sa visite hebdo, toujours seul, par le couloir est.', 4.4);
-            feed(e.name, 'Le DG quitte son bureau seul à 18h pour sa visite hebdomadaire.', false);
-            toast('Indice 2 : le DG sort seul pour sa visite hebdo', 'g');
+            say(e, 'Le DG sort vers 18h, seul, par le couloir est.', 3.2);
+            revealClue('dg');
           }
           if (e.id === 'manon' && c.chatN >= 3 && !ST.S.team.codeInfo) {
             ST.S.team.codeInfo = true;
-            say(
-              e,
-              'Le code du coffre ? Demandez aux informaticiens : tout est sur le serveur, salle serveur, au nord-ouest.',
-              4.4
-            );
-            feed(e.name, 'Le code du coffre est sur le serveur, en salle serveur (nord-ouest).', false);
-            toast(
-              'Information obtenue : le code est sur le serveur de la salle serveur. Nadia le pirate plus vite (6 s).',
-              'g'
-            );
+            say(e, 'Le code du coffre ? Sur le serveur, au nord-ouest.', 3.2);
+            revealClue('code');
           }
           const cat = e.tech ? 'tech' : e.type;
           if (c.chatN % 2) {
             const B = BAR_CAT[cat] || BAR,
               L = B[Math.floor(Math.random() * B.length)];
-            say(c, L, 3.4);
-            feed('Djibril', L, true);
+            say(c, L, 2.4);
           } else {
             const R = BAR_R_CAT[cat] || BAR_R,
               L = R[Math.floor(Math.random() * R.length)];
-            say(e, L, 3.2);
-            feed(e.name, L, false);
+            say(e, L, 2.2);
           }
         }
       }
