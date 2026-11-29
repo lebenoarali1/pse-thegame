@@ -42,28 +42,28 @@ export const isPC = (f: number, x: number, y: number) => {
 };
 /** Portes : 1 bleue (portillon), 2 rouge (escalier), 3 direction (gaine), 4 porte sécurisée du serveur (digicode) */
 export const isDoor = (c: string) => c === '1' || c === '2' || c === '3' || c === '4';
-export const ZN: [number, number, number, number, string][][] = PARTY
-  ? [PARTY_ZONES, [], []]
-  : [
-      [
-        [6, 1, 16, 12, 'marble'],
-        [1, 1, 4, 12, 'lino'],
-        [18, 1, 22, 12, 'concrete']
-      ],
-      [
-        [1, 1, 5, 5, 'server'],
-        [1, 11, 4, 12, 'lino'],
-        [19, 1, 22, 5, 'lino'],
-        [19, 7, 22, 8, 'marble'],
-        [19, 10, 22, 12, 'wood']
-      ],
-      [
-        [1, 7, 22, 8, 'corridor'],
-        [15, 1, 22, 5, 'wood'],
-        [1, 10, 8, 12, 'marble'],
-        [10, 10, 13, 12, 'lino']
-      ]
-    ];
+/** Zones de sol de la démo, par étage (matière) */
+export const DEMO_ZONES: [number, number, number, number, string][][] = [
+  [
+    [6, 1, 16, 12, 'marble'],
+    [1, 1, 4, 12, 'lino'],
+    [18, 1, 22, 12, 'concrete']
+  ],
+  [
+    [1, 1, 5, 5, 'server'],
+    [1, 11, 4, 12, 'lino'],
+    [19, 1, 22, 5, 'lino'],
+    [19, 7, 22, 8, 'marble'],
+    [19, 10, 22, 12, 'wood']
+  ],
+  [
+    [1, 7, 22, 8, 'corridor'],
+    [15, 1, 22, 5, 'wood'],
+    [1, 10, 8, 12, 'marble'],
+    [10, 10, 13, 12, 'lino']
+  ]
+];
+export const ZN: [number, number, number, number, string][][] = PARTY ? [PARTY_ZONES, [], []] : DEMO_ZONES;
 export const STY: Record<string, string[]> = {
   carpet: ['#4b6086', '#455a7f'],
   dance: ['#3b2a5a', '#35264f'],

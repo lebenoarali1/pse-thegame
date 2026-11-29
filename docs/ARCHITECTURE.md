@@ -12,7 +12,10 @@ Le jeu est écrit en TypeScript, en vrais modules ES (`src/game/*.ts`), construi
 |---|---|
 | utils | helpers (clamp, iso, angles), dimensions de grille |
 | mapHelpers | outils de dessin de carte (room, hline, vline, put) |
-| levels, editor | niveaux (src/levels/*.json : 3 étages et interrupteurs) et éditeur de niveau ; la carte en données (`#` mur, `.` sol, `1 2 3` portes niveaux 1 à 3, `U N` escaliers, `V` gaine, `X` ascenseur, `S` coffre, `T` terminal, `c r d p m b x` mobilier) |
+| levels | niveaux du jeu (src/levels/*.json : 3 étages et interrupteurs) ; la carte en données (`#` mur, `.` sol, `1 2 3` portes niveaux 1 à 3, `U N` escaliers, `V` gaine, `X` ascenseur, `S` coffre, `T` terminal, `c r d p m b x` mobilier) |
+| maps | modèle pur des cartes de l'éditeur (format v2 : taille 8 à 100, 1 à 5 étages, objets, PNJ), validation, redimensionnement, étages, JSON, bibliothèque locale (localStorage `plansocial.maps.*`) |
+| mapTemplates | modèles livrés (démo, pot de départ, fichiers src/maps/*.json) |
+| editorState, editorTools, editorView, editor | éditeur de cartes : état et annulation, outils de dessin (trait, remplissage, sélection), canvas (zoom, pincement, déplacement), interface (panneaux, bibliothèque, import et export, commit) |
 | levelData | zones de sol, escaliers, gaines, fumoirs (`SMK`) |
 | pathing | A*, ligne de vue, cônes de vision |
 | castData | personnages (pouvoirs `ACT`, apparences `APP`, départs `makeChars`) et PNJ (`makeEnemies`) |

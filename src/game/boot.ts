@@ -10,7 +10,8 @@ import { DGFIGHT } from './minigames/dgFight';
 import { LOCKPICK } from './minigames/lockpick';
 import { partyIntro, partyJump, syncPartyMap } from './party/script';
 import { fxTick } from './events';
-import { commitLevel } from './editor';
+import { commitMap, openEditor } from './editor';
+import { E as ED } from './editorState';
 import { allLevels, applyLevel, applySelectedLevel } from './levels';
 import { win } from './messages';
 import { update } from './logicLoop';
@@ -109,7 +110,9 @@ window.__G = {
   goCoffee,
   applyLevel,
   allLevels,
-  commitLevel,
+  commitMap,
+  openEditor,
+  ED,
   win,
   rotateView,
   toWorld,

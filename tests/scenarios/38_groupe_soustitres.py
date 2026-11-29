@@ -1,4 +1,4 @@
-"""Ordre de groupe (les autres suivent le personnage actif), sous-titres des sons, éditeur annuler et remplir."""
+"""Ordre de groupe (les autres suivent le personnage actif), sous-titres des sons, éditeur remplir, annuler et rétablir."""
 import sys; sys.path.insert(0,'tests')
 from lib import G
 async def main():
@@ -16,22 +16,18 @@ async def main():
         await g.run(3)
         d1 = await g.ev("(()=>{const s=__G.S,a=s.chars[0],b=s.chars[1];return Math.hypot(a.x-b.x,a.y-b.y)})()")
         assert d1 < d0 - 2, (d0, d1)
-        # éditeur : remplir puis annuler
+        # éditeur : remplir, annuler puis rétablir (nouvelle carte 24 x 14 vide)
         await g.skip_dialog()
         await g.ev("document.getElementById('end').classList.remove('show')")
-        await g.ev("document.getElementById('bEditor').click();document.getElementById('edDup').click()")
-        await g.ev("document.getElementById('edCv').scrollIntoView()")
-        fx, fy = await g.ev("(()=>{const m=__G.allLevels()[0].floors[0];for(let y=2;y<12;y++)for(let x=2;x<22;x++)if(m[y][x]=='.')return [x,y]})()")
-        box = await g.ev("(()=>{const r=document.getElementById('edCv').getBoundingClientRect();return [r.left,r.top,r.width,r.height]})()")
-        await g.ev("document.querySelector('#edPal button[data-tool=\"p\"]').click()")
-        await g.ev("document.getElementById('edFill').click()")
-        await g.pg.mouse.click(box[0]+(fx+.5)/24*box[2], box[1]+(fy+.5)/14*box[3])
-        await g.ev("document.getElementById('edUse').click()")
-        n = await g.ev("__G.MAP[0].flat().filter(c=>c=='p').length")
-        assert n > 20, ('remplissage', n)
-        await g.ev("document.getElementById('bEditor').click()")
-        await g.ev("document.getElementById('edFill').click()")
-        await g.pg.mouse.click(box[0]+(fx+.5)/24*box[2], box[1]+(fy+.5)/14*box[3])
-        await g.ev("document.getElementById('edUndo').click();document.getElementById('edUse').click()")
-        assert await g.ev("__G.MAP[0].flat().filter(c=>c=='p').length") == n, 'annuler : retour à l\'état avant la dernière modification'
+        await g.ed_open()
+        await g.ev("document.getElementById('edLibBtn').click();document.getElementById('edNewBtn').click()")
+        await g.ev("document.getElementById('edNewW').value=24;document.getElementById('edNewH').value=14;document.getElementById('edCreate').click()")
+        await g.ed_tile('p'); await g.ed_tool('fill')
+        await g.ed_click(10, 6)
+        n = await g.ev("__G.ED.cur.floors[0].rows.join('').split('p').length-1")
+        assert n == 22*12, ('remplissage', n)
+        await g.ev("document.getElementById('edUndo').click()")
+        assert await g.ev("__G.ED.cur.floors[0].rows.join('').split('p').length-1") == 0, 'annuler : retour à l\'état avant le remplissage'
+        await g.ev("document.getElementById('edRedo').click()")
+        assert await g.ev("__G.ED.cur.floors[0].rows.join('').split('p').length-1") == n, 'rétablir'
         assert not g.errs, g.errs

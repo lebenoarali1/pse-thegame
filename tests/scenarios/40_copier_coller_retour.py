@@ -1,4 +1,4 @@
-"""Éditeur : sélection, copie et collage de cases (cases protégées intactes) ; fenêtre « Envoyer un retour » (texte et adresse d'issue)."""
+"""Éditeur : sélection, copie, coupe et collage de cases ; fenêtre « Envoyer un retour » (texte et adresse d'issue)."""
 import sys; sys.path.insert(0,'tests')
 from lib import G
 async def main():
@@ -6,24 +6,29 @@ async def main():
         await g.ev("localStorage.clear()")
         await g.skip_dialog()
         await g.ev("document.getElementById('end').classList.remove('show')")
-        await g.ev("document.getElementById('bEditor').click();document.getElementById('edDup').click()")
-        await g.ev("document.getElementById('edCv').scrollIntoView()")
-        box = await g.ev("(()=>{const r=document.getElementById('edCv').getBoundingClientRect();return [r.left,r.top,r.width,r.height]})()")
-        P = lambda x,y: (box[0]+(x+.5)/24*box[2], box[1]+(y+.5)/14*box[3])
-        tool = lambda t: g.ev("document.querySelector('#edPal button[data-tool=\"%s\"]').click()" % t)
+        await g.ed_open()
+        await g.ev("document.getElementById('edLibBtn').click();document.getElementById('edNewBtn').click()")
+        await g.ev("document.getElementById('edNewW').value=24;document.getElementById('edNewH').value=14;document.getElementById('edCreate').click()")
         # on peint d'abord un petit motif de plantes en (2,2)-(3,3), puis on le copie et on le colle en (10,6)
-        await tool('p')
+        await g.ed_tile('p')
         for (x,y) in [(2,2),(3,2),(2,3),(3,3)]:
-            await g.pg.mouse.click(*P(x,y))
-        await tool('sel')
-        await g.pg.mouse.move(*P(2,2)); await g.pg.mouse.down(); await g.pg.mouse.move(*P(3,3)); await g.pg.mouse.up()
+            await g.ed_click(x, y)
+        await g.ed_tool('sel')
+        await g.ed_drag((2,2),(3,3))
+        assert await g.ev("document.getElementById('edAct').classList.contains('show')"), 'barre de sélection'
         await g.ev("document.getElementById('edCopy').click()")
         assert 'copiées' in await g.ev("document.getElementById('edMsg').textContent")
-        await tool('paste')
-        await g.pg.mouse.click(*P(10,6))
-        await g.ev("document.getElementById('edUse').click()")
+        assert await g.ev("__G.ED.tool") == 'paste', 'passage automatique en collage'
+        await g.ed_click(10, 6)
         for (x,y) in [(10,6),(11,6),(10,7),(11,7)]:
-            assert await g.ev("__G.MAP[0][%d][%d]" % (y,x)) == 'p', ('collé', x, y)
+            assert await g.ed_cell(x, y) == 'p', ('collé', x, y)
+        # couper : la zone d'origine redevient du sol
+        await g.ed_tool('sel'); await g.ed_drag((2,2),(3,3))
+        await g.ev("document.getElementById('edCut').click()")
+        assert await g.ed_cell(2, 2) == '.' and await g.ed_cell(3, 3) == '.', 'coupé'
+        # annuler remet les plantes
+        await g.ev("document.getElementById('edUndo').click()")
+        assert await g.ed_cell(2, 2) == 'p', 'annulation du couper'
         # retour : le texte contient version, contexte et état ; l'adresse d'issue est préremplie
         await g.ev("document.getElementById('mFeed').click()")
         assert await g.ev("document.getElementById('fbBox').classList.contains('show')")

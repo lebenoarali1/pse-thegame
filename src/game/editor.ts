@@ -1,374 +1,696 @@
-/** Fichier : Éditeur de niveau : choix du niveau, peinture des cases de chaque étage, interrupteurs, enregistrement local, export et commit GitHub */
-import { $, H, W } from './utils';
+/** Fichier : Éditeur de cartes : bibliothèque (nouvelle carte, ouvrir, dupliquer, supprimer), taille, étages, palette, import et export, commit GitHub */
+import { $ } from './utils';
+import { E, beginEdit, flush, hooks, redoStep, remember, snap, touch, undoStep } from './editorState';
+import { fitView, redraw, resizeCv, selAction, zoomAt } from './editorView';
+import { selRect } from './editorTools';
 import {
-  PROTECTED,
-  allLevels,
-  applyLevel,
-  cloneLevel,
-  STAGES,
-  saveLocalLevel,
-  selectedLevelId,
-  selectedStageId,
-  type LevelDef
-} from './levels';
+  FLOORS_MAX,
+  MAP_MAX,
+  MAP_MIN,
+  TILES,
+  addFloor,
+  blankMap,
+  cloneMap,
+  deleteMap,
+  hasWalledBorder,
+  lastMapId,
+  listMaps,
+  loadMap,
+  mapFromJson,
+  mapToJson,
+  moveFloor,
+  newMapId,
+  removeFloor,
+  resizeMap,
+  saveMap,
+  setLastMap,
+  type Anchor,
+  type MapDef
+} from './maps';
+import { templates } from './mapTemplates';
+import { DEMO_ZONES } from './levelData';
+import { localLevels } from './levels';
 
-/** Cases que l'on peut peindre : caractère, libellé, couleur, symbole */
-export const TOOLS: { c: string; n: string; col: string; g: string }[] = [
-  { c: '.', n: 'Sol', col: '#3d4d69', g: '' },
-  { c: '#', n: 'Mur', col: '#a9b4c4', g: '' },
-  { c: 'c', n: 'Cloison', col: '#7a8a99', g: '' },
-  { c: 'r', n: 'Baie serveur', col: '#27323f', g: '▤' },
-  { c: 'd', n: 'Bureau', col: '#c9a46a', g: '🖥' },
-  { c: 'p', n: 'Plante', col: '#2f9e57', g: '🌿' },
-  { c: 'm', n: 'Machine à café', col: '#d9dde4', g: '☕' },
-  { c: 'b', n: 'Banquette', col: '#c0504d', g: '' },
-  { c: 'x', n: 'Copieur', col: '#e8eaee', g: '🖨' },
-  { c: ' ', n: 'Vide', col: '#000', g: '' }
-];
-const FIXED: Record<string, { col: string; g: string }> = {
-  '1': { col: '#3b82f6', g: '🚪' },
-  '2': { col: '#ef4444', g: '🚪' },
-  '3': { col: '#9aa3b0', g: '🚪' },
-  '4': { col: '#34b8c4', g: '🔐' },
-  U: { col: '#ffd166', g: '▲' },
-  N: { col: '#ffd166', g: '▼' },
-  V: { col: '#20252e', g: '🕳' },
-  X: { col: '#2a2f3a', g: '⬆' },
-  T: { col: '#4ee3f0', g: '💻' },
-  S: { col: '#8e98a6', g: '🔒' }
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
 };
-const CELL = 28;
-const SW = 'sw',
-  SEL = 'sel',
-  PASTE = 'paste';
-/** Presse-papiers de l'éditeur : rectangle de cases (null pour une case protégée, jamais copiée) */
-let clip: (string | null)[][] = [];
-let selA: [number, number] | null = null,
-  selB: [number, number] | null = null;
-
-let undo: string[] = [],
-  redo: string[] = [],
-  fill = false,
-  cur: LevelDef = allLevels()[0],
-  floor = 0,
-  tool = '.',
-  painting = false;
-
-const cv = $('edCv') as unknown as HTMLCanvasElement;
-const g = cv.getContext('2d') as CanvasRenderingContext2D;
+const btn = (text: string, fn: () => void, id = '', cls = 'edb') => {
+  const b = el('button', cls, text);
+  if (id) b.id = id;
+  b.onclick = fn;
+  return b;
+};
 const msg = (t: string) => {
   $('edMsg').textContent = t;
 };
-
-/** Dessine la grille de l'étage affiché */
-export function drawEditor() {
-  g.clearRect(0, 0, cv.width, cv.height);
-  g.font = '16px sans-serif';
-  g.textAlign = 'center';
-  g.textBaseline = 'middle';
-  for (let y = 0; y < H; y++)
-    for (let x = 0; x < W; x++) {
-      const c = cur.floors[floor][y][x],
-        t = TOOLS.find(q => q.c === c) || (FIXED[c] ? { ...FIXED[c], c, n: '' } : TOOLS[0]);
-      g.fillStyle = c === '.' ? ((x + y) & 1 ? '#394965' : '#3d4d69') : t.col;
-      g.fillRect(x * CELL, y * CELL, CELL, CELL);
-      if (t.g) {
-        g.fillStyle = '#fff';
-        g.fillText(t.g, x * CELL + CELL / 2, y * CELL + CELL / 2 + 1);
-      }
-      g.strokeStyle = 'rgba(255,255,255,.08)';
-      g.strokeRect(x * CELL + 0.5, y * CELL + 0.5, CELL, CELL);
-    }
-  if (selA && selB) {
-    const [x0, x1] = [Math.min(selA[0], selB[0]), Math.max(selA[0], selB[0])],
-      [y0, y1] = [Math.min(selA[1], selB[1]), Math.max(selA[1], selB[1])];
-    g.strokeStyle = '#4ee3f0';
-    g.lineWidth = 2;
-    g.setLineDash([6, 4]);
-    g.strokeRect(x0 * CELL + 1, y0 * CELL + 1, (x1 - x0 + 1) * CELL - 2, (y1 - y0 + 1) * CELL - 2);
-    g.setLineDash([]);
-  }
-  const s = cur.switches[floor];
-  g.fillStyle = '#ffd166';
-  g.fillText('⚡', s.x * CELL, s.y * CELL);
-}
-
-/** Boutons de la palette et des étages */
-function buildButtons() {
-  $('edFloors').innerHTML = '';
-  ['RDC', 'R+1', 'R+2'].forEach((n, i) => {
-    const b = document.createElement('button');
-    b.className = 'btn s' + (i === floor ? ' on' : '');
-    b.textContent = n;
-    b.onclick = () => {
-      floor = i;
-      buildButtons();
-      drawEditor();
-    };
-    $('edFloors').appendChild(b);
-  });
-  $('edPal').innerHTML = '';
-  for (const t of [
-    ...TOOLS,
-    { c: SW, n: 'Interrupteur ⚡', col: '', g: '' },
-    { c: SEL, n: '⬚ Sélection', col: '', g: '' },
-    { c: PASTE, n: '📋 Coller', col: '', g: '' }
-  ]) {
-    const b = document.createElement('button');
-    b.className = 'btn s' + (t.c === tool ? ' on' : '');
-    b.textContent = t.n;
-    b.dataset.tool = t.c;
-    b.onclick = () => {
-      tool = t.c;
-      buildButtons();
-    };
-    $('edPal').appendChild(b);
-  }
-}
-
-/** Remplit la liste des niveaux */
-function buildSelect(sel: string) {
-  const el = $('edLevel') as unknown as HTMLSelectElement;
-  el.innerHTML = '';
-  for (const l of allLevels()) {
-    const o = document.createElement('option');
-    o.value = l.id;
-    o.textContent = l.name;
-    el.appendChild(o);
-  }
-  el.value = sel;
-}
-
-/** Liste des niveaux du jeu auxquels rattacher le fond de carte */
-function buildStages() {
-  const el = $('edStage') as unknown as HTMLSelectElement;
-  el.innerHTML = '';
-  for (const s of STAGES) {
-    const o = document.createElement('option');
-    o.value = s.id;
-    o.textContent = s.name;
-    el.appendChild(o);
-  }
-  el.value = cur.stage || 'demo';
-  el.disabled = !cur.id.startsWith('local-');
-}
-function load(id: string) {
-  cur = cloneLevel(allLevels().find(l => l.id === id) || allLevels()[0]);
-  ($('edName') as unknown as HTMLInputElement).value = cur.name;
-  floor = 0;
-  undo = [];
-  redo = [];
-  buildSelect(cur.id);
-  buildStages();
-  buildButtons();
-  drawEditor();
-}
-
-/** Instantané de l'état éditable (cartes et interrupteurs) */
-const snap = () => JSON.stringify({ f: cur.floors, s: cur.switches });
-/** Retour à un instantané */
-function restore(s: string) {
-  const o = JSON.parse(s) as { f: string[][]; s: LevelDef['switches'] };
-  cur.floors = o.f;
-  cur.switches = o.s;
-  drawEditor();
-}
-/** Mémorise l'état avant une modification (annuler et rétablir) */
-function remember() {
-  undo.push(snap());
-  if (undo.length > 60) undo.shift();
-  redo = [];
-}
-/** Copie le rectangle sélectionné (les cases protégées ne sont pas copiées) */
-export function copySelection() {
-  if (!selA || !selB) return 0;
-  const [x0, x1] = [Math.min(selA[0], selB[0]), Math.max(selA[0], selB[0])],
-    [y0, y1] = [Math.min(selA[1], selB[1]), Math.max(selA[1], selB[1])];
-  clip = [];
-  for (let y = y0; y <= y1; y++) {
-    const row: (string | null)[] = [];
-    for (let x = x0; x <= x1; x++) {
-      const c = cur.floors[floor][y][x];
-      row.push(PROTECTED.has(c) ? null : c);
-    }
-    clip.push(row);
-  }
-  return clip.length * clip[0].length;
-}
-/** Colle le presse-papiers avec son coin haut gauche en (x, y), sans toucher aux cases protégées ni aux bords */
-function pasteAt(x: number, y: number) {
-  if (!clip.length) {
-    msg('Rien à coller : sélectionnez puis copiez d\u2019abord.');
-    return;
-  }
-  const rows = cur.floors[floor].map(r => r.split(''));
-  clip.forEach((row, dy) =>
-    row.forEach((c, dx) => {
-      const tx = x + dx,
-        ty = y + dy;
-      if (c === null || tx <= 0 || ty <= 0 || tx >= W - 1 || ty >= H - 1 || PROTECTED.has(rows[ty][tx]))
-        return;
-      rows[ty][tx] = c;
-    })
-  );
-  cur.floors[floor] = rows.map(r => r.join(''));
-}
-/** Remplit d'un coup la zone connexe de cases identiques (hors cases protégées) */
-function floodFill(x: number, y: number) {
-  const rows = cur.floors[floor].map(r => r.split('')),
-    from = rows[y][x];
-  if (from === tool || PROTECTED.has(from)) return;
-  const q: [number, number][] = [[x, y]];
-  while (q.length) {
-    const [a, b] = q.pop() as [number, number];
-    if (a <= 0 || b <= 0 || a >= W - 1 || b >= H - 1 || rows[b][a] !== from) continue;
-    rows[b][a] = tool;
-    q.push([a + 1, b], [a - 1, b], [a, b + 1], [a, b - 1]);
-  }
-  cur.floors[floor] = rows.map(r => r.join(''));
-}
-/** Applique l'outil à la case sous le pointeur */
-function paint(ev: PointerEvent) {
-  const r = cv.getBoundingClientRect(),
-    x = Math.floor(((ev.clientX - r.left) / r.width) * W),
-    y = Math.floor(((ev.clientY - r.top) / r.height) * H);
-  if (x < 0 || y < 0 || x >= W || y >= H) return;
-  if (tool === SEL) {
-    if (!selA || ev.type === 'pointerdown') selA = [x, y];
-    selB = [x, y];
-  } else if (tool === PASTE) {
-    pasteAt(x, y);
-  } else if (tool === SW) {
-    cur.switches[floor] = { x: x + 0.5, y: y + 0.5 };
-  } else {
-    if (x === 0 || y === 0 || x === W - 1 || y === H - 1) return;
-    const old = cur.floors[floor][y][x];
-    if (PROTECTED.has(old) || old === tool) return;
-    if (fill) {
-      floodFill(x, y);
-      drawEditor();
-      return;
-    }
-    cur.floors[floor][y] = cur.floors[floor][y].slice(0, x) + tool + cur.floors[floor][y].slice(x + 1);
-  }
-  drawEditor();
-}
-
-const asJson = () =>
-  JSON.stringify({ ...cur, name: ($('edName') as unknown as HTMLInputElement).value || cur.name }, null, 1);
-const stamp = () => {
-  cur.name = ($('edName') as unknown as HTMLInputElement).value.trim() || cur.name;
+const input = (type: string, value: string | number, id: string, min?: number, max?: number) => {
+  const i = el('input');
+  i.type = type;
+  i.value = String(value);
+  i.id = id;
+  if (min !== undefined) i.min = String(min);
+  if (max !== undefined) i.max = String(max);
+  return i;
 };
-/** Une copie locale a un identifiant propre : le niveau livré n'est jamais écrasé */
-const isOwn = () => cur.id.startsWith('local-');
+const labelled = (text: string, ctl: HTMLElement) => {
+  const l = el('label', '', text);
+  l.append(ctl);
+  return l;
+};
+/** Date relative lisible */
+function ago(t: number) {
+  if (!t) return '';
+  const m = Math.round((Date.now() - t) / 60000);
+  if (m < 1) return 'à l’instant';
+  if (m < 60) return 'il y a ' + m + ' min';
+  const h = Math.round(m / 60);
+  return h < 24 ? 'il y a ' + h + ' h' : 'le ' + new Date(t).toLocaleDateString('fr-FR');
+}
+const meta = (w: number, h: number, n: number) => w + ' × ' + h + ' · ' + n + ' étage' + (n > 1 ? 's' : '');
 
-/** Ouvre l'éditeur sur le dernier niveau choisi */
-export function openEditor() {
-  $('edBox').classList.add('show');
-  ($('edTok') as unknown as HTMLInputElement).value = localStorage.getItem('plansocial.ghtoken') || '';
-  load(selectedLevelId());
+/* Panneaux plein écran (bibliothèque, taille, étages, import et export) */
+function panel(title: string, build: (body: HTMLElement) => void) {
+  const p = $('edPanel');
+  p.innerHTML = '';
+  const head = el('div', 'edph'),
+    body = el('div', 'edpb');
+  head.append(el('b', '', title), btn('✕ Fermer', closePanel, 'edPanelClose'));
+  p.append(head, body);
+  build(body);
+  p.classList.add('show');
+}
+function closePanel() {
+  $('edPanel').classList.remove('show');
+  resizeCv();
+}
+
+/** Applique une transformation de structure (taille, étages) en gardant l'annulation */
+function mutate(fn: (m: MapDef) => MapDef | null, ok: string): boolean {
+  beginEdit();
+  const s = snap(),
+    r = fn(E.cur);
+  if (!r) return false;
+  E.cur = r;
+  E.floor = Math.min(E.floor, E.cur.floors.length - 1);
+  remember(s);
+  touch();
+  hooks.changed();
+  redraw();
+  msg(ok);
+  return true;
+}
+
+/* Barre d'état, étages, palette */
+let floorsKey = '',
+  palKey = '',
+  actKey = '';
+/** Met à jour les textes et les boutons d'après l'état (appelé très souvent : ne reconstruit que si nécessaire) */
+function refresh() {
+  const m = E.cur;
+  $('edInfo').textContent =
+    meta(m.w, m.h, m.floors.length) + ' · zoom ' + Math.round((E.view.z / 20) * 100) + ' %';
+  const h = E.hover;
+  $('edPos').textContent = h && h[0] >= 0 && h[1] >= 0 && h[0] < m.w && h[1] < m.h ? h[0] + ', ' + h[1] : '';
+  ($('edUndo') as HTMLButtonElement).disabled = !E.undo.length;
+  ($('edRedo') as HTMLButtonElement).disabled = !E.redo.length;
+  const nm = $('edName') as HTMLInputElement;
+  if (document.activeElement !== nm && nm.value !== m.name) nm.value = m.name;
+  nm.readOnly = false;
+  const bn = $('edBanner');
+  bn.classList.toggle('show', !!m.builtin);
+  bn.textContent = m.builtin ? 'Modèle livré : toute modification crée votre copie.' : '';
+  const fk = m.floors.map(f => f.name).join('|') + '#' + E.floor;
+  if (fk !== floorsKey) {
+    floorsKey = fk;
+    buildFloors();
+  }
+  const pk = E.tool + '|' + E.tile;
+  if (pk !== palKey) {
+    palKey = pk;
+    buildPal();
+  }
+  const sr = selRect(),
+    ak = E.tool + '|' + (sr ? sr.join(',') : '');
+  if (ak !== actKey) {
+    actKey = ak;
+    buildAct();
+  }
+}
+function buildFloors() {
+  const box = $('edFloors');
+  box.innerHTML = '';
+  E.cur.floors.forEach((f, i) => {
+    const b = btn(
+      f.name,
+      () => {
+        E.floor = i;
+        E.selA = E.selB = null;
+        refresh();
+        redraw();
+      },
+      'edFloor' + i,
+      'edf' + (i === E.floor ? ' on' : '')
+    );
+    box.append(b);
+  });
+  box.append(btn('🏢 Étages', showFloors, 'edFloorsBtn', 'edf'));
+}
+const TOOLS: [string, string, string][] = [
+  ['hand', '✋', 'Déplacer'],
+  ['pencil', '✏️', 'Crayon'],
+  ['fill', '🪣', 'Remplir'],
+  ['pick', '💧', 'Pipette'],
+  ['sel', '⬚', 'Sélection'],
+  ['paste', '📋', 'Coller']
+];
+function buildPal() {
+  const box = $('edPal'),
+    st = box.scrollTop;
+  box.innerHTML = '';
+  for (const [t, ic, n] of TOOLS) {
+    const b = el('button', 'edt tool' + (E.tool === t ? ' on' : ''), ic + ' ' + n);
+    b.dataset.tool = t;
+    b.onclick = () => {
+      E.tool = t;
+      if (t === 'paste' && !E.clip.length) msg('Rien à coller : sélectionnez, puis copiez d’abord.');
+      refresh();
+      redraw();
+    };
+    box.append(b);
+  }
+  let grp = '';
+  for (const t of TILES) {
+    if (t.group !== grp) {
+      grp = t.group;
+      box.append(el('h4', '', grp));
+    }
+    const b = el('button', 'edt' + (E.tile === t.c && ['pencil', 'fill'].includes(E.tool) ? ' on' : ''));
+    b.dataset.tile = t.c;
+    b.title = t.n;
+    const sw = el('i', '', t.g);
+    sw.style.background = t.col;
+    b.append(sw, document.createTextNode(t.n));
+    b.onclick = () => {
+      E.tile = t.c;
+      if (!['pencil', 'fill'].includes(E.tool)) E.tool = 'pencil';
+      refresh();
+    };
+    box.append(b);
+  }
+  box.scrollTop = st;
+}
+/** Barre d'actions de la sélection (copier, couper, effacer) : un nombre de cases exact et un pluriel juste */
+function buildAct() {
+  const act = $('edAct'),
+    s = selRect();
+  act.innerHTML = '';
+  act.classList.toggle('show', !!s && E.tool === 'sel');
+  if (s && E.tool === 'sel') {
+    const n = (s[2] - s[0] + 1) * (s[3] - s[1] + 1);
+    act.append(
+      el('span', 'edhint', n + (n > 1 ? ' cases' : ' case') + ' : '),
+      btn(
+        'Copier',
+        () => {
+          const k = selAction('copy');
+          E.tool = 'paste';
+          msg(k + (k > 1 ? ' cases copiées' : ' case copiée') + ' : touchez où coller.');
+          refresh();
+        },
+        'edCopy'
+      ),
+      btn(
+        'Couper',
+        () => {
+          const k = selAction('cut');
+          E.tool = 'paste';
+          msg(k + (k > 1 ? ' cases coupées' : ' case coupée') + ' : touchez où coller.');
+          refresh();
+        },
+        'edCut'
+      ),
+      btn(
+        'Effacer',
+        () => {
+          const k = selAction('clear');
+          msg(k + (k > 1 ? ' cases effacées.' : ' case effacée.'));
+          refresh();
+        },
+        'edClear'
+      )
+    );
+  }
+}
+
+/* Ouverture d'une carte */
+function openMap(m: MapDef) {
+  flush();
+  E.cur = m;
+  E.floor = 0;
+  E.undo = [];
+  E.redo = [];
+  E.selA = E.selB = null;
+  floorsKey = palKey = actKey = '';
+  if (!m.builtin) setLastMap(m.id);
+  else setLastMap('');
+  resizeCv();
+  fitView();
+  refresh();
   msg('');
 }
-
-cv.addEventListener('pointerdown', e => {
-  painting = true;
-  if (tool !== SEL) remember();
-  cv.setPointerCapture(e.pointerId);
-  paint(e);
-});
-cv.addEventListener('pointermove', e => {
-  if (painting && (!fill || tool === SEL) && tool !== PASTE) paint(e);
-});
-cv.addEventListener('pointerup', () => {
-  painting = false;
-});
-($('edLevel') as unknown as HTMLSelectElement).onchange = e => load((e.target as HTMLSelectElement).value);
-$('edCopy').onclick = () => {
-  const n = copySelection();
-  msg(
-    n
-      ? n + ' cases copiées : choisissez 📋 Coller puis touchez le coin haut gauche.'
-      : 'Sélectionnez d\u2019abord un rectangle avec ⬚ Sélection.'
-  );
-};
-$('edUndo').onclick = () => {
-  const s = undo.pop();
-  if (s === undefined) return;
-  redo.push(snap());
-  restore(s);
-};
-$('edRedo').onclick = () => {
-  const s = redo.pop();
-  if (s === undefined) return;
-  undo.push(snap());
-  restore(s);
-};
-$('edFill').onclick = () => {
-  fill = !fill;
-  $('edFill').classList.toggle('on', fill);
-};
-($('edStage') as unknown as HTMLSelectElement).onchange = e => {
-  cur.stage = (e.target as HTMLSelectElement).value;
-};
-$('edDup').onclick = () => {
-  stamp();
-  cur = cloneLevel(cur);
-  cur.id = 'local-' + Date.now().toString(36);
-  cur.stage = selectedStageId();
-  cur.name = 'Copie de ' + cur.name;
-  ($('edName') as unknown as HTMLInputElement).value = cur.name;
-  saveLocalLevel(cur);
-  buildSelect(cur.id);
-  buildStages();
-  msg('Copie créée et enregistrée dans ce navigateur : ' + cur.name);
-};
-$('edSave').onclick = () => {
-  stamp();
-  if (!isOwn()) {
-    msg('Le niveau livré est protégé : faites d’abord « Nouvelle copie ».');
+/** Carte à ouvrir au démarrage : la dernière, sinon la plus récente, sinon la démo */
+function startMap(): MapDef {
+  const id = lastMapId(),
+    own = id ? loadMap(id) : null;
+  if (own) return own;
+  const l = listMaps()[0],
+    m = l ? loadMap(l.id) : null;
+  return m || templates()[0];
+}
+/** Les niveaux créés avec l'ancien éditeur deviennent des cartes de la bibliothèque (une seule fois) */
+function migrateOld() {
+  try {
+    if (localStorage.getItem('plansocial.maps.mig')) return;
+    localStorage.setItem('plansocial.maps.mig', '1');
+  } catch {
     return;
   }
-  saveLocalLevel(cur);
-  buildSelect(cur.id);
-  msg('Enregistré dans ce navigateur.');
-};
-$('edUse').onclick = () => {
-  stamp();
-  if (isOwn()) saveLocalLevel(cur);
-  applyLevel(cur);
-  $('edBox').classList.remove('show');
-  const l = $('edUsed');
-  l.textContent = 'Niveau : ' + cur.name;
-};
-$('edExp').onclick = async () => {
-  stamp();
-  try {
-    await navigator.clipboard.writeText(asJson());
-    msg('JSON copié dans le presse-papiers.');
-  } catch {
-    msg('Copie impossible : autorisez le presse-papiers.');
+  for (const l of localLevels()) {
+    const m: MapDef = {
+      v: 2,
+      id: newMapId(),
+      name: l.name,
+      w: 24,
+      h: 14,
+      floors: l.floors.map((rows, f) => ({
+        name: f === 0 ? 'RDC' : 'R+' + f,
+        rows: rows.slice(),
+        zones: DEMO_ZONES[f].map(z => [...z])
+      })),
+      objects: l.switches.map((s, f) => ({
+        id: 'sw-' + f,
+        type: 'switch',
+        f,
+        x: Math.floor(s.x),
+        y: Math.floor(s.y)
+      })),
+      npcs: [],
+      updated: Date.now()
+    };
+    saveMap(m);
   }
-};
-$('edClose').onclick = () => $('edBox').classList.remove('show');
+}
 
-/** Commit du niveau dans le dépôt GitHub (API contents) avec le jeton saisi */
-export async function commitLevel(
-  def: LevelDef,
+/* Bibliothèque */
+function showLibrary() {
+  panel('Cartes', b => {
+    const top = el('div', 'edrow');
+    top.append(
+      btn('➕ Nouvelle carte', showNew, 'edNewBtn'),
+      btn('📥 Importer', () => showIo(), 'edImportBtn')
+    );
+    b.append(top, el('h3', '', 'Mes cartes'));
+    const mine = listMaps();
+    if (!mine.length)
+      b.append(
+        el('p', 'edhint', 'Aucune carte enregistrée : créez-en une, importez-en une ou copiez un modèle.')
+      );
+    for (const i of mine) {
+      const r = el('div', 'edmap' + (i.id === E.cur.id ? ' cur' : ''));
+      const o = btn(
+        '',
+        () => {
+          const m = loadMap(i.id);
+          if (m) {
+            openMap(m);
+            closePanel();
+          }
+        },
+        'edOpen-' + i.id
+      );
+      o.dataset.id = i.id;
+      o.append(document.createTextNode(i.name));
+      const sm = el('small', '', meta(i.w, i.h, i.n) + ' · ' + ago(i.u));
+      o.append(sm);
+      r.append(
+        o,
+        btn('⧉', () => duplicate(loadMap(i.id)), '', 'edb')
+      );
+      b.append(r);
+    }
+    b.append(el('h3', '', 'Modèles livrés (lecture seule)'));
+    for (const t of templates()) {
+      const r = el('div', 'edmap' + (t.id === E.cur.id ? ' cur' : ''));
+      const o = btn(
+        '',
+        () => {
+          openMap(t);
+          closePanel();
+        },
+        'edOpen-' + t.id
+      );
+      o.dataset.id = t.id;
+      o.append(document.createTextNode(t.name), el('small', '', meta(t.w, t.h, t.floors.length)));
+      r.append(
+        o,
+        btn('⧉ Copie', () => duplicate(t), '', 'edb')
+      );
+      b.append(r);
+    }
+  });
+}
+/** Copie une carte (la bibliothèque la garde) et l'ouvre */
+function duplicate(m: MapDef | null) {
+  if (!m) return;
+  const c = cloneMap(m);
+  c.id = newMapId();
+  c.name = (m.builtin ? '' : 'Copie de ') + m.name;
+  if (m.builtin) c.name = m.name + ' (copie)';
+  c.builtin = false;
+  c.updated = Date.now();
+  if (!saveMap(c)) msg('Enregistrement impossible : stockage plein.');
+  openMap(c);
+  closePanel();
+  msg('Copie créée : ' + c.name);
+}
+/** Formulaire de nouvelle carte */
+function showNew() {
+  panel('Nouvelle carte', b => {
+    const name = input('text', 'Nouvelle carte', 'edNewName'),
+      w = input('number', 40, 'edNewW', MAP_MIN, MAP_MAX),
+      h = input('number', 30, 'edNewH', MAP_MIN, MAP_MAX),
+      nf = input('number', 1, 'edNewF', 1, FLOORS_MAX),
+      walls = input('checkbox', '', 'edNewWalls');
+    name.maxLength = 40;
+    walls.checked = true;
+    b.append(labelled('Nom', name));
+    const pr = el('div', 'edrow');
+    for (const [n, a, c] of [
+      ['Petite 24 × 14', 24, 14],
+      ['Moyenne 40 × 30', 40, 30],
+      ['Grande 60 × 40', 60, 40],
+      ['Maximale 100 × 100', 100, 100]
+    ] as [string, number, number][])
+      pr.append(
+        btn(
+          n,
+          () => {
+            w.value = String(a);
+            h.value = String(c);
+          },
+          '',
+          'edb'
+        )
+      );
+    b.append(el('h3', '', 'Taille'), pr);
+    const dims = el('div', 'edrow');
+    dims.append(
+      labelled('Largeur (cases)', w),
+      labelled('Hauteur (cases)', h),
+      labelled('Étages (1 à ' + FLOORS_MAX + ')', nf)
+    );
+    b.append(dims);
+    const wl = el('label', '', '');
+    wl.style.flexDirection = 'row';
+    wl.style.alignItems = 'center';
+    wl.append(walls, document.createTextNode(' Murs sur le pourtour'));
+    b.append(wl);
+    b.append(
+      btn(
+        'Créer la carte',
+        () => {
+          const m = blankMap(
+            name.value,
+            Number(w.value) || 40,
+            Number(h.value) || 30,
+            Number(nf.value) || 1,
+            walls.checked
+          );
+          if (!saveMap(m)) msg('Enregistrement impossible : stockage plein.');
+          openMap(m);
+          closePanel();
+          msg('Carte créée : ' + m.name + ' (' + meta(m.w, m.h, m.floors.length) + ')');
+        },
+        'edCreate',
+        'edb edwide'
+      )
+    );
+    b.lastElementChild!.classList.add('on');
+  });
+}
+
+/* Taille de la carte */
+function showSize() {
+  panel('Taille de la carte', b => {
+    const w = input('number', E.cur.w, 'edSizeW', MAP_MIN, MAP_MAX),
+      h = input('number', E.cur.h, 'edSizeH', MAP_MIN, MAP_MAX),
+      rewall = input('checkbox', '', 'edSizeWalls'),
+      note = el('p', 'edhint');
+    rewall.checked = E.cur.floors.every(f => hasWalledBorder(f));
+    let anchor: Anchor = 'nw';
+    const grid = el('div', 'edanc'),
+      cells: Anchor[] = ['nw', 'n', 'ne', 'w', 'c', 'e', 'sw', 's', 'se'],
+      arrows = ['↖', '↑', '↗', '←', '●', '→', '↙', '↓', '↘'];
+    const upd = () => {
+      const nw = Math.max(MAP_MIN, Math.min(MAP_MAX, Number(w.value) || E.cur.w)),
+        nh = Math.max(MAP_MIN, Math.min(MAP_MAX, Number(h.value) || E.cur.h)),
+        r = resizeMap(E.cur, nw, nh, anchor, rewall.checked);
+      note.textContent =
+        E.cur.w +
+        ' × ' +
+        E.cur.h +
+        ' devient ' +
+        nw +
+        ' × ' +
+        nh +
+        (r.dropped ? ' : ' + r.dropped + ' objet(s) ou PNJ sortiront de la carte' : '');
+      grid.querySelectorAll('button').forEach((x, i) => x.classList.toggle('on', cells[i] === anchor));
+    };
+    cells.forEach((a, i) =>
+      grid.append(
+        btn(
+          arrows[i],
+          () => {
+            anchor = a;
+            upd();
+          },
+          'edAnc-' + a
+        )
+      )
+    );
+    w.oninput = h.oninput = rewall.onchange = upd;
+    const dims = el('div', 'edrow');
+    dims.append(labelled('Largeur (cases)', w), labelled('Hauteur (cases)', h));
+    const wl = el('label', '', '');
+    wl.style.flexDirection = 'row';
+    wl.style.alignItems = 'center';
+    wl.append(rewall, document.createTextNode(' Refaire les murs du pourtour'));
+    b.append(dims, el('h3', '', 'Le contenu reste collé à'), grid, wl, note);
+    b.append(
+      btn(
+        'Appliquer',
+        () => {
+          const nw = Number(w.value) || E.cur.w,
+            nh = Number(h.value) || E.cur.h;
+          const ok = mutate(
+            m => resizeMap(m, nw, nh, anchor, rewall.checked).map,
+            'Taille : ' + meta(nw, nh, E.cur.floors.length)
+          );
+          if (ok) {
+            closePanel();
+            fitView();
+          }
+        },
+        'edSizeApply',
+        'edb edwide'
+      )
+    );
+    upd();
+  });
+}
+
+/* Étages */
+function showFloors() {
+  const build = () =>
+    panel('Étages', b => {
+      E.cur.floors.forEach((f, i) => {
+        const r = el('div', 'edrow'),
+          n = input('text', f.name, 'edFlName' + i);
+        n.maxLength = 30;
+        n.onchange = () => {
+          beginEdit();
+          const s = snap();
+          E.cur.floors[i].name = n.value.trim() || f.name;
+          remember(s);
+          touch();
+          hooks.changed();
+        };
+        r.append(
+          labelled('Étage ' + (i + 1), n),
+          btn('▲', () => mutate(m => moveFloor(m, i, -1), 'Étage monté') && build(), 'edFlUp' + i),
+          btn('▼', () => mutate(m => moveFloor(m, i, 1), 'Étage descendu') && build(), 'edFlDown' + i),
+          btn('⧉', () => mutate(m => addFloor(m, i), 'Étage dupliqué') && build(), 'edFlDup' + i),
+          btn(
+            '🗑',
+            () => mutate(m => removeFloor(m, i), 'Étage supprimé') && build(),
+            'edFlDel' + i,
+            'edb danger'
+          )
+        );
+        b.append(r);
+      });
+      b.append(
+        el(
+          'p',
+          'edhint',
+          E.cur.floors.length + ' / ' + FLOORS_MAX + ' étages. Le dernier étage ne peut pas être supprimé.'
+        ),
+        btn(
+          '➕ Étage vierge',
+          () => mutate(m => addFloor(m), 'Étage ajouté') && build(),
+          'edFlAdd',
+          'edb edwide'
+        ),
+        btn(
+          '⧉ Copie de l’étage affiché',
+          () => mutate(m => addFloor(m, E.floor), 'Étage dupliqué') && build(),
+          'edFlAddCopy',
+          'edb edwide'
+        )
+      );
+    });
+  build();
+}
+
+/* Import et export */
+const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 30) || 'carte';
+function showIo() {
+  panel('Importer et exporter', b => {
+    const out = el('textarea');
+    out.id = 'edJson';
+    out.readOnly = true;
+    out.value = mapToJson(E.cur);
+    b.append(
+      el('h3', '', 'Exporter cette carte'),
+      out,
+      btn(
+        'Copier le JSON',
+        async () => {
+          try {
+            await navigator.clipboard.writeText(out.value);
+            msg('JSON copié dans le presse-papiers.');
+          } catch {
+            msg('Copie impossible : sélectionnez le texte et copiez-le.');
+          }
+        },
+        'edExpCopy',
+        'edb edwide'
+      ),
+      btn(
+        'Télécharger le fichier .json',
+        () => {
+          const a = el('a');
+          a.href = URL.createObjectURL(new Blob([out.value], { type: 'application/json' }));
+          a.download = slug(E.cur.name) + '.json';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        },
+        'edExpFile',
+        'edb edwide'
+      )
+    );
+    const inp = el('textarea');
+    inp.id = 'edImpText';
+    inp.placeholder = 'Collez ici le JSON d’une carte';
+    const file = el('input');
+    file.type = 'file';
+    file.accept = '.json,application/json';
+    file.id = 'edImpFile';
+    const imp = (text: string) => {
+      const r = mapFromJson(text);
+      if (typeof r === 'string') {
+        msg(r);
+        return;
+      }
+      r.id = newMapId();
+      r.builtin = false;
+      if (!saveMap(r)) msg('Enregistrement impossible : stockage plein.');
+      openMap(r);
+      closePanel();
+      msg('Carte importée : ' + r.name);
+    };
+    file.onchange = async () => {
+      const f = file.files && file.files[0];
+      if (f) imp(await f.text());
+    };
+    b.append(
+      el('h3', '', 'Importer une carte'),
+      inp,
+      btn('Importer ce texte', () => imp(inp.value), 'edImpGo', 'edb edwide'),
+      labelled('… ou un fichier .json', file),
+      el('h3', '', 'Dépôt GitHub')
+    );
+    const tok = input('password', localStorage.getItem('plansocial.ghtoken') || '', 'edTok');
+    tok.placeholder = 'Jeton GitHub (écriture sur le dépôt)';
+    tok.autocomplete = 'off';
+    b.append(
+      tok,
+      el(
+        'p',
+        'edhint',
+        'Enregistre la carte dans src/maps du dépôt : elle sera livrée avec le jeu comme modèle.'
+      ),
+      btn(
+        'Commit sur GitHub',
+        async () => {
+          const t = tok.value.trim();
+          if (!t) {
+            msg('Saisissez un jeton GitHub avec le droit d’écrire sur le dépôt.');
+            return;
+          }
+          localStorage.setItem('plansocial.ghtoken', t);
+          msg('Envoi en cours');
+          try {
+            const p = await commitMap(E.cur, t);
+            msg('Commit fait : ' + p + '. Faites un git pull.');
+          } catch (e) {
+            msg('Échec du commit : ' + (e as Error).message);
+          }
+        },
+        'edGit',
+        'edb edwide'
+      )
+    );
+  });
+}
+/** Commit de la carte dans le dépôt GitHub (API contents) avec le jeton saisi */
+export async function commitMap(
+  def: MapDef,
   token: string,
   repo = 'lebenoarali1/pse-thegame',
   branch = 'main'
 ): Promise<string> {
-  const path = 'src/levels/' + def.id.replace(/^local-/, 'niveau-') + '.json',
+  const path = 'src/maps/' + slug(def.name) + '-' + def.id.replace(/^(map|file)-/, '').slice(-6) + '.json',
     url = 'https://api.github.com/repos/' + repo + '/contents/' + path,
     h = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' };
-  const body = JSON.stringify({ ...def, id: def.id.replace(/^local-/, 'niveau-') }, null, 1) + '\n';
+  const body = mapToJson(def) + '\n';
   const prev = await fetch(url + '?ref=' + branch, { headers: h });
   const sha = prev.ok ? ((await prev.json()) as { sha: string }).sha : undefined;
   const res = await fetch(url, {
     method: 'PUT',
     headers: h,
     body: JSON.stringify({
-      message: 'Éditeur de niveau : ' + def.name,
+      message: 'Éditeur de cartes : ' + def.name,
       content: btoa(unescape(encodeURIComponent(body))),
       branch,
       sha
@@ -377,25 +699,108 @@ export async function commitLevel(
   if (!res.ok) throw new Error('GitHub a répondu ' + res.status);
   return path;
 }
-$('edGit').onclick = async () => {
-  stamp();
-  if (!isOwn()) {
-    msg('Faites d’abord « Nouvelle copie » : le niveau livré ne se commite pas ici.');
-    return;
-  }
-  const token = ($('edTok') as unknown as HTMLInputElement).value.trim();
-  if (!token) {
-    msg('Saisissez un jeton GitHub avec le droit d’écrire sur le dépôt.');
-    return;
-  }
-  localStorage.setItem('plansocial.ghtoken', token);
-  saveLocalLevel(cur);
-  msg('Envoi en cours');
-  try {
-    const p = await commitLevel(cur, token);
-    msg('Commit fait : ' + p + '. Faites un git pull.');
-  } catch (e) {
-    msg('Échec du commit : ' + (e as Error).message);
-  }
+
+/* Menu ⋯ */
+let delArm = 0;
+function showMore() {
+  panel('Actions', b => {
+    const act = (t: string, fn: () => void, id: string, cls = 'edb edwide') => b.append(btn(t, fn, id, cls));
+    act('➕ Nouvelle carte', showNew, 'edMoreNew');
+    act('📐 Taille de la carte', showSize, 'edMoreSize');
+    act('🏢 Étages', showFloors, 'edMoreFloors');
+    act('⧉ Dupliquer cette carte', () => duplicate(E.cur), 'edMoreDup');
+    act('📤 Exporter, importer, GitHub', () => showIo(), 'edMoreIo');
+    const d = btn(
+      '🗑 Supprimer cette carte',
+      () => {
+        if (E.cur.builtin) {
+          msg('Un modèle livré ne se supprime pas.');
+          return;
+        }
+        if (Date.now() - delArm > 4000) {
+          delArm = Date.now();
+          d.textContent = 'Confirmer la suppression';
+          return;
+        }
+        deleteMap(E.cur.id);
+        closePanel();
+        openMap(startMap());
+        msg('Carte supprimée.');
+      },
+      'edMoreDel',
+      'edb edwide danger'
+    );
+    b.append(d);
+  });
+}
+
+/** Ouvre l'éditeur */
+export function openEditor() {
+  $('edBox').classList.add('show');
+  migrateOld();
+  $('edPanel').classList.remove('show');
+  openMap(startMap());
+  requestAnimationFrame(() => {
+    resizeCv();
+    fitView();
+  });
+}
+/** Ferme l'éditeur (enregistre ce qui est en attente) */
+export function closeEditor() {
+  flush();
+  $('edBox').classList.remove('show');
+}
+
+hooks.redraw = redraw;
+hooks.msg = msg;
+hooks.changed = refresh;
+hooks.detached = () => {
+  msg('Copie créée : ' + E.cur.name);
+  ($('edName') as HTMLInputElement).value = E.cur.name;
 };
 $('bEditor').onclick = openEditor;
+$('edClose').onclick = closeEditor;
+$('edLibBtn').onclick = showLibrary;
+$('edMoreBtn').onclick = showMore;
+$('edUndo').onclick = () => {
+  undoStep();
+  refresh();
+};
+$('edRedo').onclick = () => {
+  redoStep();
+  refresh();
+};
+$('edZp').onclick = () => zoomAt(1.4);
+$('edZm').onclick = () => zoomAt(1 / 1.4);
+$('edZf').onclick = fitView;
+($('edName') as HTMLInputElement).onchange = e => {
+  const v = (e.target as HTMLInputElement).value.trim();
+  if (!v) return;
+  beginEdit();
+  E.cur.name = v;
+  touch();
+  refresh();
+};
+window.addEventListener(
+  'keydown',
+  e => {
+    if (!$('edBox').classList.contains('show')) return;
+    const typing = e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement;
+    if (e.key === 'Escape') {
+      if ($('edPanel').classList.contains('show')) closePanel();
+      else closeEditor();
+      e.stopPropagation();
+    } else if (!typing && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+      e.shiftKey ? redoStep() : undoStep();
+      refresh();
+      e.preventDefault();
+    } else if (!typing && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+      redoStep();
+      refresh();
+      e.preventDefault();
+    } else if (!typing && (e.key === '+' || e.key === '=')) zoomAt(1.25);
+    else if (!typing && e.key === '-') zoomAt(0.8);
+    else if (!typing && e.key === '0') fitView();
+  },
+  true
+);

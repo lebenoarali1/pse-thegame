@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.33
+- Éditeur de cartes (jalon 1 sur 5) : l'éditeur n'est plus relié aux niveaux du jeu, il édite des cartes autonomes ; bibliothèque locale (nouvelle carte vierge ou copie d'un modèle, renommer, dupliquer, supprimer avec confirmation, export et import JSON, commit GitHub dans src/maps)
+- Taille libre de 8 à 100 cases, 1 à 5 étages (ajouter, copier, renommer, ordonner, supprimer) ; redimensionner une carte garde le contenu selon un ancrage 3 x 3 et annonce les objets qui sortiront
+- Plein écran, zoom (boutons, molette, pincement), déplacement, annuler et rétablir sur 200 pas, copier, couper, coller, remplir, pipette, 27 types de cases groupés ; modèles livrés (démo, pot de départ) copiés à la première modification
+- Les niveaux créés avec l'ancien éditeur sont repris dans la bibliothèque (une seule fois)
+- Le moteur du jeu garde sa grille actuelle : « Jouer cette carte » arrive au jalon 5
+
 ## 1.32
 - Clé 🔑 du panneau du chrono : deux voies nommées, « Piratage serveur » et « Neutralisation DG » (dorée quand l'indice est reçu, verte avec ✔ quand elle a servi) ; les icônes d'indice portent le même nom
 - Misère : le mail de Djibril s'affiche, puis les employés en discutent (huit répliques à l'étage 1, six à l'étage 2, un monologue si un seul employé), citent leurs prénoms, évoquent le plan social de 18h ; le DG s'agace sans rire ; durée 25 s, recharge 50 s

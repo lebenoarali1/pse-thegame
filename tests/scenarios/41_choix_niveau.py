@@ -1,4 +1,4 @@
-"""Choix du niveau : démo + 20 niveaux (4 sous-sols) verrouillés, écran de paramètres (difficulté, fond de carte), rattachement d'un fond de carte à un niveau dans l'éditeur."""
+"""Choix du niveau : démo + 20 niveaux (4 sous-sols) verrouillés, écran de paramètres (difficulté, fond de carte), fonds de carte rattachés à un niveau."""
 import sys; sys.path.insert(0,'tests')
 from lib import G
 async def main():
@@ -19,9 +19,7 @@ async def main():
         await g.ev("document.getElementById('lvDiff').click()")
         assert d0 != await g.ev("document.getElementById('lvDiff').textContent"), 'difficulté changée'
         assert await g.ev("document.getElementById('lvMap').options.length")>=1, 'fond de carte'
-        # éditeur : une copie rattachée à l'étage 3 apparaît comme fond de carte de ce niveau
-        await g.ev("document.getElementById('bEditor').click();document.getElementById('edDup').click()")
-        await g.ev("(()=>{const s=document.getElementById('edStage');s.value='e3';s.dispatchEvent(new Event('change'))})()")
-        await g.ev("document.getElementById('edSave').click()")
+        # un fond de carte enregistré pour l'étage 3 apparaît comme fond de carte de ce niveau
+        await g.ev("(()=>{const d=JSON.parse(JSON.stringify(__G.allLevels()[0]));d.id='copie-e3';d.name='Copie e3';d.stage='e3';localStorage.setItem('plansocial.levels',JSON.stringify([d]))})()")
         assert await g.ev("__G.allLevels().filter(l=>l.stage==='e3').length")==1, 'copie rattachée au niveau e3'
         assert not g.errs, g.errs

@@ -1,4 +1,4 @@
-# Recette 2 (version 1.32)
+# Recette 2 (version 1.33)
 
 Pour chaque ligne, touchez le bouton de la colonne Résultat : — (non testé), puis Oui, puis Non. Ajoutez un commentaire si besoin. Tout est mémorisé dans ce navigateur. Les boutons « Copier » en bas donnent un texte à me coller. Les résultats de la recette 1 sont conservés dans la page [Résultats recette](recette-resultats.html).
 
@@ -95,18 +95,13 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 11.4 | Menu ☰ : Contraste élevé donne des panneaux noirs à bordure blanche et texte blanc |
 | 11.5 | Menu ☰ : Animations et flashs réduits supprime le flash de la photo, les lumières colorées du disco et les transitions ; ces trois réglages sont conservés au rechargement |
 
-## 12. Éditeur de niveau
+## 12. Éditeur de niveau (remplacé par l'éditeur de cartes, voir la section 20)
 
 | N° | À vérifier |
 |---|---|
-| 12.1 | L'écran titre a un bouton « Éditeur de niveau » ; il liste les niveaux existants (aujourd'hui : la démo) |
-| 12.2 | On choisit un étage (RDC, R+1, R+2) puis un type de case, et on peint en touchant ou en glissant le doigt sur la grille |
-| 12.3 | Les portes, escaliers, gaines, PC, coffre et sortie ne se modifient pas, ni les bords de la carte |
-| 12.4 | L'outil Interrupteur ⚡ déplace l'interrupteur de l'étage affiché |
-| 12.5 | Sur le niveau de démo, Enregistrer refuse (niveau protégé) ; Nouvelle copie crée un niveau local modifiable, qui apparaît dans la liste |
-| 12.6 | Utiliser ce niveau charge la carte modifiée : au lancement, les murs et meubles posés sont bien là, aux 3 étages |
-| 12.7 | Commit sur GitHub, avec un jeton qui a le droit d'écrire sur le dépôt : un fichier src/levels/niveau-xxx.json apparaît dans le dépôt, puis dans la liste des niveaux de tout le monde après git pull et nouveau déploiement |
-| 12.8 | Copier le JSON met le niveau dans le presse-papiers |
+| 12.1 | L'écran titre a un bouton « Éditeur de cartes » qui ouvre l'éditeur plein écran (section 20) |
+| 12.2 | Commit sur GitHub, avec un jeton qui a le droit d'écrire sur le dépôt : un fichier src/maps/xxx.json apparaît dans le dépôt, puis dans les modèles livrés de tout le monde après `git pull` et déploiement |
+| 12.3 | « Copier le JSON » met la carte dans le presse-papiers |
 
 ## 13. Ordre de groupe, sous-titres, danger sans couleur
 
@@ -116,14 +111,14 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 13.2 | Un personnage occupé (piratage, action) ou qui a reçu un ordre précis ne suit pas tant qu'il n'est pas libre |
 | 13.3 | Menu ☰ : Sous-titres des sons affiche en bas de l'écran « 🔊 Bruit près de ... », « Alerte : ... vous a repéré », « Musique disco » pendant 2,5 s ; réglage conservé |
 | 13.4 | Les cônes de vision se lisent sans la couleur : pointillés fins (calme), tirets épais (soupçon), trait plein très épais (poursuite) |
-| 13.5 | Éditeur : ↶ Annuler et ↷ Rétablir reviennent sur les dernières modifications ; 🪣 Remplir peint d'un coup toute la zone de cases identiques (sans toucher aux cases protégées) |
+| 13.5 | Éditeur : ↶ Annuler et ↷ Rétablir reviennent sur les dernières modifications (200 pas) ; 🪣 Remplir peint d'un coup toute la zone de cases identiques |
 
 ## 14. Copier-coller dans l'éditeur, retour joueur
 
 | N° | À vérifier |
 |---|---|
-| 14.1 | Éditeur : ⬚ Sélection puis glisser le doigt trace un rectangle en pointillés ; « Copier la sélection » annonce le nombre de cases copiées |
-| 14.2 | 📋 Coller puis toucher une case pose le motif avec son coin haut gauche à cet endroit ; les cases protégées et les bords de la carte ne sont pas écrasés ; Annuler fonctionne |
+| 14.1 | Éditeur : ⬚ Sélection puis glisser le doigt trace un rectangle en pointillés ; « Copier » annonce le nombre de cases copiées et passe en collage ; « Couper » fait de même et vide la zone |
+| 14.2 | 📋 Coller puis toucher une case pose le motif avec son coin haut gauche à cet endroit (aperçu au survol) ; ce qui dépasse de la carte est ignoré ; Annuler fonctionne |
 | 14.3 | Menu ☰ : « Envoyer un retour » ouvre une fenêtre avec une zone de texte |
 | 14.4 | « Copier le retour avec l'état de la partie » met dans le presse-papiers : ton texte, la version, l'appareil, les réglages, le moment de la partie et l'état complet (JSON) |
 | 14.5 | « Créer une issue GitHub » ouvre une nouvelle issue préremplie (titre et contexte, sans l'état complet) |
@@ -136,7 +131,7 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 15.2 | Seule la démo est active ; les 20 autres sont grisés avec 🔒 et ne s'ouvrent pas |
 | 15.3 | Toucher la démo ouvre l'écran de paramètres : difficulté (un appui change de niveau de difficulté) et fond de carte (liste déroulante : la carte livrée et les copies de l'éditeur rattachées à ce niveau) |
 | 15.4 | « Commencer ce niveau » lance la partie avec la difficulté et le fond de carte choisis ; l'écran titre rappelle « Niveau : ... · carte : ... » |
-| 15.5 | Éditeur : le champ « Niveau du jeu » rattache une copie à un niveau ; elle apparaît alors dans les fonds de carte de ce niveau |
+| 15.5 | Les cartes de l'éditeur ne sont plus rattachées aux niveaux du jeu (jalon 5 : bouton « Jouer cette carte ») ; seuls les fonds de carte déjà enregistrés restent proposés |
 
 ## 16. Étage 14 : le pot de départ de Sam
 
@@ -214,6 +209,25 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 19.11 | Étage 1 : huit répliques enchaînées entre Manon, Lucie, Hugo et Karim (le plafond qui fuit, six mois sans rire, qui est Djibril, l'évolution des effectifs de 18h) ; les prénoms sont cités |
 | 19.12 | Étage 2 : Brigitte et Mme Lambert en parlent (le CV « disrupteur de verticales ») ; M. Vasseur ne rit pas, il s'agace (« Qui est ce Djibril ? ») ; avec un seul employé, il commente seul |
 | 19.13 | Les bulles de parole longues passent à la ligne au lieu de s'étirer sur l'écran |
+
+## 20. Éditeur de cartes : bibliothèque, taille, étages, zoom
+
+| N° | À vérifier |
+|---|---|
+| 20.1 | L'écran titre propose « Éditeur de cartes » ; l'éditeur s'ouvre plein écran avec le modèle « Démo : le parking » et un bandeau « Modèle livré : toute modification crée votre copie » |
+| 20.2 | Première modification d'un modèle : une copie « Copie de ... » est créée et enregistrée, le modèle reste intact ; le bandeau disparaît |
+| 20.3 | 📚 Cartes : liste « Mes cartes » (ouvrir, ⧉ dupliquer) et « Modèles livrés » (démo, pot de départ 60 x 40, ⧉ Copie) ; les anciens niveaux créés avec l'ancien éditeur y figurent une seule fois |
+| 20.4 | ➕ Nouvelle carte : nom, taille libre de 8 à 100 cases en largeur et en hauteur, 1 à 5 étages, pourtour muré en option, quatre tailles prédéfinies (24 x 14, 40 x 30, 60 x 40, 100 x 100) ; les valeurs hors limites sont ramenées dans la plage |
+| 20.5 | Une carte 100 x 100 à 5 étages reste fluide : défilement, zoom et peinture sans à-coups sur téléphone |
+| 20.6 | Onglets d'étages (RDC, R+1 ...) : un toucher change d'étage ; 🏢 Étages permet de renommer, monter ▲, descendre ▼, dupliquer ⧉ et supprimer 🗑 (jamais le dernier ; 5 au maximum) |
+| 20.7 | ⋯ puis 📐 Taille de la carte : nouvelle largeur et hauteur, ancrage 3 x 3 (le contenu reste collé à un coin ou au centre), pourtour refait en option, prévisualisation du nombre d'objets qui sortiront de la carte ; Annuler revient à la taille précédente |
+| 20.8 | Zoom : boutons + et − (⤢ ajuste la carte à l'écran), molette, pincement à deux doigts ; le pincement ne peint rien ; un doigt peint, l'outil ✋ (ou clic droit, ou barre d'espace) déplace la vue |
+| 20.9 | Palette : crayon, remplir, pipette (reprend le type de la case touchée), sélection, coller, puis 27 types de cases groupés (structure, mobilier, passages, spécial) avec leur couleur |
+| 20.10 | Le nom de la carte se change en haut ; la barre du bas affiche la taille, le nombre d'étages, le zoom et les coordonnées de la case survolée |
+| 20.11 | ⋯ puis 📤 : export JSON (copier ou télécharger), import (coller le texte ou choisir un fichier) qui crée une nouvelle carte ; un JSON invalide est refusé avec un message |
+| 20.12 | ⋯ puis 🗑 Supprimer cette carte : demande une confirmation par un second appui ; impossible sur un modèle livré |
+| 20.13 | Fermer puis rouvrir l'éditeur (ou recharger la page) rouvre la dernière carte avec toutes ses modifications |
+| 20.14 | Raccourcis : Ctrl+Z annuler, Ctrl+Y ou Ctrl+Maj+Z rétablir, + et − zoom, 0 ajuste, Échap ferme le panneau puis l'éditeur |
 
 ## 8. Dialogues
 

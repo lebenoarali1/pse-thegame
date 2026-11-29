@@ -70,5 +70,23 @@ class G:
     async def only_enemies(self, floor, keep):
         await self.ev(f"__G.S.enemies.forEach(e=>{{if(e.f==={floor}&&!{json.dumps(keep)}.includes(e.id)){{e.ko=true;e.hidden=true}}}})")
     async def blind_guards(self): await self.ev("__G.S.enemies.forEach(e=>{e.fov=1;e.range=.3})")
+    async def ed_open(self):
+        """Ouvre l'éditeur de cartes (bibliothèque vierge) et attend le premier rendu"""
+        await self.ev("document.getElementById('bEditor').click()")
+        await self.pg.wait_for_timeout(250)
+    async def ed_pt(self, x, y):
+        """Position écran du centre de la case (x, y) du canvas de l'éditeur"""
+        return await self.ev("(()=>{const r=document.getElementById('edCv').getBoundingClientRect(),v=__G.ED.view;return [r.left+(%s+.5-v.x)*v.z,r.top+(%s+.5-v.y)*v.z]})()" % (x, y))
+    async def ed_click(self, x, y):
+        px, py = await self.ed_pt(x, y)
+        await self.pg.mouse.click(px, py)
+    async def ed_drag(self, a, b):
+        ax, ay = await self.ed_pt(*a); bx, by = await self.ed_pt(*b)
+        await self.pg.mouse.move(ax, ay); await self.pg.mouse.down(); await self.pg.mouse.move(bx, by, steps=4); await self.pg.mouse.up()
+    async def ed_tool(self, t): await self.ev("document.querySelector('#edPal [data-tool=\"%s\"]').click()" % t)
+    async def ed_tile(self, c): await self.ev("document.querySelector('#edPal [data-tile=\"%s\"]').click()" % c)
+    async def ed_cell(self, x, y, f=None):
+        f = 'null' if f is None else f
+        return await self.ev("(()=>{const m=__G.ED.cur,f=%s??__G.ED.floor;return m.floors[f].rows[%s][%s]})()" % (f, y, x))
     async def state(self):
         return json.loads(await self.ev("JSON.stringify({over:__G.S.over,t:+__G.S.t.toFixed(1),team:__G.S.team,chars:__G.S.chars.map(c=>[c.id,c.f,+c.x.toFixed(1),+c.y.toFixed(1),c.disguise,c.busy&&c.busy.k,c.hide,!!c.out]),en:__G.S.enemies.filter(e=>e.type!=='camera').map(e=>[e.id,e.f,+e.x.toFixed(1),+e.y.toFixed(1),e.state,e.ko,e.hidden,+e.det.toFixed(2)])})"))
