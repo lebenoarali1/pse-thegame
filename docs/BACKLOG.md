@@ -1,6 +1,6 @@
 # Backlog
 
-Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalités attendues. La version courante est la 1.44.
+Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalités attendues. La version courante est la 2.0.
 
 ## 1. Bilan : ce qui est en place
 
@@ -38,7 +38,8 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Mobile : portrait et paysage, boutons de 44 px, boutons secondaires regroupés sous le bouton chapeau ⚙
 - Musique d'ambiance adaptative (calme, tension, poursuite), volumes musique et effets
 
-### Fait récemment (1.18 à 1.44)
+### Fait récemment (1.18 à 2.0)
+- Version 2.0 : enchaînement de la démo vers la Démo bis, retour à la démo en fin de carte, bilan dans la page d'analyse
 - Démo bis « La Liste » (1.44) : carte livrée sur trois étages avec mission, trois objectifs, trois bonus, plusieurs routes (Max, Nadia, Kévin, Djibril), générateur scripts/gen-demo-bis.ts, accessible depuis le choix du niveau
 - Missions (1.42 et 1.43) : objets à récupérer, téléchargement de fichier par Nadia, objectifs obligatoires et bonus, briefing et texte de fin, durée, messages minutés, records par carte ; panneau Mission dans l'éditeur avec annulation
 - Qualité (1.41) : lint à zéro avertissement, affichage allégé hors écran sur les cartes jouées, page d'analyse du jeu

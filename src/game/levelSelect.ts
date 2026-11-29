@@ -1,8 +1,7 @@
 /** Fichier : Choix du niveau : liste des niveaux (démo et 20 niveaux à venir), puis écran de paramètres (difficulté, fond de carte) avant de commencer */
 import { $, PARTY } from './utils';
 import { ADMIN_CODE, ADMIN_KEY, shippedMaps } from './mapTemplates';
-import { PLAY_ID, savePlayCopy } from './maps';
-import { tooBig } from './customLevel';
+import { BIS_ID, launchShipped } from './launch';
 import { STAGES, applyLevel, mapsFor, selectStage, selectedLevelId, selectedStageId } from './levels';
 import { curDiff, nextDiff } from './settings';
 
@@ -88,25 +87,10 @@ function enterCoded(id: string, code: string, then?: () => void) {
   show();
   $('codeBox').classList.add('show');
 }
-/** Lance une carte de bureaux livrée : copie de jeu, puis la page se recharge directement sur la carte */
-/** Identifiant de la carte livrée de la Démo bis */
-export const BIS_ID = 'file-scenario-demo-bis';
+/** Lance une carte livrée ; si elle ne peut pas l'être, la raison remplace le titre de l'écran */
 function playShipped(id: string) {
-  const m = shippedMaps(true).find(x => x.id === id);
-  if (!m) return;
-  const big = tooBig(m);
-  if (big) {
-    $('lvT').textContent = big;
-    return;
-  }
-  if (!savePlayCopy(m)) return;
-  try {
-    sessionStorage.setItem('plansocial.custom', PLAY_ID);
-  } catch {
-    return;
-  }
-  location.hash = '#novid';
-  location.reload();
+  const err = launchShipped(id);
+  if (err) $('lvT').textContent = err;
 }
 /** Écran des cartes de bureaux : cinq plans, chacun sans puis avec PNJ */
 function showMaps() {

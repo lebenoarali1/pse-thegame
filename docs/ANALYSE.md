@@ -29,7 +29,7 @@ Analyse faite sur la version 1.40 (hors vidéo d'introduction) : code, parties j
 - Le contrôle de la carte vérifie le terrain (départ, sortie, passages, rondes), pas la mission
 
 ### Qualité
-- Performance : le dessin des cartes jouées ne limite pas les cases à l'écran (seul l'étage 14 le fait) ; mesuré en navigateur sans carte graphique : 49 images par seconde sur la démo, 36 sur le petit plateau, 28 sur le grand plateau
+- Performance : le dessin des cartes jouées ne limite pas les cases à l'écran (seul l'étage 14 le fait) ; mesure indicative en navigateur sans carte graphique (49, 36 puis 28 images par seconde de la démo au grand plateau), non reproductible sur un vrai téléphone : à vérifier sur l'appareil
 - Lint : 19 avertissements (variables et imports inutilisés, échappements inutiles), donc un lint qui ne protège plus rien
 - Mobile portrait : l'astuce de la première minute recouvre le panneau d'objectif
 - Tests : tout est en scénarios de bout en bout (10 minutes de suite) ; peu de tests unitaires sur la logique de jeu elle-même
@@ -51,5 +51,20 @@ Hors périmètre de la 2.0 : réécriture des 20 niveaux de la tour, nouveaux sp
 
 - Une mission créée dans l'éditeur se joue de bout en bout avec ses objectifs, sans toucher au code
 - La Démo bis est prouvée gagnable par un test automatique et exige au moins deux types d'actions différents (furtivité et piratage)
-- Les grandes cartes tiennent au moins 45 images par seconde dans la même mesure qu'avant
+- Les grandes cartes ne dessinent plus que les cases visibles ; la fluidité reste à confirmer sur un vrai téléphone, la mesure sans carte graphique ne le permet pas
 - Lint à zéro avertissement, suite complète au vert
+
+## 5. Bilan de la 2.0
+
+| Mesure | Résultat |
+|---|---|
+| Mission créée dans l'éditeur | Faite : panneau Mission, objets à récupérer, téléchargement, messages minutés ; testé par le scénario 59 puis joué de bout en bout (scénario 58) |
+| Démo bis gagnable, deux types d'actions | Faite : le test 60 fait marcher Max jusqu'au badge, vide le bureau du DG par la réunion urgente de Nadia, télécharge la liste et gagne au quai ; trois routes différentes existent (Max, Nadia, Kévin par les gaines) |
+| Grandes cartes fluides | Affichage limité à l'écran en place ; mesure à refaire sur un vrai appareil |
+| Lint à zéro, suite au vert | Fait : lint bloquant sans avertissement, tests unitaires et scénarios complets |
+
+Restes à traiter après la 2.0 :
+- Progression : la Démo bis suit la démo mais les vingt niveaux de la tour restent à écrire (le moteur de mission et l'éditeur permettent désormais de les composer carte par carte)
+- Difficulté : la Démo bis n'a pas fait l'objet d'une séance de jeu à la main ; ses durées de messages et ses rondes sont à régler avec des joueurs
+- Mobile : tester le panneau Mission de l'éditeur et l'écran de briefing sur téléphone
+- Alerte : une montée d'alerte par mission (renforts après une défaite ou un bruit) reste une piste

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0
+- Le jeu devient une plate-forme de missions : moteur de missions (1.42), éditeur de missions (1.43), scénario « Démo bis : La Liste » (1.44), le tout testé de bout en bout
+- La fin de la démo propose la Démo bis ; la fin d'une carte jouée propose « Retour à la démo » ; un record est conservé par carte
+- Documentation : analyse et bilan de la 2.0, niveaux, architecture, recette (sections 27 à 29), backlog, README
+- Qualité : lint à zéro bloquant, affichage limité à l'écran sur les cartes jouées, boutons d'étage au nom court, suite de 61 scénarios et 171 tests unitaires
+
 ## 1.44
 - Nouveau scénario « Démo bis : La Liste » : carte livrée sur trois étages (accueil, ressources humaines, direction) avec mission, trois objectifs obligatoires (badge de la DRH réservé à Max, liste des départs téléchargée par Nadia, dossier « Plan social »), trois bonus, quinze personnages, caméras, gaines reliant les trois étages et messages minutés
 - Plusieurs routes : Max inaperçu aux deux premiers niveaux, Nadia et « Réunion urgente » qui vide le bureau du DG, Kévin par les gaines, interrupteur et lumière au R+2

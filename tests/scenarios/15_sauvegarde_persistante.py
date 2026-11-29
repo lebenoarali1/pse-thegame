@@ -12,7 +12,7 @@ async def main():
         await g.pg.reload(); await g.pg.wait_for_timeout(400)
         assert await g.pg.is_visible('#bResume'), "bouton Reprendre attendu"
         ver = await g.pg.inner_text('#ver')
-        assert ver.startswith('Version 1.'), ver
+        assert ver.startswith('Version 2.'), ver
         await g.pg.click('#bResume')
         await g.pg.wait_for_timeout(300)
         await g.ev("__G.paused=true")

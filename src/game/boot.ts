@@ -1,4 +1,5 @@
 /** Fichier : Point d'entrée : écran de démarrage, lancement de la vidéo puis de la partie, boucle principale (logique, rendu, vidéo) et accès de test window.__G */
+import { leaveMap } from './launch';
 import { ST } from './store';
 import { VH, VW, render, resize } from './renderLoop';
 import { KEYS, cam, getC, getE, newState, selC } from './state';
@@ -13,7 +14,7 @@ import { fxTick } from './events';
 import { commitMap, openEditor } from './editor';
 import { E as ED } from './editorState';
 import { allLevels, applyLevel, applySelectedLevel } from './levels';
-import { win } from './messages';
+import { fail, win } from './messages';
 import { update } from './logicLoop';
 import { VID, playVid, startGame, vidFrame, vidLoop, skipPart } from './video';
 import { MAP } from './levelData';
@@ -71,14 +72,7 @@ if (CMAP) {
   $('bResume').style.display = 'none';
   $('edUsed').textContent = 'Carte : ' + CMAP.name + ' · ' + CMAP.w + ' × ' + CMAP.h;
   $('bQuit').style.display = '';
-  $('bQuit').onclick = () => {
-    try {
-      sessionStorage.removeItem('plansocial.custom');
-    } catch {
-      /* stockage indisponible */
-    }
-    location.reload();
-  };
+  $('bQuit').onclick = leaveMap;
 }
 for (let f = 0; f < NF; f++) {
   ST.S = ST.S || newState();
@@ -160,6 +154,7 @@ window.__G = {
   openEditor,
   ED,
   win,
+  fail,
   rotateView,
   toWorld,
   skipPart,

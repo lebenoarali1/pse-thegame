@@ -26,6 +26,13 @@ Les docs sont aussi publiées en ligne : https://lebenoarali1.github.io/pse-theg
 - `docs/MCO.md` : maintien en condition opérationnelle, paramétrage, mode opératoire avec Claude.
 - `CHANGELOG.md` : historique des versions.
 
+## Missions, éditeur et Démo bis
+
+- Une carte de l'éditeur peut porter une mission : briefing, objets à récupérer, fichiers à télécharger (Nadia), objectifs bonus, durée, messages minutés, texte de fin
+- La fin de la démo propose la Démo bis, « La Liste » : trois étages, trois objectifs, trois bonus, plusieurs routes
+- Menu Administration (code 1234) : choix du niveau, éditeur de cartes, cartes de bureaux livrées
+- Générateurs : `npx vite-node scripts/gen-demo-bis.ts` et `npx vite-node scripts/gen-maps.ts` (ids au hasard, ne les relancer que pour changer une carte)
+
 ## Debug en jeu
 
 - Bouton 🐞 ou touche D : timers (horloge, caméras, portes, recharges, état de chaque garde).

@@ -9,8 +9,16 @@ import { computeScore, saveRecord, saveScore, scoreText } from './score';
 import { bonusCount } from './missionRun';
 import { missionTitle } from './mission';
 import { hintSeen, markHint } from './persist';
+import { BIS_ID, launchShipped, leaveMap } from './launch';
 import type { Character, Enemy } from './types';
 /* messages */
+/** Bouton d'enchaînement de l'écran de fin : un libellé et une action, ou rien */
+function nextButton(label?: string, go?: () => void) {
+  const b = $('bNext');
+  b.style.display = label ? '' : 'none';
+  b.textContent = label || '';
+  b.onclick = go || null;
+}
 export function toast(t: string, cls = '') {
   const d = document.createElement('div');
   d.className = 't ' + cls;
@@ -92,6 +100,7 @@ export function fail(title: string, text: string) {
   $('eT').textContent = title;
   $('eP').textContent = text;
   $('bRetry').style.display = ST.lastSave ? '' : 'none';
+  nextButton();
   $('end').classList.add('show');
 }
 /** Écran de victoire */
@@ -142,6 +151,7 @@ export function win() {
           : 'Premier score enregistré pour cette carte.'
         : 'Record de la carte : ' + (rec.prev as { total: number }).total + '.');
     $('bRetry').style.display = 'none';
+    nextButton('Retour à la démo', leaveMap);
     $('end').classList.add('show');
     return;
   }
@@ -159,6 +169,7 @@ export function win() {
         : "Quant à l'âge de Kévin, le mystère reste entier.");
   $('eSc').textContent = scoreText(sc, saveScore(sc));
   $('bRetry').style.display = 'none';
+  nextButton('Enchaîner : Démo bis, La Liste', () => launchShipped(BIS_ID));
   $('end').classList.add('show');
 }
 
@@ -177,6 +188,7 @@ export function partyWin() {
   $('eP').textContent =
     'Sam est parti sous les applaudissements, les managers ont rangé leur cravate et la porte de la terrasse est ouverte. Prochaine étape : le dernier étage, la direction générale (à venir).';
   $('bRetry').style.display = 'none';
+  nextButton();
   $('end').classList.add('show');
 }
 

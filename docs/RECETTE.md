@@ -354,6 +354,16 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 28.8 | Les trois bonus se prennent ; la sortie est refusée tant qu'un objectif obligatoire manque ; victoire au quai avec le texte de fin et le bonus au score |
 | 28.9 | Les messages minutés s'affichent (bandeau et bulles de héros) ; le temps suit la difficulté |
 
+## 29. Enchaînement et version 2.0
+
+| N° | À vérifier |
+|---|---|
+| 29.1 | Fin de la démo : le bouton « Enchaîner : Démo bis, La Liste » lance la carte ; après une défaite, il n'apparaît pas |
+| 29.2 | Fin de la Démo bis ou de toute carte jouée : bouton « Retour à la démo » |
+| 29.3 | Record par mission : le meilleur score de chaque carte est conservé séparément, « Premier score » puis « Nouveau record » ou « Record de la carte » |
+| 29.4 | Parcours complet à la main sur téléphone : démo, enchaînement, briefing, trois étages, victoire au quai, retour à la démo |
+| 29.5 | Éditeur sur téléphone : panneau Mission, ajout d'un objet à récupérer, d'un téléchargement et d'un message minuté, puis jeu de la carte |
+
 ## 8. Dialogues
 
 | N° | À vérifier |
