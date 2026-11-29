@@ -1,7 +1,8 @@
 /** Outils de dessin des cartes livrées (scripts/gen-maps.ts) : grille de caractères, pièces, mobilier, objets, PNJ */
 import { blankMap, type MapDef, type MapNpc, type Zone } from '../src/game/maps';
 import { autoPartner, link, makeObject, syncObjects, type PropValue } from '../src/game/mapObjects';
-import { makeNpc } from '../src/game/mapNpcs';
+import { analyzeRoute, makeNpc } from '../src/game/mapNpcs';
+import { checkAll } from '../src/game/mapCheck';
 
 export interface RoomOpts {
   mat?: string;
@@ -102,9 +103,32 @@ export class Builder {
     const o = this.m.objects.find(q => q.type === 'pc' && q.f === this.f && q.x === x && q.y === y);
     if (!o) throw new Error('pas d’ordinateur en ' + this.f + ',' + x + ',' + y);
     o.props = { ...o.props, name };
-    for (const k of ['door', 'notif', 'cafe', 'reu', 'cam', 'print', 'eval', 'copies', 'disco', 'lights'])
+    for (const k of [
+      'door',
+      'notif',
+      'cafe',
+      'reu',
+      'cam',
+      'print',
+      'eval',
+      'copies',
+      'disco',
+      'lights',
+      'dl'
+    ])
       o.props['a_' + k] = actions.includes(k);
     return this;
+  }
+  /** Fichier à télécharger depuis l'ordinateur de la case (x, y) : objectif de mission (l'ordinateur doit déjà proposer « dl ») */
+  download(x: number, y: number, file: string, req: boolean, hint: string) {
+    const o = this.m.objects.find(q => q.type === 'pc' && q.f === this.f && q.x === x && q.y === y);
+    if (!o) throw new Error('pas d’ordinateur en ' + this.f + ',' + x + ',' + y);
+    o.props = { ...o.props, a_dl: true, file, req, hint };
+    return this;
+  }
+  /** Objet à récupérer : nom, icône, obligatoire ou bonus, héros autorisé (vide = tous), indice */
+  item(x: number, y: number, name: string, icon: string, req: boolean, who: string, hint: string) {
+    return this.obj('item', x, y, { name, icon, req, who, hint });
   }
   /** Relie les escaliers deux à deux (le plus proche d'un autre étage) */
   linkStairs() {
@@ -162,4 +186,75 @@ export function addNpc(b: Builder, o: NpcOpts): MapNpc {
   if (o.tech) n.tech = true;
   b.m.npcs.push(n);
   return n;
+}
+/** Un PNJ ou une caméra voit-il un départ depuis son poste ou un point de sa ronde ? (portée et ligne de vue, sans compter le cône) */
+export function seesStart(m: MapDef): string[] {
+  const blocks = new Set('# cr1234 GMwaFu'.split('').filter(c => '# cr1234'.includes(c)));
+  const clear = (f: number, x0: number, y0: number, x1: number, y1: number) => {
+    const d = Math.hypot(x1 - x0, y1 - y0),
+      n = Math.ceil(d / 0.25);
+    for (let i = 1; i < n; i++) {
+      const x = x0 + ((x1 - x0) * i) / n,
+        y = y0 + ((y1 - y0) * i) / n;
+      if (blocks.has(m.floors[f].rows[Math.floor(y)]?.[Math.floor(x)] ?? ' ')) return false;
+    }
+    return true;
+  };
+  const out: string[] = [];
+  const spawns = m.objects.filter(o => o.type === 'spawn');
+  const watchers: { name: string; f: number; pts: [number, number][]; range: number }[] = m.npcs.map(n => ({
+    name: n.name,
+    f: n.f,
+    pts: [[n.x, n.y] as [number, number], ...n.route.map(p => [p.x, p.y] as [number, number])],
+    range: n.range
+  }));
+  for (const c of m.objects.filter(o => o.type === 'camera'))
+    watchers.push({
+      name: 'caméra ' + c.x + ',' + c.y,
+      f: c.f,
+      pts: [[c.x + 0.5, c.y + 0.5]],
+      range: Number(c.props?.range) || 8
+    });
+  for (const w of watchers)
+    for (const sp of spawns)
+      if (sp.f === w.f)
+        for (const [x, y] of w.pts)
+          if (
+            Math.hypot(x - sp.x - 0.5, y - sp.y - 0.5) <= w.range + 1 &&
+            clear(w.f, x, y, sp.x + 0.5, sp.y + 0.5)
+          ) {
+            out.push(
+              w.name +
+                ' voit le départ ' +
+                sp.x +
+                ',' +
+                sp.y +
+                ' depuis ' +
+                Math.round(x) +
+                ',' +
+                Math.round(y)
+            );
+            break;
+          }
+  return out;
+}
+export function report(m: MapDef) {
+  const r = checkAll(m);
+  const bad = m.npcs.flatMap(n => {
+    const a = analyzeRoute(m, n);
+    return a.bad.length || a.badStart
+      ? [n.name + ' : ' + a.bad.join(',') + (a.badStart ? ' départ' : '')]
+      : [];
+  });
+  const sees = seesStart(m);
+  if (sees.length) console.log('  ATTENTION', m.name, sees.join(' ; '));
+  console.log(
+    m.name,
+    m.id,
+    r.issues
+      .map(i => (i.level === 'error' ? 'ERREUR ' : 'avert. ') + i.text + ' ' + i.at?.join(','))
+      .join(' | ') || 'ok',
+    bad.join(' ; ')
+  );
+  return r;
 }

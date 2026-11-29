@@ -89,6 +89,8 @@ function enterCoded(id: string, code: string, then?: () => void) {
   $('codeBox').classList.add('show');
 }
 /** Lance une carte de bureaux livrée : copie de jeu, puis la page se recharge directement sur la carte */
+/** Identifiant de la carte livrée de la Démo bis */
+export const BIS_ID = 'file-scenario-demo-bis';
 function playShipped(id: string) {
   const m = shippedMaps(true).find(x => x.id === id);
   if (!m) return;
@@ -136,7 +138,13 @@ function showList() {
     b.title = s.playable ? s.name : 'Bientôt disponible';
     b.dataset.stage = s.id;
     b.onclick = () =>
-      s.id === 'cartes' ? showMaps() : s.code ? enterCoded(s.id, s.code) : showSettings(s.id);
+      s.id === 'cartes'
+        ? showMaps()
+        : s.id === 'bis'
+          ? playShipped(BIS_ID)
+          : s.code
+            ? enterCoded(s.id, s.code)
+            : showSettings(s.id);
     $('lvList').appendChild(b);
   }
 }

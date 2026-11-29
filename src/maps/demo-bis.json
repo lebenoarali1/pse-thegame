@@ -1,0 +1,1188 @@
+{
+ "v": 2,
+ "id": "scenario-demo-bis",
+ "name": "Démo bis : La Liste",
+ "w": 40,
+ "h": 26,
+ "floors": [
+  {
+   "name": "RDC · Accueil",
+   "rows": [
+    "                                        ",
+    " ###################################### ",
+    " #.mm.......w.#p.........p#.aaa.......# ",
+    " #............#..Td...dd..#.aaa.....XX# ",
+    " #............#...........#...........# ",
+    " #...oo..oo...g...........#...........# ",
+    " #............#..dd...dd..#......aaa..# ",
+    " #...oo..oo...#...........#......aaa..# ",
+    " #p..........p#.........aa#...........# ",
+    " ######g###########g###########1####### ",
+    " #....................................# ",
+    " #..................U.................# ",
+    " #....................................# ",
+    " #....................................# ",
+    " ######1###########g###########g####### ",
+    " #p..........p#...........#p.........p# ",
+    " #.FFF........#.........aa#...........# ",
+    " #.....BBBBBT.#...........#..oo.......# ",
+    " #............#.........T.#...........# ",
+    " #............#...........#...........# ",
+    " #............#...........#.......oo..# ",
+    " #............#...........#...........# ",
+    " #............#.rrrrr...V.#.FF........# ",
+    " #p...........#...........#..........p# ",
+    " ###################################### ",
+    "                                        "
+   ],
+   "zones": [
+    [
+     2,
+     2,
+     13,
+     8,
+     "lino"
+    ],
+    [
+     15,
+     2,
+     25,
+     8,
+     "carpet"
+    ],
+    [
+     27,
+     2,
+     37,
+     8,
+     "concrete"
+    ],
+    [
+     2,
+     10,
+     37,
+     13,
+     "marble"
+    ],
+    [
+     2,
+     15,
+     13,
+     23,
+     "marble"
+    ],
+    [
+     15,
+     15,
+     25,
+     23,
+     "concrete"
+    ],
+    [
+     27,
+     15,
+     37,
+     23,
+     "deck"
+    ]
+   ]
+  },
+  {
+   "name": "R+1 · Ressources humaines",
+   "rows": [
+    "                                        ",
+    " ###################################### ",
+    " #p..........p#aa........p#p.........p# ",
+    " #.Td..dd..dd.#...Tddd....#...........# ",
+    " #............#...........#..uMMMMMu..# ",
+    " #............#...........#...MMMMM...# ",
+    " #.dd..dd..dd.#...........#...........# ",
+    " #............#........FF.#...........# ",
+    " #...........p#...........#...........# ",
+    " ######g###########1###########g####### ",
+    " #....................................# ",
+    " #..................N.U...............# ",
+    " #....................................# ",
+    " #....................................# ",
+    " ######g###########4###########g####### ",
+    " #.mm.......w.#...........#..........p# ",
+    " #............#.rrr.rrrr..#.xxxxx.aaa.# ",
+    " #............#...........#...........# ",
+    " #............#.........T.#...........# ",
+    " #..oo....oo..#...........#...........# ",
+    " #............#.rrr.rrrr..#........dd.# ",
+    " #............#...........#...........# ",
+    " #.FFF........#.V.......V.#...........# ",
+    " #p..........p#...........#paa........# ",
+    " ###################################### ",
+    "                                        "
+   ],
+   "zones": [
+    [
+     2,
+     2,
+     13,
+     8,
+     "carpet_green"
+    ],
+    [
+     15,
+     2,
+     25,
+     8,
+     "carpet_teal"
+    ],
+    [
+     27,
+     2,
+     37,
+     8,
+     "carpet_purple"
+    ],
+    [
+     2,
+     10,
+     37,
+     13,
+     "carpet_grey"
+    ],
+    [
+     2,
+     15,
+     13,
+     23,
+     "lino"
+    ],
+    [
+     15,
+     15,
+     25,
+     23,
+     "server"
+    ],
+    [
+     27,
+     15,
+     37,
+     23,
+     "tile"
+    ]
+   ]
+  },
+  {
+   "name": "R+2 · Direction",
+   "rows": [
+    "                                        ",
+    " ###################################### ",
+    " #aa........aa#.........aa#p.........p# ",
+    " #...ddTdd....#.V.dddd....#...........# ",
+    " #............#...........#..uMMMMMu..# ",
+    " #............#...........#...MMMMM...# ",
+    " #............#...........#...........# ",
+    " #............#........FF.#...........# ",
+    " #p..........p#p.........p#...........# ",
+    " ######g###########3###########g####### ",
+    " #....................................# ",
+    " #....................N...............# ",
+    " #....................................# ",
+    " #....................................# ",
+    " ######g###########g###########g####### ",
+    " #............#...........#p.........p# ",
+    " #............#.......BBBB#...........# ",
+    " #............#.FFF.......#..oo.......# ",
+    " #..dd..dd....#...........#...........# ",
+    " #............#...........#...........# ",
+    " #............#...........#.......oo..# ",
+    " #..dd..dd....#.....u.u...#...........# ",
+    " #............#...........#...........# ",
+    " #p...........#...........#..........p# ",
+    " ###################################### ",
+    "                                        "
+   ],
+   "zones": [
+    [
+     2,
+     2,
+     13,
+     8,
+     "carpet_orange"
+    ],
+    [
+     15,
+     2,
+     25,
+     8,
+     "wood"
+    ],
+    [
+     27,
+     2,
+     37,
+     8,
+     "carpet_purple"
+    ],
+    [
+     2,
+     10,
+     37,
+     13,
+     "marble"
+    ],
+    [
+     2,
+     15,
+     13,
+     23,
+     "carpet_grey"
+    ],
+    [
+     15,
+     15,
+     25,
+     23,
+     "wood"
+    ],
+    [
+     27,
+     15,
+     37,
+     23,
+     "deck"
+    ]
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "id": "orvja6",
+   "type": "poi",
+   "f": 0,
+   "x": 8,
+   "y": 3,
+   "props": {
+    "kind": "cafe",
+    "name": "Cafétéria"
+   }
+  },
+  {
+   "id": "odrzc9",
+   "type": "item",
+   "f": 0,
+   "x": 12,
+   "y": 7,
+   "props": {
+    "name": "Clé USB du stagiaire",
+    "icon": "💾",
+    "req": false,
+    "who": "",
+    "hint": "Oubliée à la cafétéria, avec tout le réseau dessus"
+   }
+  },
+  {
+   "id": "ou5fho",
+   "type": "spawn",
+   "f": 0,
+   "x": 3,
+   "y": 21,
+   "props": {
+    "name": "Départ",
+    "hero": "kevin"
+   }
+  },
+  {
+   "id": "odxw0s",
+   "type": "spawn",
+   "f": 0,
+   "x": 4,
+   "y": 21,
+   "props": {
+    "name": "Départ",
+    "hero": "nadege"
+   }
+  },
+  {
+   "id": "o017ii",
+   "type": "spawn",
+   "f": 0,
+   "x": 3,
+   "y": 22,
+   "props": {
+    "name": "Départ",
+    "hero": "marc"
+   }
+  },
+  {
+   "id": "otv0cw",
+   "type": "spawn",
+   "f": 0,
+   "x": 4,
+   "y": 22,
+   "props": {
+    "name": "Départ",
+    "hero": "jordan"
+   }
+  },
+  {
+   "id": "o1iip9",
+   "type": "switch",
+   "f": 0,
+   "x": 15,
+   "y": 16,
+   "props": {
+    "x0": -1,
+    "y0": -1,
+    "x1": -1,
+    "y1": -1
+   }
+  },
+  {
+   "id": "osrzfq",
+   "type": "poi",
+   "f": 0,
+   "x": 35,
+   "y": 17,
+   "props": {
+    "kind": "smoke",
+    "name": "Terrasse fumeurs"
+   }
+  },
+  {
+   "id": "ocgear",
+   "type": "pc",
+   "f": 0,
+   "x": 17,
+   "y": 3,
+   "props": {
+    "name": "compta",
+    "a_door": true,
+    "a_notif": true,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": false,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": false,
+    "a_dl": false,
+    "file": "Fichier confidentiel",
+    "req": true,
+    "hint": ""
+   }
+  },
+  {
+   "id": "ovq82p",
+   "type": "exit",
+   "f": 0,
+   "x": 36,
+   "y": 3,
+   "props": {}
+  },
+  {
+   "id": "o0vse7",
+   "type": "exit",
+   "f": 0,
+   "x": 37,
+   "y": 3,
+   "props": {}
+  },
+  {
+   "id": "ozj3gw",
+   "type": "stairs",
+   "f": 0,
+   "x": 20,
+   "y": 11,
+   "props": {
+    "to": "oq2tla"
+   }
+  },
+  {
+   "id": "od5hk8",
+   "type": "pc",
+   "f": 0,
+   "x": 12,
+   "y": 17,
+   "props": {
+    "name": "accueil",
+    "a_door": true,
+    "a_notif": true,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": true,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": true,
+    "a_dl": false,
+    "file": "Fichier confidentiel",
+    "req": true,
+    "hint": ""
+   }
+  },
+  {
+   "id": "o98vcj",
+   "type": "pc",
+   "f": 0,
+   "x": 24,
+   "y": 18,
+   "props": {
+    "name": "technique",
+    "a_door": true,
+    "a_notif": false,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": true,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": true,
+    "a_dl": false,
+    "file": "Fichier confidentiel",
+    "req": true,
+    "hint": ""
+   }
+  },
+  {
+   "id": "oc98cf",
+   "type": "vent",
+   "f": 0,
+   "x": 24,
+   "y": 22,
+   "props": {
+    "to": "oaaueg"
+   }
+  },
+  {
+   "id": "ohve9y",
+   "type": "camera",
+   "f": 0,
+   "x": 2,
+   "y": 10,
+   "props": {
+    "angle": 0,
+    "sweep": 35,
+    "period": 10,
+    "fov": 60,
+    "range": 10
+   }
+  },
+  {
+   "id": "oo6rwj",
+   "type": "item",
+   "f": 1,
+   "x": 22,
+   "y": 3,
+   "props": {
+    "name": "Badge de Corinne",
+    "icon": "🪪",
+    "req": true,
+    "who": "jordan",
+    "hint": "Sur le bureau de la DRH : Max passe inaperçu à cet étage"
+   }
+  },
+  {
+   "id": "o3w6oo",
+   "type": "poi",
+   "f": 1,
+   "x": 32,
+   "y": 7,
+   "props": {
+    "kind": "meeting",
+    "name": "Salle du conseil"
+   }
+  },
+  {
+   "id": "oz9jak",
+   "type": "poi",
+   "f": 1,
+   "x": 7,
+   "y": 18,
+   "props": {
+    "kind": "cafe",
+    "name": "Coin café"
+   }
+  },
+  {
+   "id": "oifbl2",
+   "type": "pc",
+   "f": 1,
+   "x": 3,
+   "y": 3,
+   "props": {
+    "name": "open space RH",
+    "a_door": true,
+    "a_notif": true,
+    "a_cafe": true,
+    "a_reu": false,
+    "a_cam": false,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": false,
+    "a_dl": false,
+    "file": "Fichier confidentiel",
+    "req": true,
+    "hint": ""
+   }
+  },
+  {
+   "id": "o8dqbi",
+   "type": "pc",
+   "f": 1,
+   "x": 18,
+   "y": 3,
+   "props": {
+    "name": "DRH",
+    "a_door": true,
+    "a_notif": false,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": false,
+    "a_print": false,
+    "a_eval": true,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": false,
+    "a_dl": false,
+    "file": "Fichier confidentiel",
+    "req": true,
+    "hint": ""
+   }
+  },
+  {
+   "id": "oq2tla",
+   "type": "stairs",
+   "f": 1,
+   "x": 20,
+   "y": 11,
+   "props": {
+    "to": "ozj3gw"
+   }
+  },
+  {
+   "id": "ouigh4",
+   "type": "stairs",
+   "f": 1,
+   "x": 22,
+   "y": 11,
+   "props": {
+    "to": "odvxcu"
+   }
+  },
+  {
+   "id": "oevl7w",
+   "type": "pc",
+   "f": 1,
+   "x": 24,
+   "y": 18,
+   "props": {
+    "name": "serveur RH",
+    "a_door": true,
+    "a_notif": false,
+    "a_cafe": false,
+    "a_reu": false,
+    "a_cam": true,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": false,
+    "a_dl": true,
+    "file": "liste_des_departs.xlsx",
+    "req": true,
+    "hint": "Salle serveur RH, derrière le digicode"
+   }
+  },
+  {
+   "id": "otrqkv",
+   "type": "vent",
+   "f": 1,
+   "x": 16,
+   "y": 22,
+   "props": {
+    "to": "owdqu4"
+   }
+  },
+  {
+   "id": "oaaueg",
+   "type": "vent",
+   "f": 1,
+   "x": 24,
+   "y": 22,
+   "props": {
+    "to": "oc98cf"
+   }
+  },
+  {
+   "id": "oz2ted",
+   "type": "camera",
+   "f": 1,
+   "x": 25,
+   "y": 15,
+   "props": {
+    "angle": 135,
+    "sweep": 30,
+    "period": 10,
+    "fov": 60,
+    "range": 9
+   }
+  },
+  {
+   "id": "ocbnta",
+   "type": "poi",
+   "f": 1,
+   "x": 30,
+   "y": 18,
+   "props": {
+    "kind": "print",
+    "name": "Imprimante"
+   }
+  },
+  {
+   "id": "ocdz4h",
+   "type": "switch",
+   "f": 1,
+   "x": 21,
+   "y": 10,
+   "props": {
+    "x0": -1,
+    "y0": -1,
+    "x1": -1,
+    "y1": -1
+   }
+  },
+  {
+   "id": "oo1zcy",
+   "type": "camera",
+   "f": 1,
+   "x": 17,
+   "y": 10,
+   "props": {
+    "angle": 0,
+    "sweep": 35,
+    "period": 10,
+    "fov": 60,
+    "range": 9
+   }
+  },
+  {
+   "id": "o7qla6",
+   "type": "item",
+   "f": 2,
+   "x": 23,
+   "y": 4,
+   "props": {
+    "name": "Plan social",
+    "icon": "📁",
+    "req": true,
+    "who": "",
+    "hint": "Dans le bureau du DG, porte fermée"
+   }
+  },
+  {
+   "id": "op0681",
+   "type": "poi",
+   "f": 2,
+   "x": 32,
+   "y": 7,
+   "props": {
+    "kind": "meeting",
+    "name": "Comité de direction"
+   }
+  },
+  {
+   "id": "o4ghzi",
+   "type": "poi",
+   "f": 2,
+   "x": 35,
+   "y": 17,
+   "props": {
+    "kind": "smoke",
+    "name": "Terrasse de la direction"
+   }
+  },
+  {
+   "id": "odkean",
+   "type": "item",
+   "f": 2,
+   "x": 36,
+   "y": 22,
+   "props": {
+    "name": "Note de frais du DG",
+    "icon": "📄",
+    "req": false,
+    "who": "",
+    "hint": "Sur la terrasse : un déjeuner à trois étoiles"
+   }
+  },
+  {
+   "id": "okt03f",
+   "type": "switch",
+   "f": 2,
+   "x": 21,
+   "y": 10,
+   "props": {
+    "x0": -1,
+    "y0": -1,
+    "x1": -1,
+    "y1": -1
+   }
+  },
+  {
+   "id": "oxbj9m",
+   "type": "pc",
+   "f": 2,
+   "x": 7,
+   "y": 3,
+   "props": {
+    "name": "secrétariat",
+    "a_door": true,
+    "a_notif": false,
+    "a_cafe": false,
+    "a_reu": true,
+    "a_cam": true,
+    "a_print": false,
+    "a_eval": false,
+    "a_copies": false,
+    "a_disco": false,
+    "a_lights": true,
+    "a_dl": true,
+    "file": "primes_direction.xlsx",
+    "req": false,
+    "hint": "Le secrétariat de direction"
+   }
+  },
+  {
+   "id": "owdqu4",
+   "type": "vent",
+   "f": 2,
+   "x": 16,
+   "y": 3,
+   "props": {
+    "to": "otrqkv"
+   }
+  },
+  {
+   "id": "odvxcu",
+   "type": "stairs",
+   "f": 2,
+   "x": 22,
+   "y": 11,
+   "props": {
+    "to": "ouigh4"
+   }
+  },
+  {
+   "id": "ogfhmd",
+   "type": "camera",
+   "f": 2,
+   "x": 2,
+   "y": 10,
+   "props": {
+    "angle": 0,
+    "sweep": 35,
+    "period": 10,
+    "fov": 60,
+    "range": 10
+   }
+  }
+ ],
+ "npcs": [
+  {
+   "id": "nmw4pe",
+   "name": "Roger",
+   "kind": "vigile",
+   "f": 0,
+   "x": 3.5,
+   "y": 12.5,
+   "fov": 84,
+   "range": 8,
+   "speed": 1,
+   "route": [
+    {
+     "x": 3.5,
+     "y": 12.5,
+     "wait": 1
+    },
+    {
+     "x": 36.5,
+     "y": 12.5,
+     "wait": 1
+    },
+    {
+     "x": 36.5,
+     "y": 13.5,
+     "wait": 1
+    },
+    {
+     "x": 3.5,
+     "y": 13.5,
+     "wait": 1
+    }
+   ],
+   "loop": true,
+   "face": 0
+  },
+  {
+   "id": "ni5mia",
+   "name": "Gilbert",
+   "kind": "vigile",
+   "f": 0,
+   "x": 29.5,
+   "y": 5.5,
+   "fov": 84,
+   "range": 8,
+   "speed": 1,
+   "route": [
+    {
+     "x": 29.5,
+     "y": 5.5,
+     "wait": 2
+    },
+    {
+     "x": 35.5,
+     "y": 5.5,
+     "wait": 2
+    }
+   ],
+   "loop": true,
+   "face": 0,
+   "back": true
+  },
+  {
+   "id": "nujp89",
+   "name": "Patrick",
+   "kind": "employe",
+   "f": 0,
+   "x": 21.5,
+   "y": 5.5,
+   "fov": 70,
+   "range": 5,
+   "speed": 1,
+   "route": [],
+   "loop": true,
+   "face": 90,
+   "sweep": 30,
+   "period": 8
+  },
+  {
+   "id": "njnmdb",
+   "name": "Sophie",
+   "kind": "employe",
+   "f": 0,
+   "x": 31.5,
+   "y": 20.5,
+   "fov": 70,
+   "range": 5,
+   "speed": 1,
+   "route": [],
+   "loop": true,
+   "face": 0,
+   "sweep": 30,
+   "period": 8,
+   "smoke": true
+  },
+  {
+   "id": "ngmnsw",
+   "name": "Brigitte",
+   "kind": "employe",
+   "f": 0,
+   "x": 8.5,
+   "y": 4.5,
+   "fov": 70,
+   "range": 5,
+   "speed": 1,
+   "route": [],
+   "loop": true,
+   "face": 90,
+   "sweep": 25,
+   "period": 8,
+   "cafe": true
+  },
+  {
+   "id": "n2nkda",
+   "name": "Michel",
+   "kind": "vigile",
+   "f": 1,
+   "x": 3.5,
+   "y": 12.5,
+   "fov": 84,
+   "range": 8,
+   "speed": 1,
+   "route": [
+    {
+     "x": 3.5,
+     "y": 12.5,
+     "wait": 1
+    },
+    {
+     "x": 36.5,
+     "y": 12.5,
+     "wait": 1
+    },
+    {
+     "x": 36.5,
+     "y": 13.5,
+     "wait": 1
+    },
+    {
+     "x": 3.5,
+     "y": 13.5,
+     "wait": 1
+    }
+   ],
+   "loop": true,
+   "face": 0
+  },
+  {
+   "id": "nu5znk",
+   "name": "Corinne",
+   "kind": "drh",
+   "f": 1,
+   "x": 17.5,
+   "y": 6.5,
+   "fov": 72,
+   "range": 8,
+   "speed": 1.1,
+   "route": [
+    {
+     "x": 17.5,
+     "y": 6.5,
+     "wait": 4
+    },
+    {
+     "x": 23.5,
+     "y": 6.5,
+     "wait": 4
+    }
+   ],
+   "loop": true,
+   "face": 0,
+   "back": true
+  },
+  {
+   "id": "n0uq99",
+   "name": "Isabelle",
+   "kind": "employe",
+   "f": 1,
+   "x": 9.5,
+   "y": 4.5,
+   "fov": 70,
+   "range": 5,
+   "speed": 1,
+   "route": [],
+   "loop": true,
+   "face": 90,
+   "sweep": 30,
+   "period": 8
+  },
+  {
+   "id": "nji4ys",
+   "name": "Thierry",
+   "kind": "employe",
+   "f": 1,
+   "x": 6.5,
+   "y": 17.5,
+   "fov": 70,
+   "range": 5,
+   "speed": 1,
+   "route": [
+    {
+     "x": 6.5,
+     "y": 17.5,
+     "wait": 3
+    },
+    {
+     "x": 10.5,
+     "y": 17.5,
+     "wait": 3
+    }
+   ],
+   "loop": true,
+   "face": 0,
+   "back": true,
+   "cafe": true
+  },
+  {
+   "id": "npexzf",
+   "name": "Karim",
+   "kind": "employe",
+   "f": 1,
+   "x": 31.5,
+   "y": 20.5,
+   "fov": 70,
+   "range": 5,
+   "speed": 1,
+   "route": [],
+   "loop": true,
+   "face": 270,
+   "sweep": 30,
+   "period": 8,
+   "calm": true
+  },
+  {
+   "id": "n0niz1",
+   "name": "Hubert",
+   "kind": "vigile",
+   "f": 2,
+   "x": 3.5,
+   "y": 12.5,
+   "fov": 84,
+   "range": 8,
+   "speed": 1,
+   "route": [
+    {
+     "x": 3.5,
+     "y": 12.5,
+     "wait": 1
+    },
+    {
+     "x": 36.5,
+     "y": 12.5,
+     "wait": 1
+    },
+    {
+     "x": 36.5,
+     "y": 13.5,
+     "wait": 1
+    },
+    {
+     "x": 3.5,
+     "y": 13.5,
+     "wait": 1
+    }
+   ],
+   "loop": true,
+   "face": 0
+  },
+  {
+   "id": "nzmxty",
+   "name": "Nadine",
+   "kind": "assistante",
+   "f": 2,
+   "x": 4.5,
+   "y": 5.5,
+   "fov": 90,
+   "range": 7,
+   "speed": 1,
+   "route": [
+    {
+     "x": 4.5,
+     "y": 5.5,
+     "wait": 3
+    },
+    {
+     "x": 11.5,
+     "y": 5.5,
+     "wait": 3
+    }
+   ],
+   "loop": true,
+   "face": 0,
+   "back": true,
+   "tech": true
+  },
+  {
+   "id": "npt1sa",
+   "name": "Le DG",
+   "kind": "dg",
+   "f": 2,
+   "x": 20.5,
+   "y": 5.5,
+   "fov": 100,
+   "range": 7,
+   "speed": 1.2,
+   "route": [],
+   "loop": true,
+   "face": 90,
+   "sweep": 30,
+   "period": 8,
+   "tech": true
+  },
+  {
+   "id": "nht0jf",
+   "name": "Vasseur",
+   "kind": "manager",
+   "f": 2,
+   "x": 29.5,
+   "y": 7.5,
+   "fov": 80,
+   "range": 8,
+   "speed": 1.2,
+   "route": [
+    {
+     "x": 29.5,
+     "y": 7.5,
+     "wait": 3
+    },
+    {
+     "x": 35.5,
+     "y": 7.5,
+     "wait": 3
+    }
+   ],
+   "loop": true,
+   "face": 0,
+   "back": true
+  },
+  {
+   "id": "nxi090",
+   "name": "Hélène",
+   "kind": "employe",
+   "f": 2,
+   "x": 6.5,
+   "y": 20.5,
+   "fov": 70,
+   "range": 5,
+   "speed": 1,
+   "route": [],
+   "loop": true,
+   "face": 0,
+   "sweep": 30,
+   "period": 8,
+   "calm": true
+  }
+ ],
+ "updated": 0,
+ "mission": {
+  "title": "La Liste",
+  "briefing": "À 18h00, le DG envoie la liste des départs à toute l’entreprise. Vous avez douze minutes pour l’en empêcher.\n\nTrois choses à récupérer : le badge de Corinne, la DRH, le fichier « liste_des_departs.xlsx » sur le serveur RH, et le dossier « Plan social » dans le bureau du DG. Puis tout le monde sort par le quai de livraison.\n\nMax passe inaperçu aux deux premiers niveaux, Nadia ouvre les portes et pirate les ordinateurs, Kévin se faufile par les gaines, Djibril baratine et se déguise. À vous de choisir la route.\n\nTrois bonus pour les ambitieux : la clé USB du stagiaire, les primes de la direction et la note de frais du DG.",
+  "outro": "La liste n’est jamais partie. À 18h01, le DG découvre un serveur vide, une DRH sans badge et un dossier évaporé. Lundi, le plan social s’appellera « réorganisation volontaire ».",
+  "limit": 720,
+  "msgs": [
+   {
+    "t": 4,
+    "who": "",
+    "text": "Le badge, la liste, le dossier, puis le quai de livraison"
+   },
+   {
+    "t": 60,
+    "who": "nadege",
+    "text": "Le serveur RH est derrière un digicode. Je peux aussi couper les caméras"
+   },
+   {
+    "t": 180,
+    "who": "jordan",
+    "text": "Au premier, personne ne me voit. Je m’occupe du badge"
+   },
+   {
+    "t": 300,
+    "who": "kevin",
+    "text": "Il y a des gaines du local technique jusqu’au bureau du DG"
+   },
+   {
+    "t": 420,
+    "who": "",
+    "text": "Plus que cinq minutes avant l’envoi de la liste"
+   },
+   {
+    "t": 600,
+    "who": "marc",
+    "text": "Deux minutes. On ne traîne pas"
+   }
+  ]
+ }
+}

@@ -2,9 +2,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { mapToJson, type MapDef } from '../src/game/maps';
 import { syncObjects } from '../src/game/mapObjects';
-import { analyzeRoute } from '../src/game/mapNpcs';
-import { checkAll } from '../src/game/mapCheck';
-import { Builder, addNpc } from './maps-lib';
+import { Builder, addNpc, report } from './maps-lib';
 
 type Plan = { slug: string; title: string; build: (npc: boolean) => Builder };
 const plans: Plan[] = [];
@@ -892,77 +890,6 @@ function finish(b: Builder): MapDef {
   syncObjects(m);
   m.updated = 0;
   return m;
-}
-/** Un PNJ ou une caméra voit-il un départ depuis son poste ou un point de sa ronde ? (portée et ligne de vue, sans compter le cône) */
-function seesStart(m: MapDef): string[] {
-  const blocks = new Set('# cr1234 GMwaFu'.split('').filter(c => '# cr1234'.includes(c)));
-  const clear = (f: number, x0: number, y0: number, x1: number, y1: number) => {
-    const d = Math.hypot(x1 - x0, y1 - y0),
-      n = Math.ceil(d / 0.25);
-    for (let i = 1; i < n; i++) {
-      const x = x0 + ((x1 - x0) * i) / n,
-        y = y0 + ((y1 - y0) * i) / n;
-      if (blocks.has(m.floors[f].rows[Math.floor(y)]?.[Math.floor(x)] ?? ' ')) return false;
-    }
-    return true;
-  };
-  const out: string[] = [];
-  const spawns = m.objects.filter(o => o.type === 'spawn');
-  const watchers: { name: string; f: number; pts: [number, number][]; range: number }[] = m.npcs.map(n => ({
-    name: n.name,
-    f: n.f,
-    pts: [[n.x, n.y] as [number, number], ...n.route.map(p => [p.x, p.y] as [number, number])],
-    range: n.range
-  }));
-  for (const c of m.objects.filter(o => o.type === 'camera'))
-    watchers.push({
-      name: 'caméra ' + c.x + ',' + c.y,
-      f: c.f,
-      pts: [[c.x + 0.5, c.y + 0.5]],
-      range: Number(c.props?.range) || 8
-    });
-  for (const w of watchers)
-    for (const sp of spawns)
-      if (sp.f === w.f)
-        for (const [x, y] of w.pts)
-          if (
-            Math.hypot(x - sp.x - 0.5, y - sp.y - 0.5) <= w.range + 1 &&
-            clear(w.f, x, y, sp.x + 0.5, sp.y + 0.5)
-          ) {
-            out.push(
-              w.name +
-                ' voit le départ ' +
-                sp.x +
-                ',' +
-                sp.y +
-                ' depuis ' +
-                Math.round(x) +
-                ',' +
-                Math.round(y)
-            );
-            break;
-          }
-  return out;
-}
-function report(m: MapDef) {
-  const r = checkAll(m);
-  const bad = m.npcs.flatMap(n => {
-    const a = analyzeRoute(m, n);
-    return a.bad.length || a.badStart
-      ? [n.name + ' : ' + a.bad.join(',') + (a.badStart ? ' départ' : '')]
-      : [];
-  });
-  const sees = seesStart(m);
-  if (sees.length) console.log('  ATTENTION', m.name, sees.join(' ; '));
-  console.log(
-    m.name,
-    m.id,
-    r.issues
-      .map(i => (i.level === 'error' ? 'ERREUR ' : 'avert. ') + i.text + ' ' + i.at?.join(','))
-      .join(' | ') || 'ok',
-    bad.join(' ; ')
-  );
-  return r;
 }
 const only = process.argv[2];
 mkdirSync('src/maps', { recursive: true });

@@ -17,6 +17,7 @@ Le jeu est écrit en TypeScript, en vrais modules ES (`src/game/*.ts`), construi
 | mapTemplates | modèles livrés (démo, pot de départ, fichiers src/maps/*.json) |
 | mapCheck | contrôle d'une carte : départs, sortie, atteignabilité sur tous les étages (escaliers et gaines reliés), objets inaccessibles, remarques sur les PNJ, chemin du départ à la sortie |
 | mission, missionRun | missions : `mission.ts` (pur) définit `Mission`, les objectifs déduits des objets (`goalsOf`), les limites ; `missionRun.ts` les joue (ramassage, porteur pris, téléchargement, messages minutés, refus de la sortie, lignes d'objectif) |
+| scripts/gen-demo-bis.ts, scripts/maps-lib.ts | génération de la carte livrée « Démo bis » (objets à récupérer, téléchargements, mission) et outils communs de dessin et de contrôle des cartes livrées |
 | customLevel | niveau jouable d'une carte de l'éditeur : départs des héros, PNJ au format du moteur (ronde dépliée), caméras, escaliers et gaines, lieux, actions des ordinateurs, sorties, limite de taille (`tooBig`) ; lu par levelData quand `plansocial.custom` est posé |
 | scripts/maps-lib.ts, scripts/gen-maps.ts | générateur des dix cartes livrées (`npx vite-node scripts/gen-maps.ts`) : outils de dessin, objets, PNJ et contrôles (jouable, rondes, départs hors de vue) ; écrit `src/maps/*.json` |
 | mapHistory | historique des versions d'une carte dans le navigateur (huit au plus, automatiques espacées de 10 minutes) |

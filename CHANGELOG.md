@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.44
+- Nouveau scénario « Démo bis : La Liste » : carte livrée sur trois étages (accueil, ressources humaines, direction) avec mission, trois objectifs obligatoires (badge de la DRH réservé à Max, liste des départs téléchargée par Nadia, dossier « Plan social »), trois bonus, quinze personnages, caméras, gaines reliant les trois étages et messages minutés
+- Plusieurs routes : Max inaperçu aux deux premiers niveaux, Nadia et « Réunion urgente » qui vide le bureau du DG, Kévin par les gaines, interrupteur et lumière au R+2
+- Lancement depuis Administration, Choix du niveau ; la carte est aussi un modèle livré de l'éditeur
+- Boutons d'étage : nom court (RDC, R+1, R+2) quand le nom de l'étage est long, nom complet au survol
+- Générateur scripts/gen-demo-bis.ts ; contrôles de carte factorisés dans scripts/maps-lib.ts
+- Test unitaire de la carte, test 60 de bout en bout (marche réelle de Max, réunion urgente, téléchargement, bonus, victoire)
+
 ## 1.43
 - Éditeur : bouton « 🎯 Mission » dans le menu ⋯ (titre, briefing, texte de fin, durée, objectifs déduits des objets, messages minutés), annulation et rétablissement compris
 - Palette : quatre objets à récupérer (clé, badge, dossier, clé USB) ; la mission d'une carte vidée disparaît de la carte

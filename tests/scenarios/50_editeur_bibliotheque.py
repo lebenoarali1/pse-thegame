@@ -10,10 +10,10 @@ async def main():
         await g.ev("document.getElementById('edLibBtn').click()")
         names = await g.ev("[...document.querySelectorAll('#edPanel .edmap')].map(r=>r.textContent)")
         assert any('Ancien niveau' in n for n in names), names
-        assert len(names) == 3, ('1 carte reprise + 2 modèles', names)
+        assert len(names) == 4, ('1 carte reprise + 3 modèles', names)
         await g.ev("document.getElementById('edPanelClose').click()")
         await g.ev("document.getElementById('edLibBtn').click()")
-        assert len(await g.ev("[...document.querySelectorAll('#edPanel .edmap')]")) == 3, 'pas de seconde reprise'
+        assert len(await g.ev("[...document.querySelectorAll('#edPanel .edmap')]")) == 4, 'pas de seconde reprise'
 
         # nouvelle carte maximale : 100 x 100, 5 étages, pourtour muré
         await g.ev("document.getElementById('edNewBtn').click()")

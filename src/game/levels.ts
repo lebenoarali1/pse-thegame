@@ -37,6 +37,7 @@ export interface Stage {
 }
 export const STAGES: Stage[] = [
   { id: 'demo', name: 'Démo : le parking', playable: true },
+  { id: 'bis', name: 'Démo bis : La Liste', playable: true },
   { id: 'cartes', name: 'Cartes de bureaux (10 plans)', playable: true },
   ...[4, 3, 2, 1].map(n => ({ id: 'b' + n, name: 'Sous-sol -' + n, playable: false })),
   { id: 'rdc', name: 'Rez-de-chaussée', playable: false },

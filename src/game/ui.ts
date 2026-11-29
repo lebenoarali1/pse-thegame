@@ -11,6 +11,11 @@ import { doAction } from './powers';
 import { clearClues, keyHtml, placeClues } from './clues';
 import { currentLine, goalLines } from './missionRun';
 /* interface */
+/** Nom court d'un étage pour son bouton : la partie avant « · » ou « : », sinon les six premiers caractères */
+export function shortFloor(n: string): string {
+  const k = n.split(/\s[·:]\s/)[0].trim();
+  return (k || n).slice(0, 6);
+}
 export function mkUI() {
   clearClues();
   const cards = $('cards');
@@ -32,7 +37,8 @@ export function mkUI() {
   (CMAP ? CMAP.floors.map(f => f.name) : ['RDC', 'R+1', 'R+2']).forEach((n, i) => {
     const b = document.createElement('button');
     b.className = 'ib';
-    b.textContent = n;
+    b.textContent = shortFloor(n);
+    b.title = b.ariaLabel = n;
     b.id = 'fl' + i;
     b.onclick = () => {
       ST.view = i;

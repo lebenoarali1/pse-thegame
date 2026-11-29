@@ -14,6 +14,7 @@ Le jeu se déroule dans une tour de bureaux : une démo sur le parking, quatre s
 | Niveau | Nom | Statut | Entrée | Sortie |
 |---|---|---|---|---|
 | `demo` | Démo : le parking | Jouable | Choix du niveau (par défaut) | Ascenseur de service, clé du coffre en poche |
+| `bis` | Démo bis : La Liste | Jouable | Choix du niveau, ou fin de la démo | Quai de livraison, trois objectifs faits |
 | `b4` à `b1` | Sous-sols -4 à -1 | Proposition | Sortie du niveau précédent | À définir |
 | `rdc` | Rez-de-chaussée | Proposition | Sortie du sous-sol -1 | À définir |
 | `e1` à `e12` | Étages 1 à 12 | Proposition | Sortie du niveau précédent | À définir |
@@ -103,6 +104,38 @@ Trois niveaux de 24 x 14 cases : rez-de-chaussée, étage 1, étage 2. Escaliers
 - Le niveau est solvable en furtivité totale sans debug (test 18, victoire vers 425 s)
 - La porte du serveur ne reste pas ouverte : on en sort librement, mais on n'y entre que par piratage ou derrière un employé
 - Le mode god (bouton Triche du panneau ⚙) ouvre toutes les portes et masque la détection ; un bouton au dessus des pouvoirs lève ou rétablit les conditions des pouvoirs (costume, ordinateur)
+
+## Démo bis : La Liste (`bis`)
+
+Une carte livrée avec le jeu (`src/maps/demo-bis.json`, produite par `scripts/gen-demo-bis.ts`) et une mission : le moteur de missions et l'éditeur décrits dans le backlog servent ici de vitrine. Elle se joue comme un niveau, au même réglage de difficulté (douze minutes de jeu au réglage Cadre).
+
+### Synopsis
+À 18h00, le DG envoie par courriel la liste des départs à toute l'entreprise. L'équipe a douze minutes pour récupérer le badge de la DRH, le fichier de la liste sur le serveur RH et le dossier « Plan social » du DG, puis sortir par le quai de livraison.
+
+### Carte
+Trois étages de 40 × 26 cases, même ossature (trois salles en haut, un couloir, trois salles en bas) :
+- RDC, accueil : départ des quatre héros, portillon bleu, cafétéria (clé USB du stagiaire, bonus), open space, local technique (gaine vers le R+1), terrasse fumeurs, quai de livraison (sortie)
+- R+1, ressources humaines : bureau de la DRH Corinne (porte bleue, badge), salle serveur RH (digicode, fichier à télécharger, deux gaines), salle du conseil, coin café, imprimante, caméras dans le couloir
+- R+2, direction : secrétariat (assistante, ordinateur, primes à télécharger en bonus), bureau du DG (porte de la direction, dossier, gaine), comité de direction, salon, terrasse (note de frais, bonus)
+
+### Objectifs
+- Obligatoires : badge de Corinne (réservé à Max), fichier « liste_des_departs.xlsx » (téléchargé par Nadia, 10 s), dossier « Plan social »
+- Bonus : clé USB du stagiaire, fichier « primes_direction.xlsx », note de frais du DG
+- Sortie : tous les héros encore en jeu au quai de livraison
+
+### Routes
+- Max passe inaperçu aux deux premiers niveaux et ouvre les portes bleues : le badge lui revient
+- Nadia pirate le serveur RH (digicode, caméras coupées depuis le poste) puis, au R+2, lance « Réunion urgente » depuis le secrétariat : le DG et l'assistante filent en salle du comité, la porte de la direction s'ouvre devant le DG et reste ouverte
+- Kévin passe par les gaines : local technique, salle serveur, bureau du DG, sans croiser personne
+- Djibril baratine et se déguise ; l'interrupteur du R+2 et le poste du secrétariat coupent la lumière pour les passages délicats
+- Messages minutés : consignes à 4, 60, 180 et 300 s, rappels à 420 s (cinq minutes restantes) et 600 s
+
+### Conditions de défaite
+Mêmes règles que la démo : Kévin repéré, plus aucun héros, ou temps écoulé
+
+### Notes de conception
+- Carte contrôlée par l'éditeur (aucune remarque), par un test unitaire et par le test 60, qui fait marcher Max jusqu'au badge, vide le bureau du DG par la réunion urgente, télécharge la liste et gagne au quai
+- Aucun PNJ ni caméra ne voit un départ à l'instant initial
 
 ## Étages 1 à 12 et sous-sols (propositions)
 

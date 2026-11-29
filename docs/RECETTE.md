@@ -340,6 +340,20 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 27.9 | Un héros ramasse un objet en passant dessus ; si le porteur est pris, l'objet est perdu ; un objet réservé à un autre héros est refusé avec un message |
 | 27.10 | La sortie est refusée (« Pas encore : ... ») tant qu'un objectif obligatoire manque ; à la victoire : texte de fin, temps, bonus au score, record de la carte |
 
+## 28. Démo bis : La Liste
+
+| N° | À vérifier |
+|---|---|
+| 28.1 | Administration, Choix du niveau : « Démo bis : La Liste » lance la carte ; l'écran titre affiche « La Liste », le briefing en quatre paragraphes et six objectifs (trois obligatoires, trois bonus) |
+| 28.2 | Les boutons d'étage portent un nom court (RDC, R+1, R+2) ; le nom complet apparaît au survol |
+| 28.3 | Départ : les quatre héros à l'accueil du RDC, aucun PNJ ne les voit ; portillon bleu et caméra de couloir à passer |
+| 28.4 | Max seul prend le badge de Corinne (message sinon) ; il marche inaperçu du RDC au R+1 jusqu'au bureau de la DRH |
+| 28.5 | Nadia télécharge « liste_des_departs.xlsx » à la salle serveur (digicode ou derrière un employé), 10 s de piratage |
+| 28.6 | Kévin rejoint le bureau du DG par les gaines (local technique, salle serveur, bureau) et prend le dossier |
+| 28.7 | Au R+2, « Réunion urgente » depuis le secrétariat emmène le DG et l'assistante au comité de direction ; la porte de la direction reste ouverte |
+| 28.8 | Les trois bonus se prennent ; la sortie est refusée tant qu'un objectif obligatoire manque ; victoire au quai avec le texte de fin et le bonus au score |
+| 28.9 | Les messages minutés s'affichent (bandeau et bulles de héros) ; le temps suit la difficulté |
+
 ## 8. Dialogues
 
 | N° | À vérifier |
