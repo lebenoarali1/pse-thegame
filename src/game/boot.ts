@@ -4,7 +4,7 @@ import { VH, VW, render, resize } from './renderLoop';
 import { KEYS, cam, getC, getE, newState, selC } from './state';
 import { buildFloor } from './renderFloors';
 import { buildActs, mkUI, selectChar, updateUI } from './ui';
-import { $, PARTY, iso } from './utils';
+import { $, CMAP, NF, PARTY, iso } from './utils';
 import { PONG } from './party/pong';
 import { DGFIGHT } from './minigames/dgFight';
 import { LOCKPICK } from './minigames/lockpick';
@@ -35,7 +35,28 @@ if (PARTY) {
   $('intro').querySelector('.sub')!.textContent = "L'avant-dernier étage";
   $('bResume').style.display = 'none';
 }
-for (let f = 0; f < 3; f++) {
+if (CMAP) {
+  /* carte de l'éditeur : pas de vidéo ni de sauvegarde de la démo, une sortie vers la démo */
+  document.body.classList.add('custom');
+  const p = $('intro').querySelector('p')!;
+  p.textContent = '';
+  const b = document.createElement('b');
+  b.textContent = CMAP.name;
+  p.append(b, ' : votre carte. Rejoignez la sortie avec les quatre héros avant la fin du temps.');
+  $('intro').querySelector('.sub')!.textContent = "Carte de l'éditeur";
+  $('bResume').style.display = 'none';
+  $('edUsed').textContent = 'Carte : ' + CMAP.name + ' · ' + CMAP.w + ' × ' + CMAP.h;
+  $('bLevels').textContent = '↩ Quitter cette carte (retour à la démo)';
+  $('bLevels').onclick = () => {
+    try {
+      sessionStorage.removeItem('plansocial.custom');
+    } catch {
+      /* stockage indisponible */
+    }
+    location.reload();
+  };
+}
+for (let f = 0; f < NF; f++) {
   ST.S = ST.S || newState();
   buildFloor(f);
 }
@@ -74,7 +95,7 @@ export function frame(now: number) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-if (location.hash !== '#novid' && !PARTY) {
+if (location.hash !== '#novid' && !PARTY && !CMAP) {
   /* le son démarre dès la première image : on attend un geste (obligatoire sur mobile) pour débloquer l'audio puis lancer la vidéo */
   const gate = $('gate');
   gate.classList.add('show');
@@ -98,7 +119,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:')
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => undefined);
   });
-if (!PARTY) applySelectedLevel();
+if (!PARTY && !CMAP) applySelectedLevel();
 window.__G = {
   PONG,
   DGFIGHT,

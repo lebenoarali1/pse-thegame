@@ -16,6 +16,7 @@ Le jeu est écrit en TypeScript, en vrais modules ES (`src/game/*.ts`), construi
 | maps | modèle pur des cartes de l'éditeur (format v2 : taille 8 à 100, 1 à 5 étages, objets, PNJ), validation, redimensionnement, étages, JSON, bibliothèque locale (localStorage `plansocial.maps.*`) |
 | mapTemplates | modèles livrés (démo, pot de départ, fichiers src/maps/*.json) |
 | mapCheck | contrôle d'une carte : départs, sortie, atteignabilité sur tous les étages (escaliers et gaines reliés), objets inaccessibles, remarques sur les PNJ, chemin du départ à la sortie |
+| customLevel | niveau jouable d'une carte de l'éditeur : départs des héros, PNJ au format du moteur (ronde dépliée), caméras, escaliers et gaines, lieux, actions des ordinateurs, sorties, limite de taille (`tooBig`) ; lu par levelData quand `plansocial.custom` est posé |
 | mapHistory | historique des versions d'une carte dans le navigateur (huit au plus, automatiques espacées de 10 minutes) |
 | mapNpcs | PNJ des cartes de l'éditeur : types, chemins à pied (Dijkstra), analyse d'une ronde (durée du tour, points inaccessibles), trajectoire horodatée pour l'aperçu, cônes de vision, déplacement avec une sélection |
 | mapObjects | objets des cartes de l'éditeur : types et propriétés, synchronisation avec les cases (`syncObjects`), liens entre escaliers et gaines, contrôles |
@@ -61,6 +62,10 @@ Le sol de chaque étage est pré-rendu une fois (`renderFloors.ts` : tranche du 
 ## Étage 14 : grille dynamique par session
 
 La taille de la grille (`W`, `H` dans utils.ts) est fixée au chargement de la page : 24 x 14 pour la démo, 60 x 40 quand `sessionStorage['plansocial.party']` vaut `1` (drapeau `PARTY`). Le choix du niveau protégé par le code 0504 positionne ce drapeau puis recharge la page, ce qui évite tout état résiduel (sols en cache, tableaux `WH`/`WA`, `DOORS`). Avec `PARTY`, `levelData` fournit la carte générée, les zones et des listes vides (`STAIRS`, `VENTS`, `SMK`, `CAFE`), `newState` crée les 25 invités (`Enemy.guest`) et l'état `party`, `update()` appelle `partyUpdate` à la place de la logique des gardes, et `doAction` laisse la soirée traiter ses propres actions. Les invités sont des `Enemy` sans champ de vision : ils profitent du rendu, des bulles et du ciblage. Un invité parti est marqué `ko` et `hidden`. L'ivresse des héros est `Character.drunk`. Essais : `__G.partyJump(n)` saute à l'acte n, `__G.PONG` force les lancers.
+
+## Cartes de l'éditeur jouées
+
+Même principe que le pot de départ : `sessionStorage['plansocial.custom']` porte l'identifiant d'une carte, lue au chargement (`CMAP` dans utils.ts) ; `W`, `H` et `NF` viennent de la carte (1 à 5 étages, 8 à 100 cases). L'éditeur écrit une copie de jeu (`plansocial.map.play`, `savePlayCopy`) puis recharge la page avec `#novid`. `levelData` construit `CL = buildLevel(CMAP)` (customLevel.ts) et en tire grilles, zones, escaliers, gaines, fumoirs, cafétérias, imprimantes, salles de réunion et interrupteurs. `state.newState` prend les héros de `CL.starts` et les PNJ de `CL.enemies`. Les menus des ordinateurs (`pcMenu.pcAvail`) lisent les propriétés `a_*` de l'objet ordinateur. Côté jeu, `CL` désactive l'histoire de la démo (événements, clés, vidéo, introduction) ; la victoire est testée dans `logicLoop` (héros restants à moins de 3,4 cases d'une sortie) ; `breaks()` envoie les PNJ à pause café ou cigarette. Limite : un canevas de sol par étage (`tooBig`).
 
 ## Recettes
 

@@ -1,6 +1,6 @@
 /** Fichier : Interface : barre des personnages, boutons d'actions, course, mise à jour de l'écran, objectifs */
 import { ST, condFree } from './store';
-import { $, PARTY, iso } from './utils';
+import { $, CMAP, NF, PARTY, iso } from './utils';
 import { drunkLabel, partyObjective } from './party/script';
 import { ACT, CCOL, COND_POWERS } from './castData';
 import { TL, cam, getC, selC } from './state';
@@ -28,7 +28,7 @@ export function mkUI() {
   });
   const fl = $('fl');
   fl.innerHTML = '';
-  ['RDC', 'R+1', 'R+2'].forEach((n, i) => {
+  (CMAP ? CMAP.floors.map(f => f.name) : ['RDC', 'R+1', 'R+2']).forEach((n, i) => {
     const b = document.createElement('button');
     b.className = 'ib';
     b.textContent = n;
@@ -183,7 +183,7 @@ export function updateUI() {
   }
   {
     const T = ST.S.team,
-      h = PARTY ? '🎉 ' + ST.S.party!.log.length : keyHtml(T),
+      h = CMAP ? '' : PARTY ? '🎉 ' + ST.S.party!.log.length : keyHtml(T),
       el = $('clues');
     if (el.dataset.h !== h) {
       el.dataset.h = h;
@@ -292,7 +292,7 @@ export function updateUI() {
     }
   });
   $('abRun') && $('abRun').classList.toggle('on', c.run);
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < NF; i++) {
     $('fl' + i).classList.toggle('sel', ST.view === i);
     $('fl' + i).classList.toggle(
       'has',
@@ -326,6 +326,10 @@ function goalsHtml(L: [boolean, string][]) {
   ).join('');
 }
 export function objectiveList() {
+  if (CMAP)
+    return goalsHtml([
+      [false, '<b>Tous</b> rejoignent la sortie ⬆ avant la fin du temps, sans se faire repérer']
+    ]);
   if (PARTY) {
     const a = ST.S.party!.act;
     return goalsHtml([
@@ -366,6 +370,7 @@ export function objectiveList() {
 }
 /** Objectif courant */
 export function objective() {
+  if (CMAP) return 'Rejoindre la sortie ⬆ avec les quatre héros, avant la fin du temps';
   if (PARTY) return partyObjective();
   const T = ST.S.team,
     F = ST.S.flags,

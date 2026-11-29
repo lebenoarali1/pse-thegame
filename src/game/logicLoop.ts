@@ -11,9 +11,10 @@ import { detect, updateEnemy } from './enemiesAi';
 import { pcTick } from './pcMenu';
 import { snd } from './sound';
 import { writeSave } from './persist';
+import { CL } from './levelData';
 import { PARTY, rnd } from './utils';
 import { partyUpdate } from './party/script';
-import { hear, smokeBreak } from './noise';
+import { goCoffee, hear, smokeBreak } from './noise';
 import { gotoPos } from './powers';
 /* boucle logique */
 /** Sauvegarde automatique au premier passage à un nouvel étage (E5-3). */
@@ -48,6 +49,17 @@ function followLeader(dt: number) {
     gotoPos(c, lead.x - 0.6 * n, lead.y + 0.3 * n);
   }
 }
+/** Cartes de l'éditeur : les PNJ qui ont une pause café ou cigarette y vont de temps en temps (toutes les 90 à 150 s environ) */
+function breaks() {
+  for (const e of ST.S.enemies) {
+    if ((!e.cafe && !e.smoke) || e.ko || e.state !== 'patrol') continue;
+    if (e.nextBrk === undefined) e.nextBrk = ST.S.t + 40 + rnd(0, 60);
+    if (ST.S.t < e.nextBrk) continue;
+    e.nextBrk = ST.S.t + 90 + rnd(0, 60);
+    const coffee = e.cafe && (!e.smoke || Math.random() < 0.5);
+    if (coffee ? !goCoffee(e, 30) && e.smoke : e.smoke) smokeBreak(e);
+  }
+}
 /** Avance la logique du jeu d'un pas de temps */
 export function update(dt: number) {
   if (ST.S.over) return;
@@ -70,17 +82,17 @@ export function update(dt: number) {
     }
   }
   const top = Math.max(0, ...ST.S.chars.filter(c => c.joined && !c.out).map(c => c.f));
-  if (top > (Number(ST.S.flags.maxF) || 0)) {
+  if (!CL && top > (Number(ST.S.flags.maxF) || 0)) {
     ST.S.flags.maxF = top;
     autoSave(top);
     storyBeat(top);
   }
-  if (!ST.S.flags.beatTeam && ST.S.chars.every(c => c.joined)) {
+  if (!CL && !ST.S.flags.beatTeam && ST.S.chars.every(c => c.joined)) {
     ST.S.flags.beatTeam = true;
     const n = ST.S.chars.find(c => c.id === 'nadege' && !c.out);
     if (n) say(n, 'Quatre. On est quatre. Une équipe, ou un syndicat, selon le point de vue de Vasseur.', 4);
   }
-  for (const ev of EVENTS)
+  for (const ev of CL ? [] : EVENTS)
     if (!ST.S.ev[ev.t] && ST.S.t >= ev.t) {
       ST.S.ev[ev.t] = 1;
       ev.fn();
@@ -109,6 +121,7 @@ export function update(dt: number) {
   if (ST.follow) followLeader(dt);
   for (const c of ST.S.chars) updateChar(c, dt);
   for (const e of ST.S.enemies) updateEnemy(e, dt);
+  if (CL) breaks();
   detect(dt);
   pcTick();
   for (let i = ST.S.puddles.length - 1; i >= 0; i--) {
@@ -188,8 +201,18 @@ export function update(dt: number) {
     }
   }
   ST.PR = ST.PR.filter(p => !p.done);
-  /* victoire */
-  if (ST.S.team.key && ST.S.chars.every(c => c.out || c.joined) && ST.S.chars.some(c => !c.out)) {
+  /* victoire : sur une carte de l'éditeur, tous les héros restants autour d'une sortie */
+  if (CL) {
+    const alive = ST.S.chars.filter(c => !c.out);
+    for (const [f, x, y] of CL.exits)
+      if (
+        alive.length &&
+        alive.every(c => c.f === f && !c.hide && Math.hypot(c.x - x - 0.5, c.y - y - 0.5) <= 3.4)
+      ) {
+        win();
+        break;
+      }
+  } else if (ST.S.team.key && ST.S.chars.every(c => c.out || c.joined) && ST.S.chars.some(c => !c.out)) {
     const x = getXY();
     let ok = true;
     for (const c of ST.S.chars)

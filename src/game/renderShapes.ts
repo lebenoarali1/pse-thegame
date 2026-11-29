@@ -1,6 +1,6 @@
 /** Fichier : Dessin des formes isométriques : cubes, murs, meubles, portes, escaliers et surbrillance des escaliers */
 import { ST } from './store';
-import { W, isoV, vdim, wcell } from './utils';
+import { NF, W, isoV, vdim, wcell } from './utils';
 import { vch, isDoor } from './levelData';
 import type { Character } from './types';
 /* rendu : formes */
@@ -113,9 +113,9 @@ export function rr(g: CanvasRenderingContext2D, x: number, y: number, w: number,
   g.closePath();
 }
 export const WH: Float32Array[] = [];
-for (let f = 0; f < 3; f++) WH.push(new Float32Array(W * W));
+for (let f = 0; f < NF; f++) WH.push(new Float32Array(W * W));
 export const WA: Float32Array[] = [];
-for (let f = 0; f < 3; f++) WA.push(new Float32Array(W * W).fill(1));
+for (let f = 0; f < NF; f++) WA.push(new Float32Array(W * W).fill(1));
 /** Hauteur d'un élément haut (mur, cloison, baie) */
 /** Mur extérieur proche de la caméra (donc bas) dans la vue */
 export function isOuter(i: number, j: number) {

@@ -174,6 +174,10 @@ export interface Enemy {
   look?: (Partial<Spot> & { x: number; y: number; t: number; arrived: boolean }) | null;
   lookDur?: number;
   scan?: ScanCfg | null;
+  /** Carte de l'éditeur : pauses à la cafétéria ou au fumoir, instant de la prochaine pause */
+  cafe?: boolean;
+  smoke?: boolean;
+  nextBrk?: number;
   blind?: [number, number];
   rez?: number;
   dance?: { at: number; until: number; kind?: 'pose' | 'laugh'; lines?: { at: number; t: string }[] } | null;

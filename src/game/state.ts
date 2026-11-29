@@ -2,10 +2,10 @@
 import { ST } from './store';
 import type { Character, Enemy, GameState } from './types';
 import { makeChars, makeEnemies } from './castData';
-import { H, PARTY, W } from './utils';
+import { H, NF, PARTY, W } from './utils';
 import { makeGuests } from './party/cast';
 import { SPOTS } from './party/layout';
-import { MAP, isDoor } from './levelData';
+import { CL, MAP, isDoor } from './levelData';
 /* état */
 /** Durée de la partie en secondes de jeu (15 min d'horloge), fixée par la difficulté (settings.ts). */
 export let TL = 600;
@@ -111,8 +111,24 @@ export function newState(): GameState {
     e.home = JSON.parse(JSON.stringify(e.route));
     return e;
   };
-  const enemies = PARTY ? makeGuests(E) : makeEnemies(E);
+  const enemies = CL
+    ? CL.enemies.map(n => E(n.id, n.name, n.type, n.f, n.x, n.y, n.opts as Partial<Enemy>))
+    : PARTY
+      ? makeGuests(E)
+      : makeEnemies(E);
   const chars = makeChars(C);
+  if (CL)
+    /* carte de l'éditeur : les quatre héros sont réunis sur leurs départs */
+    for (const c of chars) {
+      const st = CL.starts.find(q => q.id === c.id);
+      c.joined = true;
+      c.smoke = false;
+      if (st) {
+        c.f = st.f;
+        c.x = st.x;
+        c.y = st.y;
+      }
+    }
   if (PARTY)
     chars.forEach((c, i) => {
       /* au pot de Sam, les quatre héros sont déjà réunis, à l'arrivée de l'escalier */
@@ -167,8 +183,9 @@ export const getC = (id?: string | null): Character => ST.S.chars.find(c => c.id
 export const selC = () => getC(ST.S.sel);
 
 export const DOORS: { f: number; x: number; y: number; l: number }[] = [];
-for (let f = 0; f < 3; f++)
+for (let f = 0; f < NF; f++)
   for (let y = 0; y < H; y++)
     for (let x = 0; x < W; x++) if (isDoor(MAP[f][y][x])) DOORS.push({ f, x, y, l: +MAP[f][y][x] });
 export const KEYS = new Set();
-export const TERMS: Record<string, string> = { '0,12,3': 'accueil', '1,3,5': 'serveur' };
+/** Ordinateurs à nom connu du moteur (démo) : dans une carte de l'éditeur, tout ordinateur est un poste ordinaire */
+export const TERMS: Record<string, string> = CL ? {} : { '0,12,3': 'accueil', '1,3,5': 'serveur' };

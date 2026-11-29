@@ -1,13 +1,18 @@
 /** Fichier : Données du niveau : cartes des 3 étages, zones, escaliers, conduits, portes, interrupteurs et fonctions de lecture de la carte */
 import demo from '../levels/demo.json';
-import { H, PARTY, W, wcell } from './utils';
+import { CMAP, H, PARTY, W, wcell } from './utils';
+import { buildLevel } from './customLevel';
 import { PARTY_ZONES, buildPartyMap } from './party/layout';
 import type { Character } from './types';
 /* Données de niveau : zones, passages, fumoirs */
-/** Cartes des trois étages, lues dans le niveau de démo (src/levels/demo.json) ; l'éditeur peut les remplacer */
-export const MAP: string[][][] = PARTY
-  ? [buildPartyMap(), ...[1, 2].map(() => Array.from({ length: H }, () => new Array<string>(W).fill(' ')))]
-  : demo.floors.map(f => f.map(r => r.split('')));
+/** Niveau tiré de la carte de l'éditeur que l'on joue (sinon rien) */
+export const CL = CMAP ? buildLevel(CMAP) : null;
+/** Cartes des étages, lues dans le niveau de démo (src/levels/demo.json) ; l'éditeur peut les remplacer */
+export const MAP: string[][][] = CL
+  ? CL.rows
+  : PARTY
+    ? [buildPartyMap(), ...[1, 2].map(() => Array.from({ length: H }, () => new Array<string>(W).fill(' ')))]
+    : demo.floors.map(f => f.map(r => r.split('')));
 /** Cases infranchissables (les cases B, P, o, W, k, e n'existent que dans le niveau du pot de départ) */
 export const SOLID = new Set([
   '#',
@@ -38,7 +43,7 @@ export const vch = (f: number, i: number, j: number) => {
 };
 export const isPC = (f: number, x: number, y: number) => {
   const c = ch(f, x, y);
-  return c === 'T' || (c === 'd' && x % 3 === 0);
+  return c === 'T' || (!CL && c === 'd' && x % 3 === 0);
 };
 /** Portes : 1 bleue (portillon), 2 rouge (escalier), 3 direction (gaine), 4 porte sécurisée du serveur (digicode) */
 export const isDoor = (c: string) => c === '1' || c === '2' || c === '3' || c === '4';
@@ -63,7 +68,11 @@ export const DEMO_ZONES: [number, number, number, number, string][][] = [
     [10, 10, 13, 12, 'lino']
   ]
 ];
-export const ZN: [number, number, number, number, string][][] = PARTY ? [PARTY_ZONES, [], []] : DEMO_ZONES;
+export const ZN: [number, number, number, number, string][][] = CL
+  ? CL.zones
+  : PARTY
+    ? [PARTY_ZONES, [], []]
+    : DEMO_ZONES;
 export const STY: Record<string, string[]> = {
   carpet: ['#4b6086', '#455a7f'],
   dance: ['#3b2a5a', '#35264f'],
@@ -98,7 +107,7 @@ export const DEMO_STAIRS = [
 ];
 export const DEMO_SMK = [{ x: 8.5, y: 2.5 }, null, null];
 export const DEMO_CAFE = [null, { x: 20.5, y: 2.5 }, null];
-export const VENTS = PARTY ? [] : DEMO_VENTS;
-export const STAIRS = PARTY ? [] : DEMO_STAIRS;
-export const SMK = PARTY ? [null, null, null] : DEMO_SMK;
-export const CAFE = PARTY ? [null, null, null] : DEMO_CAFE;
+export const VENTS = CL ? CL.vents : PARTY ? [] : DEMO_VENTS;
+export const STAIRS = CL ? CL.stairs : PARTY ? [] : DEMO_STAIRS;
+export const SMK = CL ? CL.smk : PARTY ? [null, null, null] : DEMO_SMK;
+export const CAFE = CL ? CL.cafe : PARTY ? [null, null, null] : DEMO_CAFE;

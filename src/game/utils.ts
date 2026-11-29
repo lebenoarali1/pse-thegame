@@ -1,4 +1,5 @@
 /** Fichier : Utilitaires : projection isométrique, bornes, interpolation, accès au DOM, constantes de la grille */
+import { loadMap, type MapDef } from './maps';
 /* utilitaires */
 /** Élément du DOM par id (typé large : le HTML du jeu est statique). */
 export type El = HTMLElement & HTMLInputElement & HTMLCanvasElement;
@@ -14,8 +15,21 @@ export const PARTY = (() => {
     return false;
   }
 })();
-export const W = PARTY ? 60 : 24,
-  H = PARTY ? 40 : 14,
+/** Carte de l'éditeur jouée (identifiant fixé au chargement de la page, comme le pot de départ) et son contenu */
+const CUSTOM_ID = (() => {
+  try {
+    return sessionStorage.getItem('plansocial.custom') || '';
+  } catch {
+    return '';
+  }
+})();
+export const CMAP: MapDef | null = CUSTOM_ID ? loadMap(CUSTOM_ID) : null;
+/** Identifiant de la carte jouée, vide si la carte n'existe plus (la démo se charge alors) */
+export const CUSTOM = CMAP ? CUSTOM_ID : '';
+/** Nombre d'étages du niveau joué (3 pour la démo, 1 pour le pot de départ, 1 à 5 pour une carte de l'éditeur) */
+export const NF = CMAP ? CMAP.floors.length : 3;
+export const W = CMAP ? CMAP.w : PARTY ? 60 : 24,
+  H = CMAP ? CMAP.h : PARTY ? 40 : 14,
   OFFY = 130;
 /** Rotation de la vue par quarts de tour (0 à 3). Tout le dessin se fait en « coordonnées de vue » : la carte est tournée, puis projetée en isométrique */
 export const ROT = { r: 0 };

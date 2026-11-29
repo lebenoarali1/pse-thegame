@@ -1,7 +1,7 @@
 /** Fichier : Menu des ordinateurs : piratage de caméras, lumières, portes, interrupteurs, avec confirmation et durées */
 import { ST } from './store';
 import { DOORS, getC, getE } from './state';
-import { CAFE } from './levelData';
+import { CAFE, CL } from './levelData';
 import { EVENTS } from './events';
 import { $ } from './utils';
 import { say, toast } from './messages';
@@ -14,12 +14,14 @@ import type { Character } from './types';
 export let pcm: PcMenu | null = null;
 /** Instant d'ouverture du menu : un appui tactile qui l'a ouvert ne doit pas valider le premier bouton (clic fantôme). */
 let pcOpenedAt = 0;
-export const MEET = [null, { x: 20.5, y: 10.5 }, null];
-export const PRN = [
-  { x: 14.5, y: 2.5 },
-  { x: 14.5, y: 2.5 },
-  { x: 12.5, y: 2.5 }
-];
+export const MEET = CL ? CL.meet : [null, { x: 20.5, y: 10.5 }, null];
+export const PRN = CL
+  ? CL.prn
+  : [
+      { x: 14.5, y: 2.5 },
+      { x: 14.5, y: 2.5 },
+      { x: 12.5, y: 2.5 }
+    ];
 export const PRN_SAY = [
   'Qui imprime 400 pages à cette heure-ci ?',
   'Encore bloquée, comme tous les vendredis.',
@@ -81,11 +83,13 @@ export const PCACT = [
     t: 5
   }
 ];
-export const SWITCH = [
-  { x: 16.5, y: 10.5 },
-  { x: 19.5, y: 11.5 },
-  { x: 8.5, y: 7.5 }
-];
+export const SWITCH = CL
+  ? CL.switches
+  : [
+      { x: 16.5, y: 10.5 },
+      { x: 19.5, y: 11.5 },
+      { x: 8.5, y: 7.5 }
+    ];
 /** Actions supplémentaires disponibles sur un ordinateur */
 export function pcExtras(name: string) {
   const E: PcAction[] = [];
@@ -125,6 +129,18 @@ export function pcAvail(
   px: number,
   py: number
 ) {
+  /* carte de l'éditeur : les actions cochées sur l'ordinateur, sans condition d'étage */
+  if (CL) {
+    if (!CL.pcs[f + ',' + px + ',' + py]?.['a_' + a.k]) return false;
+    if (a.k === 'door') return DOORS.some(d => d.f === f && d.l <= 2 && Math.hypot(d.x - px, d.y - py) < 12);
+    if (a.k === 'cam') return ST.S.enemies.some(e => e.type === 'camera' && e.f === f);
+    if (a.k === 'cafe') return !!CAFE[f];
+    if (a.k === 'reu') return !!MEET[f];
+    if (a.k === 'print') return !!PRN[f];
+    if (a.k === 'eval') return ST.S.enemies.some(e => e.type === 'drh' && !!MEET[e.f]);
+    if (a.k === 'copies') return ST.S.enemies.some(e => e.type === 'assistante' && !!PRN[e.f]);
+    return true;
+  }
   if (a.k === 'door')
     return f >= 1 && DOORS.some(d => d.f === f && d.l <= 2 && Math.hypot(d.x - px, d.y - py) < 12);
   if (a.k === 'notif') return f === 1;
@@ -394,14 +410,14 @@ export function pcEffect(k: string, c: Character) {
     );
     say(c, 'Réunion : ordre du jour, « point sur le point ».', 2.6);
   } else if (k === 'eval') {
-    const e = getE('drh');
-    if (e.ko || e.state === 'chase') {
-      toast('Mme Lambert est indisponible', 'w');
+    const e = CL ? ST.S.enemies.find(q => q.type === 'drh' && !q.ko) : getE('drh');
+    if (!e || e.ko || e.state === 'chase') {
+      toast('La DRH est indisponible', 'w');
       return;
     }
     sendTo(
       e,
-      { x: 12.5, y: 11.5 },
+      (CL ? MEET[e.f] : null) || { x: 12.5, y: 11.5 },
       25,
       ["Tiens, un entretien ? Je ne l'avais pas prévu.", 'Évaluation à 360 degrés, sans angle mort.'],
       'Un entretien ? À cette heure-ci ?',
@@ -410,12 +426,19 @@ export function pcEffect(k: string, c: Character) {
     toast("Mme Lambert file en entretien d'évaluation (25 s)", 'g');
     say(c, 'Invitation : « Entretien annuel, durée indéterminée ».', 2.6);
   } else if (k === 'copies') {
-    const e = getE('brigitte');
-    if (e.ko || e.state === 'chase') {
-      toast('Brigitte est indisponible', 'w');
+    const e = CL ? ST.S.enemies.find(q => q.type === 'assistante' && !q.ko) : getE('brigitte');
+    if (!e || e.ko || e.state === 'chase') {
+      toast("L'assistante est indisponible", 'w');
       return;
     }
-    sendTo(e, PRN[2], 25, PRN_SAY, 'Le DG veut douze copies. Pour hier.', 0);
+    sendTo(
+      e,
+      (CL ? PRN[e.f] : PRN[2]) as { x: number; y: number },
+      25,
+      PRN_SAY,
+      'Le DG veut douze copies. Pour hier.',
+      0
+    );
     toast("Brigitte part à l'imprimante (25 s)", 'g');
     say(c, 'Demande du DG : « 12 copies, recto verso, couleur ».', 2.6);
   } else if (k === 'meeting') {
@@ -439,7 +462,7 @@ export function pcEffect(k: string, c: Character) {
     toast('Caméras coupées : le support les réactive dans ' + CAM_OFF_S + ' s', 'g');
     say(c, 'Écran noir. Les caméras font la sieste.', 2.4);
   } else if (k === 'print') {
-    const p = PRN[f];
+    const p = PRN[f] as { x: number; y: number };
     ST.S.enemies.forEach((e, i) => {
       if (e.f !== f || e.ko || e.type === 'camera' || e.state === 'chase' || e.state === 'break') return;
       if (sendTo(e, p, 20, PRN_SAY, "L'imprimante sonne !", n, PRI.print)) n++;

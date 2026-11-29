@@ -33,6 +33,7 @@ import {
 } from './editorNpcs';
 import { NPC_KINDS, NPC_MODES, analyzeRoute, dur, kindOf, modeOf } from './mapNpcs';
 import { checkAll, playable, summary, type Issue, type Report } from './mapCheck';
+import { tooBig } from './customLevel';
 import { addVersion, clearVersions, deleteVersion, getVersion, listVersions } from './mapHistory';
 import {
   autoLinkSel,
@@ -63,6 +64,7 @@ import {
   MAP_MAX,
   MAP_MIN,
   MATERIALS,
+  PLAY_ID,
   TILES,
   addFloor,
   blankMap,
@@ -79,6 +81,7 @@ import {
   removeFloor,
   resizeMap,
   saveMap,
+  savePlayCopy,
   setLastMap,
   type Anchor,
   type MapDef,
@@ -247,6 +250,44 @@ function showCheck() {
       );
     b.append(btn('↻ Revérifier', showCheck, 'edCheckAgain', 'edb edwide'));
   });
+}
+/** Lance la carte dans le jeu : contrôle, taille, copie de jeu puis rechargement de la page */
+function playMap() {
+  flush();
+  const r = runCheck();
+  if (!playable(r)) {
+    showCheck();
+    msg('Corrigez les erreurs ❌ avant de jouer la carte.');
+    return;
+  }
+  const big = tooBig(E.cur);
+  if (big) {
+    panel('▶ Jouer cette carte', b => b.append(el('p', 'edhint warn', big)));
+    return;
+  }
+  const go = () => {
+    if (!savePlayCopy(E.cur)) {
+      msg('Impossible de préparer la carte : stockage du navigateur indisponible.');
+      return;
+    }
+    try {
+      sessionStorage.setItem('plansocial.custom', PLAY_ID);
+    } catch {
+      msg('Impossible de lancer la carte : stockage de session indisponible.');
+      return;
+    }
+    location.hash = '#novid';
+    location.reload();
+  };
+  if (r.issues.length) {
+    panel('▶ Jouer cette carte', b => {
+      b.append(el('p', 'edhint warn', summary(r)));
+      b.append(btn('▶ Jouer quand même', go, 'edPlayAnyway', 'edb edwide'));
+      b.append(btn('🔍 Voir les remarques', showCheck, 'edPlayCheck', 'edb edwide'));
+    });
+    return;
+  }
+  go();
 }
 /** Date courte d'une version */
 const when = (t: number) =>
@@ -1670,6 +1711,7 @@ function showMore() {
     const act = (t: string, fn: () => void, id: string, cls = 'edb edwide') => b.append(btn(t, fn, id, cls));
     act('➕ Nouvelle carte', showNew, 'edMoreNew');
     act('📐 Taille de la carte', showSize, 'edMoreSize');
+    act('▶ Jouer cette carte', playMap, 'edMorePlay');
     act('🔍 Contrôler la carte', showCheck, 'edMoreCheck');
     act('🕘 Versions', showVersions, 'edMoreHist');
     act('🏢 Étages', showFloors, 'edMoreFloors');
@@ -1747,6 +1789,7 @@ $('edClose').onclick = closeEditor;
 $('edLibBtn').onclick = showLibrary;
 $('edCheck').onclick = showCheck;
 $('edMoreBtn').onclick = showMore;
+$('edPlay').onclick = playMap;
 $('edUndo').onclick = () => {
   undoStep();
   refresh();

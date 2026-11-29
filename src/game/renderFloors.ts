@@ -1,5 +1,5 @@
 /** Fichier : Rendu du sol de chaque étage mis en cache (zones, textures) et positions des lumières */
-import { H, OFFY, PARTY, W, isoV, offx, vdim, wcell } from './utils';
+import { H, NF, OFFY, PARTY, W, isoV, offx, vdim, wcell } from './utils';
 import { STY, ch, vch, zoneOf } from './levelData';
 import { poly } from './renderShapes';
 /* rendu : floors pré-rendus */
@@ -285,12 +285,12 @@ export function buildFloor(f: number) {
 /* éclairage */
 /** Reconstruit le sol de tous les étages (après une rotation de la vue) */
 export function rebuildFloors() {
-  for (let f = 0; f < 3; f++) buildFloor(f);
+  for (let f = 0; f < NF; f++) buildFloor(f);
 }
-export const LIGHTS: [number, number, string | null][][] = [[], [], []];
+export const LIGHTS: [number, number, string | null][][] = Array.from({ length: NF }, () => []);
 /** Recalcule les points de lumière de chaque étage d'après la carte courante */
 export function rebuildLights() {
-  for (let f = 0; f < 3; f++) {
+  for (let f = 0; f < NF; f++) {
     LIGHTS[f].length = 0;
     for (let y = 1; y < H - 1; y++)
       for (let x = 1; x < W - 1; x++) {

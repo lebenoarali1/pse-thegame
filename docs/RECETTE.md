@@ -1,4 +1,4 @@
-# Recette 2 (version 1.37)
+# Recette 2 (version 1.38)
 
 Pour chaque ligne, touchez le bouton de la colonne Résultat : — (non testé), puis Oui, puis Non. Ajoutez un commentaire si besoin. Tout est mémorisé dans ce navigateur. Les boutons « Copier » en bas donnent un texte à me coller. Les résultats de la recette 1 sont conservés dans la page [Résultats recette](recette-resultats.html).
 
@@ -295,6 +295,21 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 24.9 | ⋯ Actions, 🕘 Versions : un modèle livré n'a pas d'historique ; une carte à vous garde une version « À l'ouverture » et une version automatique toutes les 10 minutes de travail, huit au plus (les automatiques partent d'abord) |
 | 24.10 | 💾 Enregistrer la version actuelle, avec un nom facultatif ; une carte identique à la dernière version n'est pas enregistrée deux fois |
 | 24.11 | Restaurer remplace la carte (le nom actuel est gardé), garde l'état d'avant dans une version « Avant la restauration » et reste annulable ; 🗑 supprime une version ; supprimer la carte supprime son historique |
+
+## 25. Éditeur de cartes : jouer sa carte
+
+| N° | À vérifier |
+|---|---|
+| 25.1 | Le bouton ▶ de la barre du haut (et ⋯ Actions, ▶ Jouer cette carte) lance la carte : le jeu se recharge directement sur elle, sans vidéo ni introduction, avec le nom de la carte en haut |
+| 25.2 | Carte avec une erreur ❌ : le contrôle s'ouvre et rien ne se lance ; carte avec seulement des avertissements ⚠ : un écran propose « Jouer quand même » ou « Voir les remarques » |
+| 25.3 | Carte trop grande (par exemple 100 × 100) : le bouton explique la limite (environ 60 × 40 sur 3 étages, 80 × 60 sur 1 étage) et ne lance rien |
+| 25.4 | Les quatre héros partent des départs 🚩 (un héros réservé à son départ, les autres sur les départs restants, ou autour du premier) ; les boutons d'étage portent les noms des étages de la carte |
+| 25.5 | Les PNJ posés patrouillent sur leur ronde (circuit, aller-retour, parcours unique, pauses, départ différé), les caméras balaient, les cônes de vision sont arrêtés par les murs |
+| 25.6 | Escaliers et gaines reliés : on change d'étage au bon endroit ; l'interrupteur éteint la lumière de son étage ; les ordinateurs ouvrent un menu limité aux actions réglées dans l'éditeur |
+| 25.7 | Les PNJ réglés « pause café » ou « pause cigarette » vont à la cafétéria ou au fumoir de leur étage de temps en temps |
+| 25.8 | Victoire quand tous les héros encore en jeu sont près d'une sortie ⬆ : écran « Sortie atteinte » avec le score ; pas de bouton de reprise |
+| 25.9 | « Quitter cette carte » dans l'écran de départ ramène à la démo ; la démo livrée et le pot de départ se jouent aussi comme cartes |
+| 25.10 | Limites connues : noms des ordinateurs sans effet, histoire de la démo absente, « Évaluation » et « Copies » ont besoin d'un PNJ DRH ou assistante |
 
 ## 8. Dialogues
 

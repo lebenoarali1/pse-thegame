@@ -433,6 +433,18 @@ export function listMaps(): MapInfo[] {
     return [];
   }
 }
+/** Identifiant de la copie de jeu : la carte lancée est copiée à part, la bibliothèque n'est pas touchée (et un modèle livré se joue aussi) */
+export const PLAY_ID = 'play';
+export function savePlayCopy(m: MapDef): boolean {
+  try {
+    const s = store();
+    if (!s) return false;
+    s.setItem(ONE + PLAY_ID, mapToJson(m));
+    return true;
+  } catch {
+    return false;
+  }
+}
 /** Lit une carte enregistrée */
 export function loadMap(id: string): MapDef | null {
   try {

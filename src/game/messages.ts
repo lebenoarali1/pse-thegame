@@ -1,6 +1,6 @@
 /** Fichier : Messages à l'écran : bulles de parole, toasts, indices, écrans de victoire et d'échec */
 import { ST } from './store';
-import { $ } from './utils';
+import { $, CMAP } from './utils';
 import { snd } from './sound';
 import { TL } from './state';
 import { HINTS } from './texts';
@@ -100,6 +100,33 @@ export function win() {
   snd(660, 0.15, 'triangle', 0.07);
   setTimeout(() => snd(880, 0.3, 'triangle', 0.07), 150);
   const left = Math.max(0, Math.round(TL - ST.S.t));
+  const sc = computeScore();
+  if (CMAP) {
+    $('eT').textContent = 'Sortie atteinte !';
+    $('eP').textContent =
+      'Les héros ont rejoint la sortie de « ' +
+      CMAP.name +
+      ' » avec ' +
+      Math.floor(left / (TL / 15)) +
+      ' min ' +
+      Math.round(((left % (TL / 15)) / (TL / 15)) * 60) +
+      ' s à la clé.';
+    $('eSc').textContent =
+      'Score ' +
+      sc.total +
+      ' / 1000, note ' +
+      sc.grade +
+      '. Temps ' +
+      sc.time +
+      ' + discrétion ' +
+      sc.discretion +
+      ' + équipe ' +
+      sc.team +
+      '.';
+    $('bRetry').style.display = 'none';
+    $('end').classList.add('show');
+    return;
+  }
   $('eT').textContent = 'Dehors, tous les quatre !';
   $('eP').textContent =
     "Ils sortent par l'ascenseur de service avec la clé du DG, " +
@@ -112,7 +139,6 @@ export function win() {
       : ST.S.age === 77
         ? 'Kévin, 77 ans, a tenu la porte et pris sa retraite dans la foulée.'
         : "Quant à l'âge de Kévin, le mystère reste entier.");
-  const sc = computeScore();
   $('eSc').textContent = scoreText(sc, saveScore(sc));
   $('bRetry').style.display = 'none';
   $('end').classList.add('show');

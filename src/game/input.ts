@@ -2,7 +2,7 @@
 import { ST } from './store';
 import { VH, VW, cv } from './renderLoop';
 import { DOORS, KEYS, TERMS, cam, selC } from './state';
-import { $, PARTY, ROT, clamp, iso, vw } from './utils';
+import { $, CMAP, PARTY, ROT, clamp, iso, vw } from './utils';
 import { partyResume } from './party/script';
 import { rebuildFloors } from './renderFloors';
 import { WA } from './renderShapes';
@@ -622,7 +622,7 @@ export function quickSave() {
 }
 /** Chargement de la sauvegarde rapide */
 export function quickLoad() {
-  if (!ST.lastSave) ST.lastSave = readSave()?.json ?? null;
+  if (!ST.lastSave && !CMAP) ST.lastSave = readSave()?.json ?? null;
   if (!ST.lastSave) {
     toast('Aucune sauvegarde', 'w');
     return;

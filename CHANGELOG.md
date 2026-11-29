@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.38
+- Éditeur de cartes (jalon 5, deuxième partie) : bouton ▶ « Jouer cette carte » (barre du haut et menu ⋯) ; la carte est contrôlée (erreurs : le contrôle s'ouvre, avertissements : on peut jouer quand même), copiée à part puis le jeu se recharge dessus
+- Moteur à grille dynamique : taille et nombre d'étages de la carte, héros posés sur les départs 🚩 (ceux qui portent un héros d'abord), PNJ avec leur ronde, leur regard, leur départ différé, caméras, escaliers et gaines reliés, interrupteur, lieux, ordinateurs et leurs actions de menu
+- Victoire quand les héros encore en jeu sont à moins de trois cases d'une sortie ⬆, avec le score habituel ; pas de vidéo, pas d'introduction, pas de reprise de sauvegarde sur une carte de l'éditeur
+- Les PNJ à pause café ou cigarette y vont environ toutes les 90 à 150 secondes
+- Bouton « Quitter cette carte » pour revenir à la démo ; les modèles livrés (démo, pot de départ) se jouent aussi
+- Limite de taille pour jouer : le sol de chaque étage est une image, soit environ 60 × 40 sur 3 étages ou 80 × 60 sur 1 étage ; au-delà l'éditeur l'explique
 ## 1.37
 - Éditeur de cartes (jalon 5, première partie) : contrôle de la carte ; pastille d'état (jouable, erreurs, avertissements), remarques qui mènent à l'endroit concerné avec un repère rouge
 - Contrôles : départ et sortie présents, départ dans un mur, sortie inaccessible (escaliers et gaines reliés pris en compte, portes verrouillées signalées), escaliers sans lien, ordinateurs, coffres et lieux inaccessibles, PNJ dans un mur ou point de ronde inaccessible

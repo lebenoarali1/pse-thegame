@@ -1,6 +1,6 @@
 /** Fichier : Fenêtre de dialogue à choix : recrutement et scènes d'introduction, boutons de réponse et retour arrière */
 import { ST } from './store';
-import { $, PARTY } from './utils';
+import { $, CMAP, PARTY } from './utils';
 import { partyIntro } from './party/script';
 import { WHO } from './castData';
 import { RECRUIT, introSteps } from './texts';
@@ -138,6 +138,8 @@ export function recruit(n: Character, c: Character) {
 }
 /** Démarre la partie après l'introduction */
 export function beginRun() {
+  /* carte de l'éditeur : pas d'introduction, la partie commence tout de suite */
+  if (CMAP) return;
   if (PARTY) {
     partyIntro();
     return;
