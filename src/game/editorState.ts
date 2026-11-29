@@ -1,6 +1,7 @@
 /** Fichier : Éditeur de cartes : état partagé (carte ouverte, outil, caméra, sélection), annuler et rétablir, enregistrement automatique */
 import { syncObjects, type PropValue } from './mapObjects';
 import { AUTO_EVERY, addVersion } from './mapHistory';
+import type { Mission } from './mission';
 import {
   blankMap,
   cloneMap,
@@ -19,6 +20,7 @@ export interface Snap {
   floors: MapFloor[];
   objects: MapObject[];
   npcs: MapNpc[];
+  mission?: Mission;
 }
 /** Passerelles vers l'interface (renseignées par editor.ts) : évite les dépendances circulaires */
 export const hooks = {
@@ -90,7 +92,8 @@ export function snap(): Snap {
       zones: f.zones.map(z => [...z] as Zone)
     })),
     objects: c.objects.map(o => ({ ...o, props: o.props ? { ...o.props } : undefined })),
-    npcs: JSON.parse(JSON.stringify(c.npcs)) as MapNpc[]
+    npcs: JSON.parse(JSON.stringify(c.npcs)) as MapNpc[],
+    mission: c.mission ? (JSON.parse(JSON.stringify(c.mission)) as Mission) : undefined
   };
 }
 /** Revient à un instantané */
@@ -100,6 +103,8 @@ export function restore(s: Snap) {
   E.cur.floors = s.floors;
   E.cur.objects = s.objects;
   E.cur.npcs = s.npcs;
+  if (s.mission) E.cur.mission = s.mission;
+  else delete E.cur.mission;
   E.floor = Math.min(E.floor, s.floors.length - 1);
   E.selA = E.selB = null;
   touch();

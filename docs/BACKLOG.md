@@ -1,6 +1,6 @@
 # Backlog
 
-Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalités attendues. La version courante est la 1.37.
+Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalités attendues. La version courante est la 1.43.
 
 ## 1. Bilan : ce qui est en place
 
@@ -38,7 +38,9 @@ Deux parties : le bilan de ce qui est en place, puis la liste des fonctionnalit�
 - Mobile : portrait et paysage, boutons de 44 px, boutons secondaires regroupés sous le bouton chapeau ⚙
 - Musique d'ambiance adaptative (calme, tension, poursuite), volumes musique et effets
 
-### Fait récemment (1.18 à 1.40)
+### Fait récemment (1.18 à 1.43)
+- Missions (1.42 et 1.43) : objets à récupérer, téléchargement de fichier par Nadia, objectifs obligatoires et bonus, briefing et texte de fin, durée, messages minutés, records par carte ; panneau Mission dans l'éditeur avec annulation
+- Qualité (1.41) : lint à zéro avertissement, affichage allégé hors écran sur les cartes jouées, page d'analyse du jeu
 - Menu Administration protégé par le code 1234 : « Choix du niveau » et « Éditeur de cartes » en sont des sous-menus, les cartes de bureaux n'ont plus de second code
 - Dix cartes de bureaux livrées (cinq plans, avec et sans PNJ) derrière le menu Administration (code 1234), moquettes de neuf couleurs, six nouveaux éléments de décor (cloison vitrée, table de réunion, fontaine à eau, armoire, canapé, pouf)
 - Éditeur de cartes, jalon 5 (deuxième partie) : « Jouer cette carte » en un clic (moteur à grille dynamique, héros aux départs, PNJ et rondes, caméras, escaliers, PC, victoire à la sortie, limite de taille de jeu)

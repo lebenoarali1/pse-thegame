@@ -98,7 +98,9 @@ const label = (o: MapObject) =>
       ? 'Le coffre'
       : o.type === 'poi'
         ? 'Le lieu « ' + String(o.props?.name || o.props?.kind || '') + ' »'
-        : 'L’objet';
+        : o.type === 'item'
+          ? 'L’objet « ' + String(o.props?.name || 'Objet') + ' »'
+          : 'L’objet';
 /** Contrôle complet d'une carte */
 export function checkAll(m: MapDef): Report {
   const issues: Issue[] = [],
@@ -173,15 +175,30 @@ export function checkAll(m: MapDef): Report {
     /* objets du jeu qu'aucun héros ne peut atteindre */
     const seen = hitLoose ? loose.seen : strict.seen;
     for (const o of m.objects) {
-      if (o.type !== 'pc' && o.type !== 'safe' && o.type !== 'poi') continue;
-      if (!near(m, seen, o.f, o.x, o.y))
-        issues.push({
-          level: 'warn',
-          text: label(o) + ' est inaccessible depuis le départ' + where(m, o.f),
-          at: [o.f, o.x, o.y]
-        });
+      if (o.type !== 'pc' && o.type !== 'safe' && o.type !== 'poi' && o.type !== 'item') continue;
+      if (near(m, seen, o.f, o.x, o.y)) continue;
+      /* un objectif obligatoire qu'on ne peut pas atteindre rend la mission impossible */
+      const goal = o.type === 'item' || (o.type === 'pc' && o.props?.a_dl === true),
+        must = goal && o.props?.req !== false;
+      issues.push({
+        level: must ? 'error' : 'warn',
+        text:
+          label(o) +
+          ' est inaccessible depuis le départ' +
+          where(m, o.f) +
+          (must ? ' : la mission est impossible' : ''),
+        at: [o.f, o.x, o.y]
+      });
     }
   }
+  /* mission : messages minutés qui arrivent après la fin du temps */
+  const lim = m.mission?.limit || 0;
+  for (const q of m.mission?.msgs || [])
+    if (lim && q.t > lim)
+      issues.push({
+        level: 'warn',
+        text: 'Un message prévu à ' + q.t + ' s n’apparaîtra jamais : la mission dure ' + lim + ' s.'
+      });
   for (const o of unlinked(m))
     issues.push({
       level: 'warn',

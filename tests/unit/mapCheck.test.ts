@@ -156,6 +156,47 @@ beforeEach(() => {
   };
 });
 
+describe('contrôle de la mission', () => {
+  it('un objet obligatoire muré est une erreur, un objet bonus muré un avertissement', () => {
+    const m = ok();
+    for (let y = 1; y < 9; y++) put(m, 0, 10, y, '#');
+    put(m, 0, 17, 5, '.');
+    put(m, 0, 19 - 1, 2, 'X');
+    m.objects.push(makeObject(m, 'item', 0, 4, 4, { name: 'Badge' }));
+    m.objects.push(makeObject(m, 'item', 0, 14, 4, { name: 'Photo', req: false }));
+    m.objects.push(makeObject(m, 'item', 0, 5, 5, { name: 'Clé' }));
+    m.objects.push(makeObject(m, 'item', 0, 15, 5, { name: 'Dossier' }));
+    const r = checkAll(m);
+    const dossier = r.issues.find(i => i.text.includes('Dossier')),
+      photo = r.issues.find(i => i.text.includes('Photo'));
+    expect(dossier?.level).toBe('error');
+    expect(dossier?.text).toContain('mission est impossible');
+    expect(photo?.level).toBe('warn');
+    expect(r.issues.some(i => i.text.includes('Badge') || i.text.includes('Clé'))).toBe(false);
+  });
+  it('un objet atteignable ne pose aucun problème', () => {
+    const m = ok();
+    m.objects.push(makeObject(m, 'item', 0, 8, 5, { name: 'Badge' }));
+    const pc = makeObject(m, 'pc', 0, 9, 5, { a_dl: true });
+    put(m, 0, 9, 5, 'T');
+    m.objects.push(pc);
+    syncObjects(m);
+    expect(checkAll(m).issues).toEqual([]);
+  });
+  it('un message minuté après la fin du temps est signalé', () => {
+    const m = ok();
+    m.mission = {
+      title: '',
+      briefing: '',
+      outro: '',
+      limit: 120,
+      msgs: [{ t: 200, who: '', text: 'trop tard' }]
+    };
+    const r = checkAll(m);
+    expect(r.issues.some(i => i.text.includes('n’apparaîtra jamais'))).toBe(true);
+  });
+});
+
 describe('historique des versions', () => {
   it('enregistre, relit et retrouve une version', () => {
     const m = ok();

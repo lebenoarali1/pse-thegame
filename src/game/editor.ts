@@ -34,6 +34,7 @@ import {
 import { NPC_KINDS, NPC_MODES, analyzeRoute, dur, kindOf, modeOf } from './mapNpcs';
 import { checkAll, playable, summary, type Issue, type Report } from './mapCheck';
 import { tooBig } from './customLevel';
+import { MISSION_LIMITS, blankMission, goalsOf, type Mission } from './mission';
 import { addVersion, clearVersions, deleteVersion, getVersion, listVersions } from './mapHistory';
 import {
   autoLinkSel,
@@ -48,6 +49,7 @@ import {
 import {
   DIRS,
   DOOR_KINDS,
+  HEROES,
   TYPE_BY,
   canLink,
   describe,
@@ -479,11 +481,21 @@ const PUTS: [string, string, Record<string, PropValue>, string, string][] = [
   ['poi-smoke', 'poi', { kind: 'smoke', name: 'Fumoir' }, '🚬', 'Fumoir'],
   ['poi-print', 'poi', { kind: 'print', name: 'Imprimante' }, '🖨', 'Imprimante'],
   ['poi-meeting', 'poi', { kind: 'meeting', name: 'Salle de réunion' }, '🗣', 'Salle de réunion'],
-  ['spawn', 'spawn', {}, '🚩', 'Départ']
+  ['spawn', 'spawn', {}, '🚩', 'Départ'],
+  ['item-cle', 'item', { name: 'Clé', icon: '🔑' }, '🔑', 'Objet : clé'],
+  ['item-badge', 'item', { name: 'Badge', icon: '🪪' }, '🪪', 'Objet : badge'],
+  ['item-dossier', 'item', { name: 'Dossier', icon: '📁' }, '📁', 'Objet : dossier'],
+  ['item-usb', 'item', { name: 'Clé USB', icon: '💾' }, '💾', 'Objet : clé USB']
 ];
 /** Clé de l'objet à poser (PUTS) d'après E.putType */
 const putKey = () =>
-  E.putType ? (E.putType.type === 'poi' ? 'poi-' + E.putType.props.kind : E.putType.type) : '';
+  E.putType
+    ? E.putType.type === 'poi'
+      ? 'poi-' + E.putType.props.kind
+      : E.putType.type === 'item'
+        ? PUTS.find(p => p[1] === 'item' && p[2].icon === E.putType!.props.icon)?.[0] || 'item'
+        : E.putType.type
+    : '';
 /** Outils qui posent le type de case choisi dans la palette */
 const DRAWS = ['pencil', 'fill', 'line', 'rect', 'rectf'];
 const TOOLS: [string, string, string][] = [
@@ -1712,6 +1724,7 @@ function showMore() {
     act('➕ Nouvelle carte', showNew, 'edMoreNew');
     act('📐 Taille de la carte', showSize, 'edMoreSize');
     act('▶ Jouer cette carte', playMap, 'edMorePlay');
+    act('🎯 Mission : briefing, objectifs, messages', showMission, 'edMoreMission');
     act('🔍 Contrôler la carte', showCheck, 'edMoreCheck');
     act('🕘 Versions', showVersions, 'edMoreHist');
     act('🏢 Étages', showFloors, 'edMoreFloors');
@@ -1741,6 +1754,151 @@ function showMore() {
       'edb edwide danger'
     );
     b.append(d);
+  });
+}
+
+/** Modifie la mission de la carte (avec annulation) ; la mission disparaît quand tout est vide */
+function setMission(fn: (m: Mission) => void, note: string): boolean {
+  return mutate(m => {
+    const mi: Mission = m.mission ? (JSON.parse(JSON.stringify(m.mission)) as Mission) : blankMission();
+    fn(mi);
+    if (!mi.title && !mi.briefing && !mi.outro && !mi.limit && !mi.msgs.length) delete m.mission;
+    else m.mission = mi;
+    return m;
+  }, note);
+}
+/** Panneau Mission : titre, briefing, fin, durée, objectifs déduits des objets posés, messages minutés */
+function showMission() {
+  const mi = E.cur.mission || blankMission(),
+    L = MISSION_LIMITS;
+  panel('🎯 Mission', b => {
+    b.append(
+      el(
+        'p',
+        'edhint',
+        'Une mission donne un but à la carte. Sans mission, il suffit de rejoindre la sortie ⬆ avec les héros encore en jeu.'
+      )
+    );
+    const title = input('text', mi.title, 'edMisTitle');
+    title.maxLength = L.title;
+    title.placeholder = E.cur.name;
+    title.onchange = () =>
+      setMission(q => void (q.title = title.value.trim()), 'Titre de la mission modifié.');
+    const area = (id: string, v: string, max: number, rows: number, set: (q: Mission, s: string) => void) => {
+      const t = el('textarea');
+      t.id = id;
+      t.value = v;
+      t.maxLength = max;
+      t.rows = rows;
+      t.style.font = 'inherit';
+      t.style.minHeight = '90px';
+      t.onchange = () => setMission(q => set(q, t.value.trim()), 'Texte modifié.');
+      return t;
+    };
+    const brief = area('edMisBrief', mi.briefing, L.briefing, 5, (q, s) => void (q.briefing = s)),
+      outro = area('edMisOutro', mi.outro, L.outro, 3, (q, s) => void (q.outro = s));
+    const lim = input('number', mi.limit, 'edMisLimit', 0, L.maxTime);
+    lim.step = '30';
+    lim.onchange = () => {
+      let n = Math.max(0, Math.min(L.maxTime, Math.round(Number(lim.value) || 0)));
+      if (n && n < L.minTime) n = L.minTime;
+      lim.value = String(n);
+      setMission(q => void (q.limit = n), n ? 'Durée : ' + n + ' s.' : 'Durée selon la difficulté.');
+    };
+    b.append(
+      labelled('Titre de la mission (sinon le nom de la carte)', title),
+      labelled('Briefing affiché avant la partie (une ligne vide sépare les paragraphes)', brief),
+      labelled('Texte de fin, affiché à la victoire', outro),
+      labelled('Durée en secondes (0 : selon la difficulté, 600 s au réglage Cadre)', lim)
+    );
+    /* objectifs : déduits des objets */
+    b.append(el('h3', '', 'Objectifs'));
+    const goals = goalsOf(E.cur);
+    if (!goals.length)
+      b.append(
+        el(
+          'p',
+          'edhint',
+          'Aucun objectif. Posez un objet à récupérer (outil Poser, 🗝) ou cochez « Télécharger un fichier » sur un ordinateur.'
+        )
+      );
+    goals.forEach((g, i) =>
+      b.append(
+        btn(
+          g.icon + ' ' + g.label + (g.req ? '' : ' (bonus)') + ' · ' + E.cur.floors[g.f].name,
+          () => goTo([g.f, g.x, g.y]),
+          'edMisGoal' + i,
+          'edb edwide'
+        )
+      )
+    );
+    if (goals.some(g => g.kind === 'dl'))
+      b.append(
+        el('p', 'edhint', 'Le téléchargement est fait par Nadia : si elle est prise, la mission est perdue.')
+      );
+    /* messages minutés */
+    b.append(el('h3', '', 'Messages minutés'));
+    b.append(
+      el(
+        'p',
+        'edhint',
+        'Un message apparaît à l’instant choisi (secondes de jeu), en bandeau ou dans la bulle d’un héros.'
+      )
+    );
+    mi.msgs.forEach((q, i) => {
+      const row = el('div', 'edrow'),
+        t = input('number', q.t, 'edMisT' + i, 0, L.maxTime),
+        who = el('select'),
+        txt = input('text', q.text, 'edMisX' + i);
+      who.id = 'edMisW' + i;
+      for (const [k, n] of [['', 'Bandeau'], ...HEROES]) {
+        const o = el('option', '', n);
+        o.value = k;
+        who.append(o);
+      }
+      who.value = q.who;
+      txt.maxLength = L.msg;
+      t.style.width = '90px';
+      const upd = () =>
+        setMission(m => {
+          m.msgs[i] = {
+            t: Math.max(0, Math.min(L.maxTime, Math.round(Number(t.value) || 0))),
+            who: who.value,
+            text: txt.value.trim()
+          };
+        }, 'Message modifié.');
+      t.onchange = who.onchange = txt.onchange = upd;
+      row.append(
+        labelled('Seconde', t),
+        labelled('Qui parle', who),
+        labelled('Texte', txt),
+        btn(
+          '✕',
+          () => {
+            setMission(m => void m.msgs.splice(i, 1), 'Message supprimé.');
+            showMission();
+          },
+          'edMisDel' + i
+        )
+      );
+      b.append(row);
+    });
+    if (mi.msgs.length < L.msgs)
+      b.append(
+        btn(
+          '➕ Ajouter un message',
+          () => {
+            const last = mi.msgs.length ? mi.msgs[mi.msgs.length - 1].t : 0;
+            setMission(
+              m => void m.msgs.push({ t: last + 30, who: '', text: 'Nouveau message' }),
+              'Message ajouté.'
+            );
+            showMission();
+          },
+          'edMisAdd',
+          'edb edwide'
+        )
+      );
   });
 }
 

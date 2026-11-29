@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.43
+- Éditeur : bouton « 🎯 Mission » dans le menu ⋯ (titre, briefing, texte de fin, durée, objectifs déduits des objets, messages minutés), annulation et rétablissement compris
+- Palette : quatre objets à récupérer (clé, badge, dossier, clé USB) ; la mission d'une carte vidée disparaît de la carte
+- Test 59 : mission de bout en bout dans l'éditeur (objet posé, saisie, annulation, mission vide, jeu de la carte)
+
 ## 1.42
 - Missions : une carte peut porter une mission (titre, briefing, texte de fin, durée de référence, messages minutés) ; format de carte inchangé (champ facultatif `mission`)
 - Nouvel objet « Objet à récupérer » (icône au choix, obligatoire ou bonus, réservé à un héros ou non, indice) : un héros le ramasse en passant dessus, il le porte ; si le porteur est pris, l'objet retourne à sa place

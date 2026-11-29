@@ -325,6 +325,21 @@ Cette recette reprend ce qui a changé depuis la recette 1, et tout ce qui n'ava
 | 26.8 | Nouveaux éléments de la palette : cloison vitrée (on voit à travers, on ne passe pas), table de réunion (des cases voisines forment une longue table), fontaine à eau, armoire, canapé, pouf ; ils s'affichent dans l'éditeur, l'aperçu isométrique et le jeu |
 | 26.9 | Kévin repéré sur une carte livrée : il est écarté mais la partie continue avec les autres héros (pas de message sur le coffre du DG) |
 
+## 27. Missions : moteur et éditeur
+
+| N° | À vérifier |
+|---|---|
+| 27.1 | Éditeur, bouton ⋯ puis « 🎯 Mission » : titre, briefing (une ligne vide sépare les paragraphes), texte de fin, durée en secondes (0 : selon la difficulté, sinon 60 à 3600) |
+| 27.2 | Palette, « Objet : clé, badge, dossier, clé USB » : l'objet se pose sur la carte ; dans ses réglages : nom, icône, obligatoire ou bonus, héros autorisé, indice |
+| 27.3 | Ordinateur, réglages : case « Télécharger un fichier (mission) » avec nom du fichier, obligatoire ou bonus, indice ; le téléchargement est fait par Nadia (10 s) |
+| 27.4 | Le panneau Mission liste les objectifs déduits des objets posés ; un toucher centre la carte dessus ; un objectif bonus est signalé |
+| 27.5 | Messages minutés : ajout, seconde, qui parle (bandeau ou un héros), texte, suppression ; au plus 12 ; toute modification s'annule avec ↶ |
+| 27.6 | Une mission entièrement vidée (titre, textes, durée, messages) disparaît de la carte |
+| 27.7 | Contrôle de la carte : objectif obligatoire inaccessible = erreur, bonus inaccessible = remarque, message minuté après la fin = remarque |
+| 27.8 | Jouer : l'écran titre affiche le titre de la mission, les paragraphes du briefing et la liste des objectifs ; le panneau d'objectif en jeu suit la progression |
+| 27.9 | Un héros ramasse un objet en passant dessus ; si le porteur est pris, l'objet est perdu ; un objet réservé à un autre héros est refusé avec un message |
+| 27.10 | La sortie est refusée (« Pas encore : ... ») tant qu'un objectif obligatoire manque ; à la victoire : texte de fin, temps, bonus au score, record de la carte |
+
 ## 8. Dialogues
 
 | N° | À vérifier |
