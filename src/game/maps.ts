@@ -1,4 +1,5 @@
 /** Fichier : Cartes autonomes (format v2) : taille de 8 à 100 cases, 1 à 5 étages, objets et PNJ ; création, redimensionnement, étages, import et export JSON, bibliothèque locale (pur, sans dépendance au moteur) */
+import { cleanMission, type Mission } from './mission';
 
 /** Taille minimale et maximale d'une carte (cases), nombre d'étages permis */
 export const MAP_MIN = 8,
@@ -75,6 +76,8 @@ export interface MapDef {
   floors: MapFloor[];
   objects: MapObject[];
   npcs: MapNpc[];
+  /** Mission : briefing, temps, messages minutés, fin ; les objectifs viennent des objets posés */
+  mission?: Mission;
   /** Date de dernière modification (ms) */
   updated: number;
   /** Carte livrée avec le jeu : lecture seule (non enregistrée dans la bibliothèque) */
@@ -367,6 +370,7 @@ export function checkMap(d: unknown): MapDef | string {
         Array.isArray(n.route)
     )
     .map(n => cleanNpc(n, w, h));
+  const mission = cleanMission(m.mission);
   return {
     v: 2,
     id: typeof m.id === 'string' && m.id ? m.id : newMapId(),
@@ -376,6 +380,7 @@ export function checkMap(d: unknown): MapDef | string {
     floors,
     objects,
     npcs,
+    ...(mission ? { mission } : {}),
     updated: Number(m.updated) || Date.now()
   };
 }

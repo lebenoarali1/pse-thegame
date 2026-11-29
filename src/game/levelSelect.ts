@@ -90,7 +90,7 @@ function enterCoded(id: string, code: string, then?: () => void) {
 }
 /** Lance une carte de bureaux livrée : copie de jeu, puis la page se recharge directement sur la carte */
 function playShipped(id: string) {
-  const m = shippedMaps().find(x => x.id === id);
+  const m = shippedMaps(true).find(x => x.id === id);
   if (!m) return;
   const big = tooBig(m);
   if (big) {
@@ -112,7 +112,7 @@ function showMaps() {
   $('lvSet').style.display = 'none';
   $('lvList').style.display = '';
   $('lvList').innerHTML = '';
-  for (const m of shippedMaps().filter(x => x.id.startsWith('file-livre-'))) {
+  for (const m of shippedMaps(true).filter(x => x.id.startsWith('file-livre-'))) {
     const b = document.createElement('button');
     b.className = 'btn s';
     b.textContent =

@@ -15,6 +15,7 @@ import { crackDoor, dgBattle } from './minigames/hooks';
 import { revealClue } from './clues';
 import { SWITCH, openSwitch } from './pcMenu';
 import type { Character, Enemy, Order } from './types';
+import { missionDownloaded } from './missionRun';
 /* mise à jour persos */
 /** Libère un ennemi qui discutait avec un personnage */
 export function releaseTalk(c: Character) {
@@ -568,6 +569,8 @@ export function updateBusy(c: Character, dt: number) {
       toast("Caméras de l'étage 2 coupées 70 s", 'g');
       say(c, 'Redémarrage. Bonne nuit.', 2.4);
       snd(600, 0.2, 'triangle', 0.05);
+    } else if (b.what === 'dl') {
+      missionDownloaded(c, b.f!, b.x!, b.y!);
     } else if (b.what === 'sms') {
       smsServeur();
       say(c, 'Message envoyé depuis la messagerie interne. Signé : la DSI.', 3);

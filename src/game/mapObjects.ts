@@ -1,5 +1,6 @@
 /** Fichier : Cartes de l'éditeur : objets posés (types, propriétés, liens entre escaliers et gaines, synchronisation avec les cases) */
 import type { MapDef, MapObject } from './maps';
+import { ITEM_ICONS } from './mission';
 
 export type PropValue = string | number | boolean;
 /** Une propriété modifiable d'un objet */
@@ -40,7 +41,8 @@ export const PC_ACTIONS: [string, string][] = [
   ['eval', '🧑‍💼 Entretien d’évaluation'],
   ['copies', '📄 Le DG veut 12 copies'],
   ['disco', '🪩 Disco'],
-  ['lights', '💡 Éteindre la lumière']
+  ['lights', '💡 Éteindre la lumière'],
+  ['dl', '💾 Télécharger un fichier (mission)']
 ];
 /** Genres de lieux (points d'intérêt) */
 export const POI_KINDS: [string, string, string][] = [
@@ -165,6 +167,32 @@ export const OBJ_TYPES: ObjType[] = [
     ]
   },
   {
+    key: 'item',
+    label: 'Objet à récupérer',
+    icon: '🗝',
+    group: 'Mission',
+    pure: true,
+    props: [
+      { key: 'name', label: 'Nom', kind: 'text', def: 'Dossier', max: 40 },
+      {
+        key: 'icon',
+        label: 'Icône',
+        kind: 'choice',
+        def: '📁',
+        choices: ITEM_ICONS.map(([i, n]): [string, string] => [i, i + ' ' + n])
+      },
+      { key: 'req', label: 'Obligatoire (sinon bonus)', kind: 'bool', def: true },
+      {
+        key: 'who',
+        label: 'Qui peut le prendre',
+        kind: 'choice',
+        def: '',
+        choices: [['', 'Tous les héros'], ...HEROES]
+      },
+      { key: 'hint', label: 'Indice affiché au joueur', kind: 'text', def: '', max: 80 }
+    ]
+  },
+  {
     key: 'stairs',
     label: 'Escalier',
     icon: '🪜',
@@ -199,7 +227,10 @@ export const OBJ_TYPES: ObjType[] = [
         label: n,
         kind: 'bool',
         def: k === 'door' || k === 'notif'
-      }))
+      })),
+      { key: 'file', label: 'Fichier à télécharger', kind: 'text', def: 'Fichier confidentiel', max: 40 },
+      { key: 'req', label: 'Fichier obligatoire (sinon bonus)', kind: 'bool', def: true },
+      { key: 'hint', label: 'Indice affiché au joueur', kind: 'text', def: '', max: 80 }
     ]
   },
   {
@@ -245,6 +276,7 @@ export function iconOf(o: MapObject): string {
     return k ? k[1] : '📍';
   }
   if (o.type === 'stairs') return '🪜';
+  if (o.type === 'item') return String(o.props?.icon || '📁');
   return TYPE_BY[o.type]?.icon || '?';
 }
 

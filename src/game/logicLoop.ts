@@ -16,6 +16,7 @@ import { PARTY, rnd } from './utils';
 import { partyUpdate } from './party/script';
 import { goCoffee, hear, smokeBreak } from './noise';
 import { gotoPos } from './powers';
+import { exitReached, missionTick } from './missionRun';
 /* boucle logique */
 /** Sauvegarde automatique au premier passage à un nouvel étage (E5-3). */
 function autoSave(f: number) {
@@ -121,7 +122,10 @@ export function update(dt: number) {
   if (ST.follow) followLeader(dt);
   for (const c of ST.S.chars) updateChar(c, dt);
   for (const e of ST.S.enemies) updateEnemy(e, dt);
-  if (CL) breaks();
+  if (CL) {
+    breaks();
+    missionTick();
+  }
   detect(dt);
   pcTick();
   for (let i = ST.S.puddles.length - 1; i >= 0; i--) {
@@ -209,7 +213,7 @@ export function update(dt: number) {
         alive.length &&
         alive.every(c => c.f === f && !c.hide && Math.hypot(c.x - x - 0.5, c.y - y - 0.5) <= 3.4)
       ) {
-        win();
+        if (exitReached()) win();
         break;
       }
   } else if (ST.S.team.key && ST.S.chars.every(c => c.out || c.joined) && ST.S.chars.some(c => !c.out)) {

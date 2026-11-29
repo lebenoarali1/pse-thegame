@@ -1,5 +1,6 @@
 /** Fichier : Réglages du joueur (niveaux de difficulté, options) mémorisés dans le navigateur */
 import { setTL } from './state';
+import { CMAP } from './utils';
 
 /** Tableau unique des réglages de difficulté (E1-3). Le niveau choisi est mémorisé dans le navigateur (E5-4). */
 export interface Diff {
@@ -98,7 +99,9 @@ export function curDiff(): Diff {
 }
 /** Applique une difficulté */
 export function applyDiff(): void {
-  setTL(curDiff().TL);
+  /* une mission peut fixer sa durée de référence (réglage Cadre) ; la difficulté l'allonge ou la raccourcit */
+  const lim = CMAP?.mission?.limit || 0;
+  setTL(lim ? Math.round((lim * curDiff().TL) / DIFFS.cadre.TL) : curDiff().TL);
 }
 /** Passe à la difficulté suivante */
 export function nextDiff(): void {

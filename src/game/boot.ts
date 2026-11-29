@@ -26,6 +26,8 @@ import './feedback';
 import './levelSelect';
 import { goCoffee, hear, smokeBreak } from './noise';
 import { findPath } from './pathing';
+import { goalLines } from './missionRun';
+import { missionTitle } from './mission';
 /* démarrage */
 resize();
 if (PARTY) {
@@ -40,10 +42,32 @@ if (CMAP) {
   document.body.classList.add('custom');
   const p = $('intro').querySelector('p')!;
   p.textContent = '';
-  const b = document.createElement('b');
-  b.textContent = CMAP.name;
-  p.append(b, ' : votre carte. Rejoignez la sortie avec les quatre héros avant la fin du temps.');
-  $('intro').querySelector('.sub')!.textContent = "Carte de l'éditeur";
+  const mi = CMAP.mission;
+  if (mi?.briefing) {
+    /* mission : le briefing, puis la liste des objectifs */
+    const paras = mi.briefing.split(/\n\s*\n/).filter(Boolean);
+    p.textContent = paras[0];
+    let last: Element = p;
+    for (const t of paras.slice(1)) {
+      const q = document.createElement('p');
+      q.textContent = t;
+      last.after(q);
+      last = q;
+    }
+    const box = document.createElement('div');
+    box.id = 'misGoals';
+    box.style.textAlign = 'left';
+    box.innerHTML = goalLines()
+      .map(([, h]) => '<div class="gl">▶ ' + h + '</div>')
+      .join('');
+    last.after(box);
+    $('intro').querySelector('.sub')!.textContent = missionTitle(CMAP);
+  } else {
+    const b = document.createElement('b');
+    b.textContent = CMAP.name;
+    p.append(b, ' : votre carte. Rejoignez la sortie avec les quatre héros avant la fin du temps.');
+    $('intro').querySelector('.sub')!.textContent = "Carte de l'éditeur";
+  }
   $('bResume').style.display = 'none';
   $('edUsed').textContent = 'Carte : ' + CMAP.name + ' · ' + CMAP.w + ' × ' + CMAP.h;
   $('bQuit').style.display = '';

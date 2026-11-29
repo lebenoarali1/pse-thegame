@@ -1063,7 +1063,7 @@ function propField(cur: Record<string, PropValue> | undefined, d: PropDef): HTML
   }
   const i = input(d.kind === 'int' ? 'number' : 'text', String(v), 'edP-' + d.key, d.min, d.max);
   if (d.step) i.step = String(d.step);
-  if (d.kind === 'text') i.maxLength = 40;
+  if (d.kind === 'text') i.maxLength = d.max ?? 40;
   i.onchange = () => {
     if (d.kind === 'int') {
       const n = Math.max(d.min ?? -999, Math.min(d.max ?? 999, Math.round(Number(i.value) || 0)));

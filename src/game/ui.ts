@@ -9,6 +9,7 @@ import { snd } from './sound';
 import { releaseTalk } from './updateChars';
 import { doAction } from './powers';
 import { clearClues, keyHtml, placeClues } from './clues';
+import { currentLine, goalLines } from './missionRun';
 /* interface */
 export function mkUI() {
   clearClues();
@@ -334,10 +335,7 @@ function goalsHtml(L: [boolean, string][]) {
   ).join('');
 }
 export function objectiveList() {
-  if (CMAP)
-    return goalsHtml([
-      [false, '<b>Tous</b> rejoignent la sortie ⬆ avant la fin du temps, sans se faire repérer']
-    ]);
+  if (CMAP) return goalsHtml(goalLines());
   if (PARTY) {
     const a = ST.S.party!.act;
     return goalsHtml([
@@ -378,7 +376,7 @@ export function objectiveList() {
 }
 /** Objectif courant */
 export function objective() {
-  if (CMAP) return 'Rejoindre la sortie ⬆ avec les quatre héros, avant la fin du temps';
+  if (CMAP) return currentLine();
   if (PARTY) return partyObjective();
   const T = ST.S.team,
     F = ST.S.flags,

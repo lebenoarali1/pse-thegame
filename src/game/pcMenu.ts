@@ -8,6 +8,7 @@ import { say, toast } from './messages';
 import { startBusy, startDisco } from './powers';
 import { MEET_SAY, PRI, busyWith, goCoffee, smsServeur, spotNear } from './noise';
 import { snd } from './sound';
+import { missionPcExtras } from './missionRun';
 import type { Enemy, Order, PcAction, PcMenu } from './types';
 import type { Character } from './types';
 /* menu de piratage d'un PC : Nadia choisit l'action */
@@ -154,7 +155,12 @@ export function pcAvail(
 }
 /** Ouvre le menu d'un ordinateur */
 export function pcOpen(c: Character, o: Order, name: string) {
-  pcm = { f: o.f!, x: o.x!, y: o.y!, extra: pcExtras(name) };
+  pcm = {
+    f: o.f!,
+    x: o.x!,
+    y: o.y!,
+    extra: pcExtras(name).concat(CL ? missionPcExtras(o.f!, o.x!, o.y!) : [])
+  };
   pcOpenedAt = performance.now();
   pcRender();
   ST.paused = true;
@@ -195,7 +201,13 @@ export function pcChoose(k: string) {
     toast('Déjà fait il y a peu, attendez un peu', 'w');
     return;
   }
+  const px = pcm.x,
+    py = pcm.y;
   pcClose();
+  if (k === 'dl') {
+    startBusy(c, 'hack', a.t, { what: 'dl', f: c.f, x: px, y: py });
+    return;
+  }
   if (k === 'code') {
     startBusy(c, 'hack', a.t, { what: 'code', f: c.f });
     return;

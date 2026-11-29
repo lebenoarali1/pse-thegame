@@ -4,6 +4,12 @@ import { loadMap, type MapDef } from './maps';
 /** Élément du DOM par id (typé large : le HTML du jeu est statique). */
 export type El = HTMLElement & HTMLInputElement & HTMLCanvasElement;
 export const $ = (id: string): El => document.getElementById(id) as El;
+/** Échappe un texte pour l'insérer dans du HTML (noms et textes venant d'une carte importée) */
+export const esc = (s: string) =>
+  s.replace(
+    /[&<>"']/g,
+    c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string
+  );
 export const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export const rnd = (a: number, b: number) => a + Math.random() * (b - a);

@@ -5,7 +5,9 @@ import { snd } from './sound';
 import { TL } from './state';
 import { HINTS } from './texts';
 import { SET } from './settings';
-import { computeScore, saveScore, scoreText } from './score';
+import { computeScore, saveRecord, saveScore, scoreText } from './score';
+import { bonusCount } from './missionRun';
+import { missionTitle } from './mission';
 import { hintSeen, markHint } from './persist';
 import type { Character, Enemy } from './types';
 /* messages */
@@ -100,17 +102,27 @@ export function win() {
   snd(660, 0.15, 'triangle', 0.07);
   setTimeout(() => snd(880, 0.3, 'triangle', 0.07), 150);
   const left = Math.max(0, Math.round(TL - ST.S.t));
-  const sc = computeScore();
+  const bo = CMAP ? bonusCount() : undefined,
+    sc = computeScore(bo);
   if (CMAP) {
-    $('eT').textContent = 'Sortie atteinte !';
+    const mi = CMAP.mission,
+      rec = saveRecord(CMAP.id, sc),
+      gone = ST.S.chars.filter(c => c.out).length;
+    $('eT').textContent = mi ? 'Mission accomplie' : 'Sortie atteinte !';
     $('eP').textContent =
-      'Les héros ont rejoint la sortie de « ' +
-      CMAP.name +
+      (mi?.outro ? mi.outro + ' ' : '') +
+      'Sortie de « ' +
+      missionTitle(CMAP) +
       ' » avec ' +
       Math.floor(left / (TL / 15)) +
       ' min ' +
       Math.round(((left % (TL / 15)) / (TL / 15)) * 60) +
-      ' s à la clé.';
+      ' s à la clé' +
+      (gone ? ', ' + gone + ' héros en moins' : '') +
+      (bo && bo.total
+        ? ', ' + bo.done + ' objectif' + (bo.done > 1 ? 's' : '') + ' bonus sur ' + bo.total
+        : '') +
+      '.';
     $('eSc').textContent =
       'Score ' +
       sc.total +
@@ -122,7 +134,13 @@ export function win() {
       sc.discretion +
       ' + équipe ' +
       sc.team +
-      '.';
+      (sc.bonus ? ' + bonus ' + sc.bonus : '') +
+      '. ' +
+      (rec.best
+        ? rec.prev
+          ? 'Nouveau record (ancien : ' + rec.prev.total + ').'
+          : 'Premier score enregistré pour cette carte.'
+        : 'Record de la carte : ' + (rec.prev as { total: number }).total + '.');
     $('bRetry').style.display = 'none';
     $('end').classList.add('show');
     return;

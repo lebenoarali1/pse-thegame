@@ -5,6 +5,7 @@ import { guestLabel } from './party/script';
 import { SET } from './settings';
 import { TERMS, cam, selC } from './state';
 import { FLOORC, LIGHTS, lightSpr } from './renderFloors';
+import { GOALS, isDone } from './missionRun';
 import { enemyVisible } from './visibility';
 import { CAFE, CL, SMK, VENTS, vch } from './levelData';
 import { WH, WA, drawTile, isOuter, tallH } from './renderShapes';
@@ -553,6 +554,34 @@ export function render(dt: number) {
           ctx.fill();
           ctx.strokeStyle = '#8a6a1c';
           ctx.stroke();
+        }
+      }
+    });
+  }
+  /* objectifs de la mission : objets à ramasser et ordinateurs à pirater */
+  for (const g of GOALS) {
+    if (g.f !== ST.view || isDone(g)) continue;
+    D.push({
+      d: vdepth(g.x + 0.5, g.y + 0.5) + 0.2,
+      fn: () => {
+        const [fx, fy] = iso(g.x + 0.5, g.y + 0.5),
+          item = g.kind === 'item',
+          bob = Math.sin(ST.S.t * 3 + g.x) * 3;
+        if (item) {
+          ctx.fillStyle = 'rgba(255,209,102,' + (0.2 + 0.12 * Math.sin(ST.S.t * 4)) + ')';
+          ctx.beginPath();
+          ctx.ellipse(fx, fy, 22, 11, 0, 0, 7);
+          ctx.fill();
+        }
+        ctx.globalAlpha = g.req ? 1 : 0.8;
+        ctx.font = (item ? 26 : 20) + 'px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(g.icon, fx, fy - (item ? 12 : 34) - bob);
+        ctx.globalAlpha = 1;
+        if (sc && sc.f === ST.view && Math.hypot(sc.x - g.x - 0.5, sc.y - g.y - 0.5) < 6) {
+          ctx.font = '700 13px "Barlow Condensed",sans-serif';
+          ctx.fillStyle = 'rgba(255,225,140,.95)';
+          ctx.fillText(g.label.replace(/^[^«]*« ?| ?»$/g, ''), fx, fy - (item ? 44 : 60) - bob);
         }
       }
     });

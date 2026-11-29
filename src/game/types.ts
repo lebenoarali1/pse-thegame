@@ -270,6 +270,8 @@ export interface GameState {
   ev: Record<string, number>;
   flags: Record<string, number | boolean>;
   alertT: number;
+  /** Avancement de la mission d'une carte jouée : objectifs faits (instant), objets portés (héros), messages minutés déjà montrés */
+  mis?: { done: Record<string, number>; held: Record<string, string>; msgs: Record<string, number> };
 }
 
 /** Variables partagées entre modules (vue courante, pause, zoom...). */
